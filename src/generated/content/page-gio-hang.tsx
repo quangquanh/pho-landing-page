@@ -1,0 +1,229 @@
+// File được tạo tự động từ snapshot bằng npm run generate:tsx.
+import { createElement, Fragment, type ElementType, type ReactNode } from "react";
+
+const h = (
+  type: ElementType,
+  props: Record<string, unknown> | null,
+  ...children: ReactNode[]
+) => createElement(type, props, ...children);
+
+export default function GioHangContent() {
+  return h(
+    Fragment,
+    null,
+    h(
+      "div",
+      {"className":"space-top"}
+    ),
+    h(
+      "div",
+      {"className":"single_content"},
+      h(
+        "div",
+        {"className":"container"},
+        h(
+          "div",
+          {"className":"row"},
+          h(
+            "div",
+            {"className":"col-sm-8"},
+            h(
+              "div",
+              {"className":"border_gray"},
+              h(
+                "div",
+                {"className":"border_line"}
+              ),
+              h(
+                "article",
+                {"id":"post-20","className":"post-20 page type-page status-publish hentry"},
+                h(
+                  "div",
+                  {"className":"wrap_title"},
+                  h(
+                    "div",
+                    {"className":"title_red none_meta"},
+                    h(
+                      "h1",
+                      null,
+                      "Giỏ hàng"
+                    )
+                  )
+                ),
+                h(
+                  "div",
+                  {"className":"entry-content"},
+                  h(
+                    "div",
+                    {"className":"woocommerce"},
+                    h(
+                      "div",
+                      {"className":"woocommerce-notices-wrapper"}
+                    ),
+                    h(
+                      "div",
+                      {"className":"wc-empty-cart-message"},
+                      h(
+                        "div",
+                        {"className":"cart-empty woocommerce-info"},
+                        "Your cart is currently empty."
+                      )
+                    ),
+                    h(
+                      "p",
+                      {"className":"return-to-shop"},
+                      " ",
+                      h(
+                        "a",
+                        {"className":"button wc-backward","href":"/menu/"},
+                        " Return to shop "
+                      )
+                    )
+                  )
+                )
+              )
+            )
+          ),
+          h(
+            "div",
+            {"className":"col-sm-4"},
+            h(
+              "div",
+              {"className":"list_post"},
+              h(
+                "div",
+                {"className":"border_gray"},
+                h(
+                  "div",
+                  {"className":"border_line"}
+                ),
+                h(
+                  "div",
+                  {"className":"title_red"},
+                  "Tin mới nhất"
+                ),
+                h(
+                  "div",
+                  {"className":"post_item"},
+                  h(
+                    "figure",
+                    {"className":"mark_img"},
+                    " ",
+                    h(
+                      "img",
+                      {"width":"400","height":"270","src":"/apps/uploads/2026/07/IMG_9941-400x270.jpg","className":"img-fluid zoom wp-post-image","alt":"","decoding":"async","loading":"lazy"}
+                    )
+                  ),
+                  h(
+                    "div",
+                    {"className":"date_info"},
+                    " 17 Giờ 07 Phút - 13 tháng 07 2026"
+                  ),
+                  h(
+                    "div",
+                    {"className":"title_post title_gray"},
+                    " ",
+                    h(
+                      "a",
+                      {"href":"/dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/"},
+                      "ĐẬU 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN"
+                    )
+                  ),
+                  h(
+                    "p",
+                    null,
+                    "NGÔI NHÀ MỚI CỦA ĐẬU Ngôi nhà mới của Đậu tọa lạc trên con đường Nguyễn Trường tộ, phường Xóm…"
+                  ),
+                  " ",
+                  h(
+                    "a",
+                    {"href":"/dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/","className":"read_more"},
+                    "ĐỌC TIẾP"
+                  )
+                ),
+                h(
+                  "div",
+                  {"className":"post_item"},
+                  h(
+                    "figure",
+                    {"className":"mark_img"},
+                    " ",
+                    h(
+                      "img",
+                      {"width":"400","height":"270","src":"/apps/uploads/2026/07/DSC03158-400x270.jpg","className":"img-fluid zoom wp-post-image","alt":"","decoding":"async","loading":"lazy"}
+                    )
+                  ),
+                  h(
+                    "div",
+                    {"className":"date_info"},
+                    " 10 Giờ 07 Phút - 11 tháng 07 2026"
+                  ),
+                  h(
+                    "div",
+                    {"className":"title_post title_gray"},
+                    " ",
+                    h(
+                      "a",
+                      {"href":"/nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi/"},
+                      "NHÀ MỚI 42 NGUYỄN TRƯỜNG TỘ MỜI CẢ NHÀ GHÉ CHƠI"
+                    )
+                  ),
+                  h(
+                    "p",
+                    null,
+                    "​Thưa cả nhà, Sau những ngày tất bật chuẩn bị, hôm nay căn nhà mới của Đậu đã chính thức…"
+                  ),
+                  " ",
+                  h(
+                    "a",
+                    {"href":"/nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi/","className":"read_more"},
+                    "ĐỌC TIẾP"
+                  )
+                ),
+                h(
+                  "div",
+                  {"className":"post_item"},
+                  h(
+                    "figure",
+                    {"className":"mark_img"},
+                    " ",
+                    h(
+                      "img",
+                      {"width":"400","height":"270","src":"/apps/uploads/2026/07/Untitled-3-01-400x270.png","className":"img-fluid zoom wp-post-image","alt":"","decoding":"async","loading":"lazy"}
+                    )
+                  ),
+                  h(
+                    "div",
+                    {"className":"date_info"},
+                    " 12 Giờ 07 Phút - 01 tháng 07 2026"
+                  ),
+                  h(
+                    "div",
+                    {"className":"title_post title_gray"},
+                    " ",
+                    h(
+                      "a",
+                      {"href":"/quay-nong-ha-noi-mon-ngon-moi-nha-dau/"},
+                      "QUẨY NỐNG HÀ NỘI – MÓN NGON MỚI NHÀ ĐẬU"
+                    )
+                  ),
+                  h(
+                    "p",
+                    null,
+                    "Có những món ăn không chỉ để no, mà còn để nhớ. Giống như hình ảnh đôi quẩy vàng ruộm,…"
+                  ),
+                  " ",
+                  h(
+                    "a",
+                    {"href":"/quay-nong-ha-noi-mon-ngon-moi-nha-dau/","className":"read_more"},
+                    "ĐỌC TIẾP"
+                  )
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  );
+}

@@ -1,0 +1,134 @@
+/* Chỉ bổ sung hành vi cho bản Next.js; phần giao diện chính dùng nguyên CSS snapshot. */
+.modal.show {
+  background: rgba(40, 27, 13, 0.72);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.clone-toast {
+  position: fixed;
+  z-index: 200000;
+  right: 24px;
+  bottom: 24px;
+  max-width: 360px;
+  padding: 14px 18px;
+  border: 3px solid #7a5a36;
+  background: #efd698 url("/apps/themes/bundau/img/bg_2.jpg") center / cover;
+  color: #38260e;
+  font-family: "RobotoMono-Bold", monospace;
+  font-size: 13px;
+  box-shadow: 0 5px 24px rgba(40, 27, 13, 0.45);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.clone-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Kính lúp của theme cũ được dựng lại mà không cần jQuery Magnify. */
+.clone-magnify {
+  position: relative;
+  width: 100%;
+}
+
+.clone-magnify > img {
+  width: 100%;
+}
+
+.clone-magnify-lens {
+  pointer-events: none;
+  background-repeat: no-repeat;
+  will-change: left, top, background-position;
+}
+
+/* Các asset trang trí vốn được JS theme cũ hiện dần khi cuộn tới mẹt bún đậu. */
+#scroll_show .text_animate,
+#scroll_show .right-top img,
+#scroll_show .left-bottom img,
+#scroll_show .right-bottom img {
+  transition: opacity 420ms ease, transform 620ms cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+#scroll_show .text_animate:not(.clone-revealed) {
+  transform: translateX(18px);
+}
+
+#scroll_show .right-top img:not(.clone-revealed),
+#scroll_show .left-bottom img:not(.clone-revealed),
+#scroll_show .right-bottom img:not(.clone-revealed) {
+  transform: scale(0.72) rotate(-8deg);
+}
+
+#scroll_show .clone-revealed {
+  opacity: 1 !important;
+  transform: translateX(0) scale(1) rotate(0) !important;
+}
+
+.commerce-page .border_gray {
+  padding: 28px;
+}
+
+.commerce-page .shop_table {
+  width: 100%;
+}
+
+.commerce-page .shop_table th,
+.commerce-page .shop_table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid rgba(56, 38, 14, 0.3);
+}
+
+.commerce-page input[type="number"] {
+  width: 72px;
+}
+
+.clone-checkout .input-text {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+}
+
+.clone-checkout textarea.input-text {
+  min-height: 90px;
+}
+
+/* Rich HTML từ trình soạn thảo, vẫn dùng bảng màu và font của theme gốc. */
+.content_post .article_rich_content h2,
+.content_post .article_rich_content h3,
+.content_post .article_rich_content h4 {
+  margin: 30px 0 14px;
+  color: #b34b29;
+  font-family: "iCielBCPortico-Regular", Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.content_post .article_rich_content figure {
+  margin: 18px 0 0;
+}
+
+.content_post .article_rich_content img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+}
+
+.content_post .article_rich_content figcaption {
+  padding-top: 8px;
+  color: #7a5a36;
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .content_post .article_rich_content h2,
+  .content_post .article_rich_content h3,
+  .content_post .article_rich_content h4 {
+    font-size: 19px;
+  }
+}

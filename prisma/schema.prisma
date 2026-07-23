@@ -1,0 +1,204 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Product {
+  id           Int      @id @default(autoincrement())
+  slug         String   @unique
+  name         String
+  description  String   @default("")
+  content      String   @default("")
+  price        Int      @default(0)
+  comparePrice Int?
+  currency     String   @default("VND")
+  category     String   @default("")
+  categoryId   Int?
+  sku          String   @default("")
+  imageUrl     String   @default("")
+  images       Json     @default("[]")
+  featured     Boolean  @default(false)
+  published    Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  cartItems    CartItem[]
+  orderItems   OrderItem[]
+  categoryRecord ProductCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([published, sortOrder, createdAt])
+  @@index([category])
+  @@index([categoryId])
+}
+
+model ProductCategory {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique
+  name        String
+  description String    @default("")
+  sortOrder   Int       @default(0)
+  published   Boolean   @default(true)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model Article {
+  id             Int            @id @default(autoincrement())
+  slug           String         @unique
+  title          String
+  excerpt        String         @default("")
+  content        String         @default("")
+  imageUrl       String         @default("")
+  seoTitle       String         @default("")
+  seoDescription String         @default("")
+  canonicalUrl   String         @default("")
+  ogImageUrl     String         @default("")
+  noIndex        Boolean        @default(false)
+  published      Boolean        @default(true)
+  publishedAt    DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([published, publishedAt, createdAt])
+}
+
+model Media {
+  id           Int      @id @default(autoincrement())
+  filename     String   @unique
+  originalName String
+  mimeType     String
+  size         Int
+  url          String   @unique
+  altText      String   @default("")
+  createdAt    DateTime @default(now())
+}
+
+model Reservation {
+  id              Int               @id @default(autoincrement())
+  fullName        String
+  phone           String
+  branch          String
+  guestCount      Int
+  reservationDate String
+  reservationTime String
+  note            String            @default("")
+  status          ReservationStatus @default(pending)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([reservationDate, status])
+}
+
+model PuppetBooking {
+  id        Int           @id @default(autoincrement())
+  fullName  String
+  phone     String
+  branch    String
+  guestCount Int
+  visitDate String
+  status    BookingStatus @default(pending)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([visitDate, status])
+}
+
+model Cart {
+  id        Int        @id @default(autoincrement())
+  token     String     @unique
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id        Int      @id @default(autoincrement())
+  cartId    Int
+  productId Int
+  quantity  Int      @default(1)
+  unitPrice Int
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([cartId, productId])
+  @@index([cartId])
+}
+
+model Order {
+  id          Int         @id @default(autoincrement())
+  orderNumber String      @unique
+  fullName    String
+  phone       String
+  address     String
+  note        String      @default("")
+  total       Int
+  status      OrderStatus @default(pending)
+  items       OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id          Int      @id @default(autoincrement())
+  orderId     Int
+  productId   Int?
+  productName String
+  unitPrice   Int
+  quantity    Int
+  lineTotal   Int
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+}
+
+model JobPosting {
+  id             Int       @id @default(autoincrement())
+  slug           String    @unique
+  title          String
+  description    String    @default("")
+  content        String    @default("")
+  location       String    @default("")
+  department     String    @default("")
+  employmentType String    @default("full-time")
+  imageUrl       String    @default("")
+  published      Boolean   @default(true)
+  closesAt       DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([published, createdAt])
+}
+
+enum ReservationStatus {
+  pending
+  confirmed
+  cancelled
+  completed
+}
+
+enum BookingStatus {
+  pending
+  confirmed
+  cancelled
+  completed
+}
+
+enum OrderStatus {
+  pending
+  confirmed
+  preparing
+  completed
+  cancelled
+}
