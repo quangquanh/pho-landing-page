@@ -29,6 +29,9 @@ export async function addCartItem(token: string, productSlug: string, quantity: 
   });
   const nextQuantity = (existing?.quantity ?? 0) + quantity;
   if (nextQuantity > 100) throw new ApiError(400, "Mỗi món tối đa 100 phần.");
+  if (product.trackInventory && nextQuantity > product.stock) {
+    throw new ApiError(409, `${product.name} chỉ còn ${product.stock} phần.`);
+  }
 
   await prisma.cartItem.upsert({
     where: { cartId_productId: { cartId: cart.id, productId: product.id } },
@@ -46,8 +49,12 @@ export async function addCartItem(token: string, productSlug: string, quantity: 
 export async function updateCartItem(token: string, itemId: number, quantity: number) {
   const item = await prisma.cartItem.findFirst({
     where: { id: itemId, cart: { token } },
+    include: { product: true },
   });
   if (!item) return null;
+  if (item.product.trackInventory && quantity > item.product.stock) {
+    throw new ApiError(409, `${item.product.name} chỉ còn ${item.product.stock} phần.`);
+  }
   await prisma.cartItem.update({ where: { id: itemId }, data: { quantity } });
   return getCart(token);
 }
@@ -75,6 +82,8 @@ export function serializeCart(cart: Awaited<ReturnType<typeof getCart>>) {
       slug: item.product.slug,
       name: item.product.name,
       imageUrl: item.product.imageUrl,
+      stock: item.product.stock,
+      trackInventory: item.product.trackInventory,
     },
   }));
   return {

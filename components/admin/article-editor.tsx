@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -39,13 +40,13 @@ const emptyForm: ArticleForm = {
   publishedAt: "",
 };
 
-async function uploadImage(file: File, adminKey: string) {
+async function uploadImage(file: File) {
   const formData = new FormData();
   formData.append("file", file);
   formData.append("altText", file.name.replace(/\.[^.]+$/, ""));
   const response = await fetch("/api/uploads", {
     method: "POST",
-    headers: adminKey ? { "X-API-Key": adminKey } : undefined,
+    credentials: "include",
     body: formData,
   });
   const payload = await response.json();
@@ -83,7 +84,6 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
   const router = useRouter();
   const inlineImageInput = useRef<HTMLInputElement>(null);
   const featuredImageInput = useRef<HTMLInputElement>(null);
-  const [adminKey, setAdminKey] = useState("");
   const [form, setForm] = useState<ArticleForm>(emptyForm);
   const [loading, setLoading] = useState(Boolean(articleSlug));
   const [saving, setSaving] = useState(false);
@@ -103,11 +103,7 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
         consumePasteEvent: true,
         onPaste: (currentEditor, files) => {
           setUploading(true);
-          void Promise.all(
-            files.map((file) =>
-              uploadImage(file, sessionStorage.getItem("dau_admin_key") ?? ""),
-            ),
-          )
+          void Promise.all(files.map((file) => uploadImage(file)))
             .then((images) => {
               for (const image of images) {
                 currentEditor
@@ -123,11 +119,7 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
         },
         onDrop: (currentEditor, files, pos) => {
           setUploading(true);
-          void Promise.all(
-            files.map((file) =>
-              uploadImage(file, sessionStorage.getItem("dau_admin_key") ?? ""),
-            ),
-          )
+          void Promise.all(files.map((file) => uploadImage(file)))
             .then((images) => {
               currentEditor
                 .chain()
@@ -151,9 +143,8 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
   useEffect(() => {
     if (!articleSlug || !editor) return;
     const controller = new AbortController();
-    const effectiveKey = adminKey || sessionStorage.getItem("dau_admin_key") || "";
     fetch(`/api/articles/${articleSlug}?includeUnpublished=true`, {
-      headers: effectiveKey ? { "X-API-Key": effectiveKey } : undefined,
+      credentials: "include",
       signal: controller.signal,
     })
       .then(async (response) => {
@@ -184,7 +175,7 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
       })
       .finally(() => setLoading(false));
     return () => controller.abort();
-  }, [articleSlug, editor, adminKey]);
+  }, [articleSlug, editor]);
 
   function updateField<K extends keyof ArticleForm>(key: K, value: ArticleForm[K]) {
     setForm((current) => ({ ...current, [key]: value }));
@@ -194,14 +185,7 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
     if (!files?.length || !editor) return;
     setUploading(true);
     try {
-      const images = await Promise.all(
-        Array.from(files).map((file) =>
-          uploadImage(
-            file,
-            adminKey || sessionStorage.getItem("dau_admin_key") || "",
-          ),
-        ),
-      );
+      const images = await Promise.all(Array.from(files).map((file) => uploadImage(file)));
       for (const image of images) {
         editor.chain().focus().setImage({ src: image.url, alt: image.altText }).run();
       }
@@ -219,10 +203,7 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
     if (!file) return;
     setUploading(true);
     try {
-      const image = await uploadImage(
-        file,
-        adminKey || sessionStorage.getItem("dau_admin_key") || "",
-      );
+      const image = await uploadImage(file);
       updateField("imageUrl", image.url);
       if (!form.ogImageUrl) updateField("ogImageUrl", image.url);
       setMessage("Đã upload ảnh đại diện.");
@@ -251,8 +232,6 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
     if (!editor) return;
     setSaving(true);
     setMessage("");
-    const effectiveKey = adminKey || sessionStorage.getItem("dau_admin_key") || "";
-    if (adminKey) sessionStorage.setItem("dau_admin_key", adminKey);
     try {
       const payload = {
         ...form,
@@ -265,10 +244,8 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
         articleSlug ? `/api/articles/${articleSlug}` : "/api/articles",
         {
           method: articleSlug ? "PATCH" : "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(effectiveKey ? { "X-API-Key": effectiveKey } : {}),
-          },
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         },
       );
@@ -297,6 +274,7 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
             <h1>{articleSlug ? "Chỉnh sửa bài viết" : "Tạo bài viết mới"}</h1>
           </div>
           <div className={styles.headerActions}>
+            <Link href="/admin/articles">← Danh sách bài viết</Link>
             {articleSlug && (
               <a href={`/${form.slug || articleSlug}`} target="_blank" rel="noreferrer">
                 Xem bài
@@ -452,23 +430,6 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
               <label className={styles.field}><span>Canonical URL</span><input value={form.canonicalUrl} onChange={(event) => updateField("canonicalUrl", event.target.value)} /></label>
               <label className={styles.field}><span>Ảnh Open Graph</span><input value={form.ogImageUrl} onChange={(event) => updateField("ogImageUrl", event.target.value)} /></label>
               <label><input type="checkbox" checked={form.noIndex} onChange={(event) => updateField("noIndex", event.target.checked)} /> Không index bài viết</label>
-            </section>
-
-            <section className={styles.panel}>
-              <h2>Xác thực API</h2>
-              <label className={styles.field}>
-                <span>Admin API key</span>
-                <input
-                  type="password"
-                  value={adminKey}
-                  onChange={(event) => {
-                    const value = event.target.value;
-                    sessionStorage.setItem("dau_admin_key", value);
-                    setAdminKey(value);
-                  }}
-                  autoComplete="current-password"
-                />
-              </label>
             </section>
           </aside>
         </div>

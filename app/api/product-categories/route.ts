@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   try {
     const includeUnpublished =
       parseBoolean(new URL(request.url).searchParams.get("includeUnpublished")) ?? false;
-    if (includeUnpublished) requireAdmin(request);
+    if (includeUnpublished) await requireAdmin(request);
     const categories = await listProductCategories({
       published: includeUnpublished ? undefined : true,
     });
@@ -26,7 +26,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const input = productCategoryInputSchema.parse(await request.json());
     const slug = slugify(input.slug || input.name);
     if (!slug) throw new ApiError(400, "Không thể tạo slug từ tên danh mục.");

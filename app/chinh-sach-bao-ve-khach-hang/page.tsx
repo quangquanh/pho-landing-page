@@ -4,6 +4,9 @@ import { getStaticPage } from "@/src/site/page-config";
 
 export const metadata: Metadata = {
   title: getStaticPage("chinh-sach-bao-ve-khach-hang").title,
+  alternates: {
+    languages: { vi: "/chinh-sach-bao-ve-khach-hang", en: "/en/chinh-sach-bao-ve-khach-hang" },
+  },
 };
 
 export default function CustomerProtectionPage() {

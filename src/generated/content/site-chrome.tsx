@@ -275,7 +275,7 @@ export function SiteHeader() {
                 {"className":""},
                 h(
                   "a",
-                  {"href":"javascript:;","data-clone-backend-pending":"true"},
+                  {"href":"/en"},
                   "English"
                 )
               )

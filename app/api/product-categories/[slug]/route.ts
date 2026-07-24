@@ -19,7 +19,7 @@ export async function GET(request: Request, { params }: Context) {
     const category = await getProductCategory(slug);
     const includeUnpublished =
       new URL(request.url).searchParams.get("includeUnpublished") === "true";
-    if (includeUnpublished) requireAdmin(request);
+    if (includeUnpublished) await requireAdmin(request);
     if (!category || (!category.published && !includeUnpublished)) {
       throw new ApiError(404, "Không tìm thấy danh mục món.");
     }
@@ -31,7 +31,7 @@ export async function GET(request: Request, { params }: Context) {
 
 export async function PATCH(request: Request, { params }: Context) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const { slug } = await params;
     const input = productCategoryPatchSchema.parse(await request.json());
     const patch = input.slug ? { ...input, slug: slugify(input.slug) } : input;
@@ -46,7 +46,7 @@ export async function PATCH(request: Request, { params }: Context) {
 
 export async function DELETE(request: Request, { params }: Context) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const { slug } = await params;
     if (!(await deleteProductCategory(slug))) {
       throw new ApiError(404, "Không tìm thấy danh mục món.");

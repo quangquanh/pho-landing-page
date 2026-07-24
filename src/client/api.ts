@@ -61,6 +61,23 @@ export function createReservation(input: ReservationInput) {
   });
 }
 
+export function getReservationAvailability(branch: string, date: string) {
+  const params = new URLSearchParams({ branch, date });
+  return requestJson<{
+    data: {
+      branch: {
+        name: string;
+        capacity: number;
+        slotMinutes: number;
+        openingTime: string;
+        closingTime: string;
+      };
+      date: string;
+      slots: Array<{ time: string; remaining: number }>;
+    };
+  }>(`/api/reservations/availability?${params}`);
+}
+
 export type PuppetBookingInput = {
   fullName: string;
   phone: string;
@@ -87,6 +104,8 @@ export type Cart = {
       slug: string;
       name: string;
       imageUrl: string;
+      stock: number;
+      trackInventory: boolean;
     };
   }>;
   itemCount: number;
@@ -127,6 +146,8 @@ export type OrderInput = {
   phone: string;
   address: string;
   note: string;
+  shippingMethod: "delivery" | "pickup";
+  couponCode: string;
 };
 
 export function createOrder(input: OrderInput) {
@@ -135,5 +156,118 @@ export function createOrder(input: OrderInput) {
   }>("/api/orders", {
     method: "POST",
     body: JSON.stringify(input),
+  });
+}
+
+export type CheckoutQuote = {
+  subtotal: number;
+  discount: number;
+  shippingFee: number;
+  total: number;
+  shippingMethod: "delivery" | "pickup";
+  couponCode: string;
+  couponDescription: string;
+  freeShippingThreshold: number;
+};
+
+export function getCheckoutQuote(input: {
+  shippingMethod: "delivery" | "pickup";
+  couponCode: string;
+}) {
+  return requestJson<{ data: CheckoutQuote }>("/api/checkout/quote", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export type Customer = {
+  id: number;
+  email: string;
+  fullName: string;
+  phone: string;
+  role: string;
+  createdAt: string;
+};
+
+export function loginCustomer(input: { email: string; password: string }) {
+  return requestJson<{ data: Customer }>("/api/auth/login", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export function registerCustomer(input: {
+  email: string;
+  password: string;
+  fullName: string;
+  phone: string;
+}) {
+  return requestJson<{ data: Customer }>("/api/auth/register", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export function logoutCustomer() {
+  return requestJson<{ data: { authenticated: false } }>("/api/auth/logout", {
+    method: "POST",
+  });
+}
+
+export function updateCustomerProfile(input: {
+  fullName: string;
+  phone: string;
+}) {
+  return requestJson<{ data: Customer }>("/api/account/profile", {
+    method: "PATCH",
+    body: JSON.stringify(input),
+  });
+}
+
+export type CustomerOrder = {
+  id: number;
+  orderNumber: string;
+  fullName: string;
+  phone: string;
+  address: string;
+  subtotal: number;
+  discount: number;
+  shippingFee: number;
+  shippingMethod: string;
+  couponCode: string;
+  total: number;
+  status: string;
+  createdAt: string;
+  items: Array<{
+    id: number;
+    productName: string;
+    unitPrice: number;
+    quantity: number;
+    lineTotal: number;
+  }>;
+};
+
+export function trackOrder(orderNumber: string, phone: string) {
+  const params = new URLSearchParams({ orderNumber, phone });
+  return requestJson<{ data: CustomerOrder }>(`/api/orders/track?${params}`);
+}
+
+export function getCustomerOrders() {
+  return requestJson<{ data: CustomerOrder[] }>("/api/account/orders");
+}
+
+export function requestPasswordReset(email: string) {
+  return requestJson<{
+    data: { message: string; resetUrl?: string };
+  }>("/api/auth/forgot-password", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+export function resetCustomerPassword(token: string, password: string) {
+  return requestJson<{ data: { message: string } }>("/api/auth/reset-password", {
+    method: "POST",
+    body: JSON.stringify({ token, password }),
   });
 }

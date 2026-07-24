@@ -7,7 +7,54 @@ const h = (
   ...children: ReactNode[]
 ) => createElement(type, props, ...children);
 
-export default function HomeContent() {
+type HomeProduct = {
+  slug: string;
+  name: string;
+  imageUrl: string;
+};
+
+type HomeArticle = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  imageUrl: string;
+  publishedAt: Date | string | null;
+  createdAt: Date | string;
+};
+
+const fallbackProducts: HomeProduct[] = [
+  { slug: "cha-muc", name: "Chả Mực", imageUrl: "/apps/uploads/2025/09/DauHomemade-13-05-20250406-400x400.jpg" },
+  { slug: "bun-dau-homemade-2", name: "Bún đậu Homemade đặc biệt", imageUrl: "/apps/uploads/2021/10/dặc-biệt-1-scaled-e1672555436164-400x400.jpg" },
+  { slug: "bun-dau-homemade-1", name: "Bún đậu Homemade", imageUrl: "/apps/uploads/2021/10/DSC5806-1-400x400.jpg" },
+];
+
+const fallbackArticles: HomeArticle[] = [
+  { slug: "dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon", title: "ĐẬU 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN", excerpt: "Ngôi nhà mới của Đậu mang một dáng vẻ rất riêng và gần Hà Nội hơn.", imageUrl: "/apps/uploads/2026/07/IMG_9941-400x270.jpg", publishedAt: "2026-07-13T07:00:00+07:00", createdAt: "2026-07-13T07:00:00+07:00" },
+  { slug: "nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi", title: "NHÀ MỚI 42 NGUYỄN TRƯỜNG TỘ MỜI CẢ NHÀ GHÉ CHƠI", excerpt: "Sau những ngày tất bật chuẩn bị, căn nhà mới của Đậu đã chính thức mở cửa.", imageUrl: "/apps/uploads/2026/07/DSC03158-400x270.jpg", publishedAt: "2026-07-11T07:10:00+07:00", createdAt: "2026-07-11T07:10:00+07:00" },
+  { slug: "quay-nong-ha-noi-mon-ngon-moi-nha-dau", title: "QUẨY NÓNG HÀ NỘI – MÓN NGON MỚI NHÀ ĐẬU", excerpt: "Có những món ăn không chỉ để no mà còn để nhớ.", imageUrl: "/apps/uploads/2026/07/Untitled-3-01-400x270.png", publishedAt: "2026-07-01T07:12:00+07:00", createdAt: "2026-07-01T07:12:00+07:00" },
+];
+
+function homeDate(article: HomeArticle) {
+  const date = new Date(article.publishedAt || article.createdAt);
+  return new Intl.DateTimeFormat("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    timeZone: "Asia/Ho_Chi_Minh",
+  }).format(date).toUpperCase();
+}
+
+export default function HomeContent({
+  featuredProducts = fallbackProducts,
+  latestArticles = fallbackArticles,
+}: {
+  featuredProducts?: HomeProduct[];
+  latestArticles?: HomeArticle[];
+}) {
+  const products = [...featuredProducts, ...fallbackProducts].slice(0, 3);
+  const articles = [...latestArticles, ...fallbackArticles].slice(0, 3);
   return h(
     Fragment,
     null,
@@ -629,11 +676,11 @@ export default function HomeContent() {
                             " ",
                             h(
                               "a",
-                              {"href":"/san-pham/cha-muc/"},
+                              {"href":`/san-pham/${products[0].slug}/`},
                               " ",
                               h(
                                 "img",
-                                {"width":"400","height":"400","src":"/apps/uploads/2025/09/DauHomemade-13-05-20250406-400x400.jpg","className":"img-fluid zoom wp-post-image","alt":"","decoding":"async","srcSet":"/apps/uploads/2025/09/DauHomemade-13-05-20250406-400x400.jpg 400w, /apps/uploads/2025/09/DauHomemade-13-05-20250406-100x100.jpg 100w","sizes":"(max-width: 400px) 100vw, 400px"}
+                                {"width":"400","height":"400","src":products[0].imageUrl,"className":"img-fluid zoom wp-post-image","alt":products[0].name,"decoding":"async","sizes":"(max-width: 400px) 100vw, 400px"}
                               ),
                               " "
                             )
@@ -644,8 +691,8 @@ export default function HomeContent() {
                             " ",
                             h(
                               "a",
-                              {"href":"/san-pham/cha-muc/"},
-                              "Chả Mực"
+                              {"href":`/san-pham/${products[0].slug}/`},
+                              products[0].name
                             )
                           )
                         )
@@ -662,11 +709,11 @@ export default function HomeContent() {
                             " ",
                             h(
                               "a",
-                              {"href":"/san-pham/bun-dau-homemade-2/"},
+                              {"href":`/san-pham/${products[1].slug}/`},
                               " ",
                               h(
                                 "img",
-                                {"width":"400","height":"400","src":"/apps/uploads/2021/10/dặc-biệt-1-scaled-e1672555436164-400x400.jpg","className":"img-fluid zoom wp-post-image","alt":"","decoding":"async","srcSet":"/apps/uploads/2021/10/dặc-biệt-1-scaled-e1672555436164-400x400.jpg 400w, /apps/uploads/2021/10/dặc-biệt-1-scaled-e1672555436164-100x100.jpg 100w","sizes":"(max-width: 400px) 100vw, 400px"}
+                                {"width":"400","height":"400","src":products[1].imageUrl,"className":"img-fluid zoom wp-post-image","alt":products[1].name,"decoding":"async","sizes":"(max-width: 400px) 100vw, 400px"}
                               ),
                               " "
                             )
@@ -677,8 +724,8 @@ export default function HomeContent() {
                             " ",
                             h(
                               "a",
-                              {"href":"/san-pham/bun-dau-homemade-2/"},
-                              "Bún đậu Homemade đặc biệt"
+                              {"href":`/san-pham/${products[1].slug}/`},
+                              products[1].name
                             )
                           )
                         )
@@ -695,11 +742,11 @@ export default function HomeContent() {
                             " ",
                             h(
                               "a",
-                              {"href":"/san-pham/bun-dau-homemade-1/"},
+                              {"href":`/san-pham/${products[2].slug}/`},
                               " ",
                               h(
                                 "img",
-                                {"width":"400","height":"400","src":"/apps/uploads/2021/10/DSC5806-1-400x400.jpg","className":"img-fluid zoom wp-post-image","alt":"","decoding":"async","srcSet":"/apps/uploads/2021/10/DSC5806-1-400x400.jpg 400w, /apps/uploads/2021/10/DSC5806-1-100x100.jpg 100w","sizes":"(max-width: 400px) 100vw, 400px"}
+                                {"width":"400","height":"400","src":products[2].imageUrl,"className":"img-fluid zoom wp-post-image","alt":products[2].name,"decoding":"async","sizes":"(max-width: 400px) 100vw, 400px"}
                               ),
                               " "
                             )
@@ -710,8 +757,8 @@ export default function HomeContent() {
                             " ",
                             h(
                               "a",
-                              {"href":"/san-pham/bun-dau-homemade-1/"},
-                              "Bún đậu Homemade"
+                              {"href":`/san-pham/${products[2].slug}/`},
+                              products[2].name
                             )
                           )
                         )
@@ -902,11 +949,11 @@ export default function HomeContent() {
                   " ",
                   h(
                     "a",
-                    {"href":"/dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/"},
+                    {"href":`/${articles[0].slug}/`},
                     " ",
                     h(
                       "img",
-                      {"width":"400","height":"270","src":"/apps/uploads/2026/07/IMG_9941-400x270.jpg","className":"img-fluid zoom wp-post-image","alt":"","decoding":"async"}
+                      {"width":"400","height":"270","src":articles[0].imageUrl,"className":"img-fluid zoom wp-post-image","alt":articles[0].title,"decoding":"async"}
                     ),
                     " "
                   )
@@ -914,7 +961,7 @@ export default function HomeContent() {
                 h(
                   "div",
                   {"className":"date_info"},
-                  " 17 GIỜ 07 PHÚT - 13 THÁNG 07 2026"
+                  homeDate(articles[0])
                 ),
                 h(
                   "div",
@@ -922,19 +969,19 @@ export default function HomeContent() {
                   " ",
                   h(
                     "a",
-                    {"href":"/dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/"},
-                    "ĐẬU 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN"
+                    {"href":`/${articles[0].slug}/`},
+                    articles[0].title
                   )
                 ),
                 h(
                   "p",
                   null,
-                  "NGÔI NHÀ MỚI CỦA ĐẬU Ngôi nhà mới của Đậu tọa lạc trên con đường…"
+                  articles[0].excerpt
                 ),
                 " ",
                 h(
                   "a",
-                  {"href":"/dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/","className":"read_more"},
+                  {"href":`/${articles[0].slug}/`,"className":"read_more"},
                   "ĐỌC TIẾP"
                 )
               ),
@@ -947,11 +994,11 @@ export default function HomeContent() {
                   " ",
                   h(
                     "a",
-                    {"href":"/nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi/"},
+                    {"href":`/${articles[1].slug}/`},
                     " ",
                     h(
                       "img",
-                      {"width":"400","height":"270","src":"/apps/uploads/2026/07/DSC03158-400x270.jpg","className":"img-fluid zoom wp-post-image","alt":"","decoding":"async"}
+                      {"width":"400","height":"270","src":articles[1].imageUrl,"className":"img-fluid zoom wp-post-image","alt":articles[1].title,"decoding":"async"}
                     ),
                     " "
                   )
@@ -959,7 +1006,7 @@ export default function HomeContent() {
                 h(
                   "div",
                   {"className":"date_info"},
-                  " 10 GIỜ 07 PHÚT - 11 THÁNG 07 2026"
+                  homeDate(articles[1])
                 ),
                 h(
                   "div",
@@ -967,19 +1014,19 @@ export default function HomeContent() {
                   " ",
                   h(
                     "a",
-                    {"href":"/nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi/"},
-                    "NHÀ MỚI 42 NGUYỄN TRƯỜNG TỘ MỜI CẢ NHÀ GHÉ CHƠI"
+                    {"href":`/${articles[1].slug}/`},
+                    articles[1].title
                   )
                 ),
                 h(
                   "p",
                   null,
-                  "​Thưa cả nhà, Sau những ngày tất bật chuẩn bị, hôm nay căn nhà mới…"
+                  articles[1].excerpt
                 ),
                 " ",
                 h(
                   "a",
-                  {"href":"/nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi/","className":"read_more"},
+                  {"href":`/${articles[1].slug}/`,"className":"read_more"},
                   "ĐỌC TIẾP"
                 )
               ),
@@ -992,11 +1039,11 @@ export default function HomeContent() {
                   " ",
                   h(
                     "a",
-                    {"href":"/quay-nong-ha-noi-mon-ngon-moi-nha-dau/"},
+                    {"href":`/${articles[2].slug}/`},
                     " ",
                     h(
                       "img",
-                      {"width":"400","height":"270","src":"/apps/uploads/2026/07/Untitled-3-01-400x270.png","className":"img-fluid zoom wp-post-image","alt":"","decoding":"async"}
+                      {"width":"400","height":"270","src":articles[2].imageUrl,"className":"img-fluid zoom wp-post-image","alt":articles[2].title,"decoding":"async"}
                     ),
                     " "
                   )
@@ -1004,7 +1051,7 @@ export default function HomeContent() {
                 h(
                   "div",
                   {"className":"date_info"},
-                  " 12 GIỜ 07 PHÚT - 01 THÁNG 07 2026"
+                  homeDate(articles[2])
                 ),
                 h(
                   "div",
@@ -1012,19 +1059,19 @@ export default function HomeContent() {
                   " ",
                   h(
                     "a",
-                    {"href":"/quay-nong-ha-noi-mon-ngon-moi-nha-dau/"},
-                    "QUẨY NỐNG HÀ NỘI – MÓN NGON MỚI NHÀ ĐẬU"
+                    {"href":`/${articles[2].slug}/`},
+                    articles[2].title
                   )
                 ),
                 h(
                   "p",
                   null,
-                  "Có những món ăn không chỉ để no, mà còn để nhớ. Giống như hình…"
+                  articles[2].excerpt
                 ),
                 " ",
                 h(
                   "a",
-                  {"href":"/quay-nong-ha-noi-mon-ngon-moi-nha-dau/","className":"read_more"},
+                  {"href":`/${articles[2].slug}/`,"className":"read_more"},
                   "ĐỌC TIẾP"
                 )
               )

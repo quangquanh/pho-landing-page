@@ -9,9 +9,14 @@ export function useSiteActions() {
     const navigation = document.querySelector<HTMLElement>(".nav_primary");
     const cartButton = document.querySelector<HTMLElement>(".cart_mini");
     const cart = document.querySelector<HTMLElement>(".cart_info");
-    const orderButton = document.querySelector<HTMLElement>(".order_cta a");
-    const modal = document.querySelector<HTMLElement>("#order_form");
-    const closeButton = modal?.querySelector<HTMLElement>(".close");
+    const modalTriggers = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-toggle="modal"][data-target^="#"]'),
+    );
+    const modals = Array.from(document.querySelectorAll<HTMLElement>(".modal[id]"));
+    const closeButtons = modals.map((modal) => ({
+      modal,
+      button: modal.querySelector<HTMLElement>(".close"),
+    }));
     const commerceForms = Array.from(
       document.querySelectorAll<HTMLFormElement>(
         "form.woocommerce-form-login, form.woocommerce-form-register, form.lost_reset_password",
@@ -39,8 +44,7 @@ export function useSiteActions() {
       if (cart) cart.style.display = cart.style.display === "block" ? "none" : "block";
     };
 
-    const closeModal = () => {
-      if (!modal) return;
+    const closeModal = (modal: HTMLElement) => {
       modal.classList.remove("show");
       modal.style.display = "none";
       modal.removeAttribute("aria-modal");
@@ -48,9 +52,7 @@ export function useSiteActions() {
       document.body.classList.remove("modal-open");
     };
 
-    const openModal = (event: Event) => {
-      event.preventDefault();
-      if (!modal) return;
+    const openModal = (modal: HTMLElement) => {
       modal.classList.add("show");
       modal.style.display = "block";
       modal.setAttribute("aria-modal", "true");
@@ -58,8 +60,25 @@ export function useSiteActions() {
       document.body.classList.add("modal-open");
     };
 
-    const closeModalFromBackdrop = (event: Event) => {
-      if (event.target === modal) closeModal();
+    const handleTriggerClick = (event: Event) => {
+      const trigger = event.currentTarget as HTMLElement;
+      const targetSelector = trigger.getAttribute("data-target");
+      const modal = targetSelector ? document.querySelector<HTMLElement>(targetSelector) : null;
+      if (!modal) return;
+      event.preventDefault();
+      openModal(modal);
+    };
+
+    const handleCloseClick = (event: Event) => {
+      const button = event.currentTarget as HTMLElement;
+      const modal = button.closest<HTMLElement>(".modal[id]");
+      if (modal) closeModal(modal);
+    };
+
+    const handleBackdropClick = (event: Event) => {
+      if (event.target instanceof HTMLElement && event.target.classList.contains("modal")) {
+        closeModal(event.target);
+      }
     };
 
     const preventWithMessage = (message: string) => (event: Event) => {
@@ -77,9 +96,9 @@ export function useSiteActions() {
     menu?.addEventListener("click", toggleMenu);
     document.addEventListener("click", closeMenu);
     cartButton?.addEventListener("click", toggleCart);
-    orderButton?.addEventListener("click", openModal);
-    closeButton?.addEventListener("click", closeModal);
-    modal?.addEventListener("click", closeModalFromBackdrop);
+    modalTriggers.forEach((trigger) => trigger.addEventListener("click", handleTriggerClick));
+    closeButtons.forEach(({ button }) => button?.addEventListener("click", handleCloseClick));
+    modals.forEach((modal) => modal.addEventListener("click", handleBackdropClick));
     commerceForms.forEach((form) => form.addEventListener("submit", submitCommerce));
     pendingLinks.forEach((link) => link.addEventListener("click", showPending));
 
@@ -87,9 +106,9 @@ export function useSiteActions() {
       menu?.removeEventListener("click", toggleMenu);
       document.removeEventListener("click", closeMenu);
       cartButton?.removeEventListener("click", toggleCart);
-      orderButton?.removeEventListener("click", openModal);
-      closeButton?.removeEventListener("click", closeModal);
-      modal?.removeEventListener("click", closeModalFromBackdrop);
+      modalTriggers.forEach((trigger) => trigger.removeEventListener("click", handleTriggerClick));
+      closeButtons.forEach(({ button }) => button?.removeEventListener("click", handleCloseClick));
+      modals.forEach((modal) => modal.removeEventListener("click", handleBackdropClick));
       commerceForms.forEach((form) => form.removeEventListener("submit", submitCommerce));
       pendingLinks.forEach((link) => link.removeEventListener("click", showPending));
     };

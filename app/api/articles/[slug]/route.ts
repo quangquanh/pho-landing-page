@@ -18,7 +18,7 @@ export async function GET(request: Request, { params }: Context) {
     const { slug } = await params;
     const article = await getArticle(slug);
     const includeUnpublished = new URL(request.url).searchParams.get("includeUnpublished") === "true";
-    if (includeUnpublished) requireAdmin(request);
+    if (includeUnpublished) await requireAdmin(request);
     if (!article || (!article.published && !includeUnpublished)) {
       throw new ApiError(404, "Không tìm thấy bài viết.");
     }
@@ -30,13 +30,14 @@ export async function GET(request: Request, { params }: Context) {
 
 export async function PATCH(request: Request, { params }: Context) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const { slug } = await params;
     const input = articlePatchSchema.parse(await request.json());
     const patch = input.slug ? { ...input, slug: slugify(input.slug) } : input;
     const article = await updateArticle(slug, patch);
     if (!article) throw new ApiError(404, "Không tìm thấy bài viết.");
     revalidatePath("/tin-tuc");
+    revalidatePath("/");
     revalidatePath(`/${slug}`);
     return Response.json({ data: article });
   } catch (error) {
@@ -46,10 +47,11 @@ export async function PATCH(request: Request, { params }: Context) {
 
 export async function DELETE(request: Request, { params }: Context) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const { slug } = await params;
     if (!(await deleteArticle(slug))) throw new ApiError(404, "Không tìm thấy bài viết.");
     revalidatePath("/tin-tuc");
+    revalidatePath("/");
     return new Response(null, { status: 204 });
   } catch (error) {
     return errorResponse(error);

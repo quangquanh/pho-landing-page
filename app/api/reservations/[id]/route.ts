@@ -19,7 +19,7 @@ function parseId(value: string) {
 
 export async function PATCH(request: Request, { params }: Context) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const id = parseId((await params).id);
     const input = reservationStatusSchema.parse(await request.json());
     const reservation = await updateReservationStatus(id, input.status as ReservationStatus);
@@ -32,7 +32,7 @@ export async function PATCH(request: Request, { params }: Context) {
 
 export async function DELETE(request: Request, { params }: Context) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const id = parseId((await params).id);
     if (!(await deleteReservation(id))) {
       throw new ApiError(404, "Không tìm thấy yêu cầu đặt bàn.");

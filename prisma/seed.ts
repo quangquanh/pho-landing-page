@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { prisma } from "../src/server/db/prisma";
+import { hashPassword } from "../src/server/security/password";
 
 const products = [
   ["bao-tu-om-sau", "Bao tử om sấu", 189000, "/apps/uploads/2024/03/BAO-TU-OM-SAU-400x270.png", "Món ngon có nước dùng ngọt thanh với thành sấu dịu nhẹ."],
@@ -28,6 +29,50 @@ const productCategories = [
   ["ai-roi-cung-khat", "Ai rồi cũng khát"],
   ["luong-thuc-nha-dau", "Lương thực nhà Đậu"],
 ] as const;
+
+const branches = [
+  ["nguyen-gia-tri", "CHI NHÁNH NGUYỄN GIA TRÍ", "213 Nguyễn Gia Trí, phường Thạnh Mỹ Tây, TP.HCM", "0901.088.284", 10.80161, 106.71479],
+  ["phu-my-hung", "CHI NHÁNH PHÚ MỸ HƯNG", "Shop S75-1 Sky Garden 3 - R1-3, 24 Phạm Văn Nghị, phường Tân Hưng, TP.HCM", "0939.708.486", 10.72974, 106.70429],
+  ["quoc-huong", "CHI NHÁNH QUỐC HƯƠNG", "14R Quốc Hương, phường An Khánh, TP.HCM", "0937.888.284", 10.80388, 106.73527],
+  ["dong-den", "CHI NHÁNH ĐỒNG ĐEN", "241 Đồng Đen, phường Bảy Hiền, TP.HCM", "0932.488.284", 10.786847, 106.643531],
+  ["nguyen-truong-to", "CHI NHÁNH NGUYỄN TRƯỜNG TỘ", "42 Nguyễn Trường Tộ, phường Xóm Chiếu, TP.HCM", "0931.088.284", 10.7640249, 106.7043575],
+  ["nguyen-van-trang", "CHI NHÁNH NGUYỄN VĂN TRÁNG", "01 Nguyễn Văn Tráng, phường Bến Thành, TP.HCM", "0939.888.284", 10.76973, 106.69265],
+  ["phan-xich-long", "CHI NHÁNH PHAN XÍCH LONG", "25 Phan Xích Long, phường Gia Định, TP.HCM", "0938.888.284", 10.7967425, 106.6908972],
+  ["hong-ha", "CHI NHÁNH HỒNG HÀ", "06 Hồng Hà, phường Tân Sơn Hòa, TP.HCM", "0938.088.284", 10.8132619, 106.6665338],
+] as const;
+
+const primaryNavigation = [
+  ["Trang chủ", "/"],
+  ["Menu", "/menu/"],
+  ["Múa rối nước", "/mua-roi-nuoc/"],
+  ["Tin tức – sự kiện", "/tin-tuc/"],
+  ["Tuyển dụng", "/tuyen-dung/"],
+  ["Hệ thống cửa hàng", "/cua-hang/"],
+  ["NHƯỢNG QUYỀN ĐẬU HOMEMADE", "/nhuong-quyen-dau-homemade/"],
+] as const;
+
+const footerNavigation = [
+  ["Trang chủ", "/"],
+  ["Cửa hàng", "/cua-hang/"],
+  ["Múa rối nước", "/mua-roi-nuoc/"],
+  ["Menu", "/menu/"],
+  ["Tuyển dụng", "/tuyen-dung/"],
+  ["Tin tức – sự kiện", "/tin-tuc/"],
+  ["Chính sách bảo vệ khách hàng", "/chinh-sach-bao-ve-khach-hang/"],
+  ["Chính sách đổi trả", "/chinh-sach-doi-tra/"],
+] as const;
+
+const siteSettings = {
+  company_name: "CÔNG TY TRÁCH NHIỆM HỮU HẠN ĐẬU HOMEMADE",
+  company_address: "91 Xuân Thuỷ, phường Thảo Điền, TP. Hồ Chí Minh",
+  company_phone: "0938088284",
+  company_email: "info@dauhomemade.com",
+  company_tax_code: "0314520024",
+  facebook_url: "https://www.facebook.com/BunDauMamTomDauHomemade",
+  youtube_url: "https://www.youtube.com/channel/UCkWJsDes9HksyaD65sKZbOw/featured",
+  shipping_fee: "30000",
+  free_shipping_threshold: "500000",
+} as const;
 
 const productCategoryBySlug: Record<string, string> = {
   "bao-tu-om-sau": "mon-chinh-nha-dau",
@@ -189,6 +234,94 @@ const jobs = [
 ] as const;
 
 async function main() {
+  for (const [index, [slug, name, address, phone, latitude, longitude]] of branches.entries()) {
+    await prisma.branch.upsert({
+      where: { slug },
+      update: {
+        name,
+        address,
+        phone,
+        latitude,
+        longitude,
+        sortOrder: index,
+        published: true,
+        capacity: 60,
+        slotMinutes: 30,
+        openingTime: "10:00",
+        closingTime: "22:00",
+      },
+      create: {
+        slug,
+        name,
+        address,
+        phone,
+        latitude,
+        longitude,
+        sortOrder: index,
+        published: true,
+        capacity: 60,
+        slotMinutes: 30,
+        openingTime: "10:00",
+        closingTime: "22:00",
+      },
+    });
+  }
+
+  for (const [placement, items] of [
+    ["primary", primaryNavigation],
+    ["footer", footerNavigation],
+  ] as const) {
+    await prisma.navigationItem.deleteMany({ where: { placement } });
+    await prisma.navigationItem.createMany({
+      data: items.map(([label, href], sortOrder) => ({
+        label,
+        href,
+        placement,
+        sortOrder,
+        published: true,
+      })),
+    });
+  }
+
+  for (const [key, value] of Object.entries(siteSettings)) {
+    await prisma.siteSetting.upsert({
+      where: { key },
+      update: { value, group: "general" },
+      create: { key, value, group: "general" },
+    });
+  }
+
+  const demoEmail = "demo@dauhomemade.local";
+  const demoPasswordHash = await hashPassword("DauHomemade123!");
+  await prisma.user.upsert({
+    where: { email: demoEmail },
+    update: { fullName: "Khách hàng Đậu", phone: "0900000000", active: true },
+    create: {
+      email: demoEmail,
+      passwordHash: demoPasswordHash,
+      fullName: "Khách hàng Đậu",
+      phone: "0900000000",
+      active: true,
+    },
+  });
+
+  const adminEmail = process.env.ADMIN_SEED_EMAIL ?? "admin@dauhomemade.local";
+  const adminPasswordHash = await hashPassword(
+    process.env.ADMIN_SEED_PASSWORD ?? "DauAdmin123!",
+  );
+  await prisma.user.upsert({
+    where: { email: adminEmail },
+    update: { role: "admin", active: true },
+    create: {
+      email: adminEmail,
+      passwordHash: adminPasswordHash,
+      fullName: "Quản trị viên",
+      phone: "",
+      role: "admin",
+      active: true,
+    },
+  });
+
   for (const [index, [slug, name]] of productCategories.entries()) {
     await prisma.productCategory.upsert({
       where: { slug },
@@ -201,6 +334,10 @@ async function main() {
     const categorySlug = productCategoryBySlug[slug];
     const categoryName =
       productCategories.find(([candidate]) => candidate === categorySlug)?.[1] ?? "";
+    const featured =
+      slug === "cha-muc" ||
+      slug === "bun-dau-homemade-2" ||
+      slug === "bun-dau-homemade-1";
     await prisma.product.upsert({
       where: { slug },
       update: {
@@ -208,6 +345,9 @@ async function main() {
         price,
         imageUrl,
         description,
+        featured,
+        stock: 100,
+        trackInventory: true,
         category: categoryName,
         categoryRecord: { connect: { slug: categorySlug } },
       },
@@ -220,7 +360,9 @@ async function main() {
         description,
         category: categoryName,
         categoryRecord: { connect: { slug: categorySlug } },
-        featured: slug === "bun-dau-homemade-2" || slug === "bao-tu-om-sau",
+        featured,
+        stock: 100,
+        trackInventory: true,
         published: true,
         sortOrder: products.findIndex((product) => product[0] === slug),
       },
@@ -270,8 +412,29 @@ async function main() {
     });
   }
 
+  await prisma.coupon.upsert({
+    where: { code: "CHAONHADAU" },
+    update: {
+      description: "Giảm 10% cho đơn đầu tiên, tối đa 50.000 ₫",
+      discountType: "percent",
+      value: 10,
+      minOrder: 200000,
+      maxDiscount: 50000,
+      active: true,
+    },
+    create: {
+      code: "CHAONHADAU",
+      description: "Giảm 10% cho đơn đầu tiên, tối đa 50.000 ₫",
+      discountType: "percent",
+      value: 10,
+      minOrder: 200000,
+      maxDiscount: 50000,
+      active: true,
+    },
+  });
+
   console.log(
-    `Đã seed ${productCategories.length} danh mục, ${products.length} sản phẩm, ${articles.length} bài viết và ${jobs.length} tin tuyển dụng.`,
+    `Đã seed ${branches.length} chi nhánh, ${productCategories.length} danh mục, ${products.length} sản phẩm, ${articles.length} bài viết, ${jobs.length} tin tuyển dụng và tài khoản demo.`,
   );
 }
 

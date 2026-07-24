@@ -5,6 +5,7 @@ import {
   ClientApiError,
   createPuppetBooking,
   createReservation,
+  getReservationAvailability,
   type PuppetBookingInput,
   type ReservationInput,
 } from "@/src/client/api";
@@ -123,6 +124,46 @@ export function useReservationForms() {
       const isTableReservation = Boolean(
         form.querySelector<HTMLInputElement>('input[name="full_name"]'),
       );
+
+      if (isTableReservation) {
+        const branchSelect = form.querySelector<HTMLSelectElement>('select[name="branch"]');
+        const timeInput = form.querySelector<HTMLInputElement>('input[name="time_info"]');
+        const listId = `reservation-slots-${cleanup.length}`;
+        const slotList = document.createElement("datalist");
+        slotList.id = listId;
+        form.append(slotList);
+        if (timeInput) timeInput.setAttribute("list", listId);
+
+        const updateSlots = async () => {
+          if (!branchSelect?.value || !dateInput?.value || !timeInput) return;
+          try {
+            const { data } = await getReservationAvailability(
+              branchSelect.value,
+              dateInput.value,
+            );
+            slotList.replaceChildren(
+              ...data.slots
+                .filter((slot) => slot.remaining > 0)
+                .map((slot) => {
+                  const option = document.createElement("option");
+                  option.value = slot.time;
+                  option.label = `Còn ${slot.remaining} chỗ`;
+                  return option;
+                }),
+            );
+            timeInput.placeholder = `${data.branch.openingTime} – ${data.branch.closingTime}`;
+          } catch {
+            slotList.replaceChildren();
+          }
+        };
+        branchSelect?.addEventListener("change", updateSlots);
+        dateInput?.addEventListener("change", updateSlots);
+        cleanup.push(() => {
+          branchSelect?.removeEventListener("change", updateSlots);
+          dateInput?.removeEventListener("change", updateSlots);
+          slotList.remove();
+        });
+      }
 
       const submit = async (event: SubmitEvent) => {
         event.preventDefault();

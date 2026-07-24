@@ -32,6 +32,7 @@ export type ProductAvgAggregateOutputType = {
   comparePrice: number | null
   categoryId: number | null
   sortOrder: number | null
+  stock: number | null
 }
 
 export type ProductSumAggregateOutputType = {
@@ -40,6 +41,7 @@ export type ProductSumAggregateOutputType = {
   comparePrice: number | null
   categoryId: number | null
   sortOrder: number | null
+  stock: number | null
 }
 
 export type ProductMinAggregateOutputType = {
@@ -58,6 +60,8 @@ export type ProductMinAggregateOutputType = {
   featured: boolean | null
   published: boolean | null
   sortOrder: number | null
+  stock: number | null
+  trackInventory: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -78,6 +82,8 @@ export type ProductMaxAggregateOutputType = {
   featured: boolean | null
   published: boolean | null
   sortOrder: number | null
+  stock: number | null
+  trackInventory: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -99,6 +105,8 @@ export type ProductCountAggregateOutputType = {
   featured: number
   published: number
   sortOrder: number
+  stock: number
+  trackInventory: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -111,6 +119,7 @@ export type ProductAvgAggregateInputType = {
   comparePrice?: true
   categoryId?: true
   sortOrder?: true
+  stock?: true
 }
 
 export type ProductSumAggregateInputType = {
@@ -119,6 +128,7 @@ export type ProductSumAggregateInputType = {
   comparePrice?: true
   categoryId?: true
   sortOrder?: true
+  stock?: true
 }
 
 export type ProductMinAggregateInputType = {
@@ -137,6 +147,8 @@ export type ProductMinAggregateInputType = {
   featured?: true
   published?: true
   sortOrder?: true
+  stock?: true
+  trackInventory?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -157,6 +169,8 @@ export type ProductMaxAggregateInputType = {
   featured?: true
   published?: true
   sortOrder?: true
+  stock?: true
+  trackInventory?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -178,6 +192,8 @@ export type ProductCountAggregateInputType = {
   featured?: true
   published?: true
   sortOrder?: true
+  stock?: true
+  trackInventory?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -286,6 +302,8 @@ export type ProductGroupByOutputType = {
   featured: boolean
   published: boolean
   sortOrder: number
+  stock: number
+  trackInventory: boolean
   createdAt: Date
   updatedAt: Date
   _count: ProductCountAggregateOutputType | null
@@ -330,6 +348,8 @@ export type ProductWhereInput = {
   featured?: Prisma.BoolFilter<"Product"> | boolean
   published?: Prisma.BoolFilter<"Product"> | boolean
   sortOrder?: Prisma.IntFilter<"Product"> | number
+  stock?: Prisma.IntFilter<"Product"> | number
+  trackInventory?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   cartItems?: Prisma.CartItemListRelationFilter
@@ -354,6 +374,8 @@ export type ProductOrderByWithRelationInput = {
   featured?: Prisma.SortOrder
   published?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  stock?: Prisma.SortOrder
+  trackInventory?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   cartItems?: Prisma.CartItemOrderByRelationAggregateInput
@@ -381,6 +403,8 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   featured?: Prisma.BoolFilter<"Product"> | boolean
   published?: Prisma.BoolFilter<"Product"> | boolean
   sortOrder?: Prisma.IntFilter<"Product"> | number
+  stock?: Prisma.IntFilter<"Product"> | number
+  trackInventory?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   cartItems?: Prisma.CartItemListRelationFilter
@@ -405,6 +429,8 @@ export type ProductOrderByWithAggregationInput = {
   featured?: Prisma.SortOrder
   published?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  stock?: Prisma.SortOrder
+  trackInventory?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProductCountOrderByAggregateInput
@@ -434,6 +460,8 @@ export type ProductScalarWhereWithAggregatesInput = {
   featured?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
   published?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
   sortOrder?: Prisma.IntWithAggregatesFilter<"Product"> | number
+  stock?: Prisma.IntWithAggregatesFilter<"Product"> | number
+  trackInventory?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
 }
@@ -453,6 +481,8 @@ export type ProductCreateInput = {
   featured?: boolean
   published?: boolean
   sortOrder?: number
+  stock?: number
+  trackInventory?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   cartItems?: Prisma.CartItemCreateNestedManyWithoutProductInput
@@ -477,6 +507,8 @@ export type ProductUncheckedCreateInput = {
   featured?: boolean
   published?: boolean
   sortOrder?: number
+  stock?: number
+  trackInventory?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
@@ -498,6 +530,8 @@ export type ProductUpdateInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cartItems?: Prisma.CartItemUpdateManyWithoutProductNestedInput
@@ -522,6 +556,8 @@ export type ProductUncheckedUpdateInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
@@ -545,6 +581,8 @@ export type ProductCreateManyInput = {
   featured?: boolean
   published?: boolean
   sortOrder?: number
+  stock?: number
+  trackInventory?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -564,6 +602,8 @@ export type ProductUpdateManyMutationInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -585,6 +625,8 @@ export type ProductUncheckedUpdateManyInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -606,6 +648,8 @@ export type ProductCountOrderByAggregateInput = {
   featured?: Prisma.SortOrder
   published?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  stock?: Prisma.SortOrder
+  trackInventory?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -616,6 +660,7 @@ export type ProductAvgOrderByAggregateInput = {
   comparePrice?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  stock?: Prisma.SortOrder
 }
 
 export type ProductMaxOrderByAggregateInput = {
@@ -634,6 +679,8 @@ export type ProductMaxOrderByAggregateInput = {
   featured?: Prisma.SortOrder
   published?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  stock?: Prisma.SortOrder
+  trackInventory?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -654,6 +701,8 @@ export type ProductMinOrderByAggregateInput = {
   featured?: Prisma.SortOrder
   published?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  stock?: Prisma.SortOrder
+  trackInventory?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -664,6 +713,7 @@ export type ProductSumOrderByAggregateInput = {
   comparePrice?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
+  stock?: Prisma.SortOrder
 }
 
 export type ProductListRelationFilter = {
@@ -801,6 +851,8 @@ export type ProductCreateWithoutCategoryRecordInput = {
   featured?: boolean
   published?: boolean
   sortOrder?: number
+  stock?: number
+  trackInventory?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   cartItems?: Prisma.CartItemCreateNestedManyWithoutProductInput
@@ -823,6 +875,8 @@ export type ProductUncheckedCreateWithoutCategoryRecordInput = {
   featured?: boolean
   published?: boolean
   sortOrder?: number
+  stock?: number
+  trackInventory?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
@@ -874,6 +928,8 @@ export type ProductScalarWhereInput = {
   featured?: Prisma.BoolFilter<"Product"> | boolean
   published?: Prisma.BoolFilter<"Product"> | boolean
   sortOrder?: Prisma.IntFilter<"Product"> | number
+  stock?: Prisma.IntFilter<"Product"> | number
+  trackInventory?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
 }
@@ -893,6 +949,8 @@ export type ProductCreateWithoutCartItemsInput = {
   featured?: boolean
   published?: boolean
   sortOrder?: number
+  stock?: number
+  trackInventory?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
@@ -916,6 +974,8 @@ export type ProductUncheckedCreateWithoutCartItemsInput = {
   featured?: boolean
   published?: boolean
   sortOrder?: number
+  stock?: number
+  trackInventory?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
@@ -952,6 +1012,8 @@ export type ProductUpdateWithoutCartItemsInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
@@ -975,6 +1037,8 @@ export type ProductUncheckedUpdateWithoutCartItemsInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
@@ -995,6 +1059,8 @@ export type ProductCreateWithoutOrderItemsInput = {
   featured?: boolean
   published?: boolean
   sortOrder?: number
+  stock?: number
+  trackInventory?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   cartItems?: Prisma.CartItemCreateNestedManyWithoutProductInput
@@ -1018,6 +1084,8 @@ export type ProductUncheckedCreateWithoutOrderItemsInput = {
   featured?: boolean
   published?: boolean
   sortOrder?: number
+  stock?: number
+  trackInventory?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   cartItems?: Prisma.CartItemUncheckedCreateNestedManyWithoutProductInput
@@ -1054,6 +1122,8 @@ export type ProductUpdateWithoutOrderItemsInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cartItems?: Prisma.CartItemUpdateManyWithoutProductNestedInput
@@ -1077,6 +1147,8 @@ export type ProductUncheckedUpdateWithoutOrderItemsInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1098,6 +1170,8 @@ export type ProductCreateManyCategoryRecordInput = {
   featured?: boolean
   published?: boolean
   sortOrder?: number
+  stock?: number
+  trackInventory?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1117,6 +1191,8 @@ export type ProductUpdateWithoutCategoryRecordInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cartItems?: Prisma.CartItemUpdateManyWithoutProductNestedInput
@@ -1139,6 +1215,8 @@ export type ProductUncheckedUpdateWithoutCategoryRecordInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cartItems?: Prisma.CartItemUncheckedUpdateManyWithoutProductNestedInput
@@ -1161,6 +1239,8 @@ export type ProductUncheckedUpdateManyWithoutCategoryRecordInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  stock?: Prisma.IntFieldUpdateOperationsInput | number
+  trackInventory?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1222,6 +1302,8 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   featured?: boolean
   published?: boolean
   sortOrder?: boolean
+  stock?: boolean
+  trackInventory?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   cartItems?: boolean | Prisma.Product$cartItemsArgs<ExtArgs>
@@ -1247,6 +1329,8 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   featured?: boolean
   published?: boolean
   sortOrder?: boolean
+  stock?: boolean
+  trackInventory?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   categoryRecord?: boolean | Prisma.Product$categoryRecordArgs<ExtArgs>
@@ -1269,6 +1353,8 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   featured?: boolean
   published?: boolean
   sortOrder?: boolean
+  stock?: boolean
+  trackInventory?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   categoryRecord?: boolean | Prisma.Product$categoryRecordArgs<ExtArgs>
@@ -1291,11 +1377,13 @@ export type ProductSelectScalar = {
   featured?: boolean
   published?: boolean
   sortOrder?: boolean
+  stock?: boolean
+  trackInventory?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "name" | "description" | "content" | "price" | "comparePrice" | "currency" | "category" | "categoryId" | "sku" | "imageUrl" | "images" | "featured" | "published" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "name" | "description" | "content" | "price" | "comparePrice" | "currency" | "category" | "categoryId" | "sku" | "imageUrl" | "images" | "featured" | "published" | "sortOrder" | "stock" | "trackInventory" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cartItems?: boolean | Prisma.Product$cartItemsArgs<ExtArgs>
   orderItems?: boolean | Prisma.Product$orderItemsArgs<ExtArgs>
@@ -1333,6 +1421,8 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     featured: boolean
     published: boolean
     sortOrder: number
+    stock: number
+    trackInventory: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["product"]>
@@ -1777,6 +1867,8 @@ export interface ProductFieldRefs {
   readonly featured: Prisma.FieldRef<"Product", 'Boolean'>
   readonly published: Prisma.FieldRef<"Product", 'Boolean'>
   readonly sortOrder: Prisma.FieldRef<"Product", 'Int'>
+  readonly stock: Prisma.FieldRef<"Product", 'Int'>
+  readonly trackInventory: Prisma.FieldRef<"Product", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Product", 'DateTime'>
 }

@@ -10,7 +10,7 @@ type Context = { params: Promise<{ id: string }> };
 
 export async function DELETE(request: Request, { params }: Context) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const id = Number((await params).id);
     if (!Number.isSafeInteger(id) || id < 1) throw new ApiError(400, "ID không hợp lệ.");
     const media = await getMedia(id);

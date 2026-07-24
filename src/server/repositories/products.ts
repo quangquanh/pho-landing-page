@@ -61,7 +61,35 @@ export async function listProducts(options: {
 }
 
 export function getProduct(slug: string) {
-  return prisma.product.findUnique({ where: { slug } });
+  return prisma.product.findUnique({
+    where: { slug },
+    include: { categoryRecord: true },
+  });
+}
+
+export function listRelatedProducts(options: {
+  productId: number;
+  categoryId: number | null;
+  category: string;
+  limit?: number;
+}) {
+  return prisma.product.findMany({
+    where: {
+      id: { not: options.productId },
+      published: true,
+      ...(options.categoryId
+        ? { categoryId: options.categoryId }
+        : options.category
+          ? { category: options.category }
+          : {}),
+    },
+    orderBy: [
+      { featured: "desc" },
+      { sortOrder: "asc" },
+      { createdAt: "desc" },
+    ],
+    take: options.limit ?? 3,
+  });
 }
 
 export function createProduct(input: ProductInput) {

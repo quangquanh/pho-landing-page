@@ -26,6 +26,8 @@ export const productInputSchema = z
     featured: z.boolean().default(false),
     published: z.boolean().default(true),
     sortOrder: z.number().int().default(0),
+    stock: z.number().int().min(0).max(100_000).default(100),
+    trackInventory: z.boolean().default(true),
   })
   .strict();
 
@@ -112,7 +114,14 @@ export const puppetBookingInputSchema = z
     guestCount: z.number().int().min(1).max(100),
     visitDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   })
-  .strict();
+  .strict()
+  .refine(
+    (input) => new Date(`${input.visitDate}T00:00:00`).getDay() === 6,
+    {
+      message: "Múa rối nước chỉ biểu diễn vào tối thứ Bảy hàng tuần.",
+      path: ["visitDate"],
+    },
+  );
 
 export const bookingStatusValueSchema = z.enum([
   "pending",
@@ -142,8 +151,34 @@ export const orderInputSchema = z
     phone: z.string().trim().min(8).max(30),
     address: z.string().trim().min(5).max(500),
     note: z.string().trim().max(2000).default(""),
+    shippingMethod: z.enum(["delivery", "pickup"]).default("delivery"),
+    couponCode: z.string().trim().max(60).default(""),
   })
   .strict();
+
+export const checkoutQuoteSchema = z
+  .object({
+    shippingMethod: z.enum(["delivery", "pickup"]).default("delivery"),
+    couponCode: z.string().trim().max(60).default(""),
+  })
+  .strict();
+
+export const couponInputSchema = z
+  .object({
+    code: z.string().trim().min(2).max(60),
+    description: z.string().trim().max(500).default(""),
+    discountType: z.enum(["fixed", "percent"]).default("fixed"),
+    value: z.number().int().min(1).max(100_000_000),
+    minOrder: z.number().int().min(0).default(0),
+    maxDiscount: z.number().int().min(0).nullable().default(null),
+    usageLimit: z.number().int().min(1).nullable().default(null),
+    active: z.boolean().default(true),
+    startsAt: z.string().datetime({ offset: true }).nullable().default(null),
+    endsAt: z.string().datetime({ offset: true }).nullable().default(null),
+  })
+  .strict();
+
+export const couponPatchSchema = couponInputSchema.partial().strict();
 
 export const orderStatusValueSchema = z.enum([
   "pending",
@@ -156,3 +191,35 @@ export const orderStatusValueSchema = z.enum([
 export const orderStatusSchema = z
   .object({ status: orderStatusValueSchema })
   .strict();
+
+export const branchInputSchema = z
+  .object({
+    slug: z.string().trim().min(1).max(160).optional(),
+    name: z.string().trim().min(2).max(200),
+    address: z.string().trim().min(5).max(500),
+    phone: z.string().trim().max(30).default(""),
+    latitude: z.number().min(-90).max(90),
+    longitude: z.number().min(-180).max(180),
+    mapZoom: z.number().int().min(8).max(19).default(16),
+    published: z.boolean().default(true),
+    sortOrder: z.number().int().default(0),
+  })
+  .strict();
+
+export const branchPatchSchema = branchInputSchema.partial().strict();
+
+export const navigationInputSchema = z
+  .object({
+    label: z.string().trim().min(1).max(120),
+    href: z.string().trim().min(1).max(500),
+    placement: z.string().trim().min(1).max(60).default("primary"),
+    sortOrder: z.number().int().default(0),
+    newTab: z.boolean().default(false),
+    published: z.boolean().default(true),
+  })
+  .strict();
+
+export const navigationPatchSchema = navigationInputSchema.partial().strict();
+
+export const siteSettingsSchema = z
+  .record(z.string().trim().min(1).max(120), z.string().max(20_000));

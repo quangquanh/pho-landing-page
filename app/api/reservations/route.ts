@@ -14,7 +14,7 @@ export const runtime = "nodejs";
 
 export async function GET(request: Request) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const url = new URL(request.url);
     const pagination = parsePagination(url.searchParams);
     const rawStatus = url.searchParams.get("status")?.trim() || undefined;

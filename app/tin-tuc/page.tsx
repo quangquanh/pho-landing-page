@@ -1,21 +1,47 @@
 import type { Metadata } from "next";
 import SitePage from "@/components/site/site-page";
-import { pageComponents } from "@/src/generated/content";
+import { Pagination } from "@/components/site/pagination";
+import { ArticleList, FeaturedArticle } from "@/components/backend-content";
 import { getStaticPage } from "@/src/site/page-config";
 import { listArticles } from "@/src/server/repositories/articles";
 
 const page = getStaticPage("tin-tuc");
+const PAGE_SIZE = 12;
 
 export const metadata: Metadata = { title: page.title };
 export const revalidate = 3600;
 
-export default async function NewsPage() {
-  const { items } = await listArticles({ limit: 100, offset: 0, published: true });
-  const Content = pageComponents["tin-tuc"];
+type NewsPageProps = {
+  searchParams: Promise<{ page?: string | string[] }>;
+};
+
+export default async function NewsPage({ searchParams }: NewsPageProps) {
+  const params = await searchParams;
+  const requestedPage = typeof params.page === "string" ? Number.parseInt(params.page, 10) : 1;
+  const currentPage = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const isFirstPage = currentPage === 1;
+  const { items, total } = await listArticles({
+    limit: PAGE_SIZE,
+    offset: isFirstPage ? 0 : (currentPage - 1) * PAGE_SIZE,
+    published: true,
+  });
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
     <SitePage bodyClass={page.bodyClass}>
-      <Content articles={items} />
+      <div className="news_page">
+        <div className="container">
+          {isFirstPage ? (
+            <>
+              <FeaturedArticle article={items[0]} />
+              <ArticleList articles={items.slice(1)} />
+            </>
+          ) : (
+            <ArticleList articles={items} />
+          )}
+        </div>
+      </div>
+      <Pagination basePath="/tin-tuc" page={currentPage} totalPages={totalPages} />
     </SitePage>
   );
 }

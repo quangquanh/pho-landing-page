@@ -2,6 +2,7 @@ import { requireAdmin } from "@/src/server/api/auth";
 import { ApiError, errorResponse } from "@/src/server/api/errors";
 import { parsePagination } from "@/src/server/api/query";
 import { cartTokenFromRequest } from "@/src/server/cart/session";
+import { getCustomerFromRequest } from "@/src/server/auth/customer-session";
 import {
   createOrderFromCart,
   listOrders,
@@ -15,7 +16,7 @@ export const runtime = "nodejs";
 
 export async function GET(request: Request) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const url = new URL(request.url);
     const pagination = parsePagination(url.searchParams);
     const rawStatus = url.searchParams.get("status")?.trim() || undefined;
@@ -40,7 +41,8 @@ export async function POST(request: Request) {
     const token = cartTokenFromRequest(request);
     if (!token) throw new ApiError(400, "Giỏ hàng đang trống.");
     const input = orderInputSchema.parse(await request.json());
-    const order = await createOrderFromCart(token, input);
+    const customer = await getCustomerFromRequest(request);
+    const order = await createOrderFromCart(token, input, customer?.id);
     return Response.json({ data: order }, { status: 201 });
   } catch (error) {
     return errorResponse(error);

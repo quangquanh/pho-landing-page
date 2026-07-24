@@ -61,7 +61,14 @@ export const ModelName = {
   CartItem: 'CartItem',
   Order: 'Order',
   OrderItem: 'OrderItem',
-  JobPosting: 'JobPosting'
+  JobPosting: 'JobPosting',
+  User: 'User',
+  CustomerSession: 'CustomerSession',
+  PasswordResetToken: 'PasswordResetToken',
+  Branch: 'Branch',
+  Coupon: 'Coupon',
+  NavigationItem: 'NavigationItem',
+  SiteSetting: 'SiteSetting'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -94,6 +101,8 @@ export const ProductScalarFieldEnum = {
   featured: 'featured',
   published: 'published',
   sortOrder: 'sortOrder',
+  stock: 'stock',
+  trackInventory: 'trackInventory',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -155,6 +164,7 @@ export const ReservationScalarFieldEnum = {
   fullName: 'fullName',
   phone: 'phone',
   branch: 'branch',
+  branchId: 'branchId',
   guestCount: 'guestCount',
   reservationDate: 'reservationDate',
   reservationTime: 'reservationTime',
@@ -208,10 +218,18 @@ export type CartItemScalarFieldEnum = (typeof CartItemScalarFieldEnum)[keyof typ
 export const OrderScalarFieldEnum = {
   id: 'id',
   orderNumber: 'orderNumber',
+  userId: 'userId',
   fullName: 'fullName',
   phone: 'phone',
   address: 'address',
   note: 'note',
+  subtotal: 'subtotal',
+  discount: 'discount',
+  shippingFee: 'shippingFee',
+  shippingMethod: 'shippingMethod',
+  couponCode: 'couponCode',
+  couponId: 'couponId',
+  stockRestored: 'stockRestored',
   total: 'total',
   status: 'status',
   createdAt: 'createdAt',
@@ -251,6 +269,114 @@ export const JobPostingScalarFieldEnum = {
 } as const
 
 export type JobPostingScalarFieldEnum = (typeof JobPostingScalarFieldEnum)[keyof typeof JobPostingScalarFieldEnum]
+
+
+export const UserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  fullName: 'fullName',
+  phone: 'phone',
+  role: 'role',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const CustomerSessionScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  userId: 'userId',
+  expiresAt: 'expiresAt',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerSessionScalarFieldEnum = (typeof CustomerSessionScalarFieldEnum)[keyof typeof CustomerSessionScalarFieldEnum]
+
+
+export const PasswordResetTokenScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  userId: 'userId',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
+
+
+export const BranchScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  name: 'name',
+  address: 'address',
+  phone: 'phone',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  mapZoom: 'mapZoom',
+  published: 'published',
+  sortOrder: 'sortOrder',
+  capacity: 'capacity',
+  slotMinutes: 'slotMinutes',
+  openingTime: 'openingTime',
+  closingTime: 'closingTime',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BranchScalarFieldEnum = (typeof BranchScalarFieldEnum)[keyof typeof BranchScalarFieldEnum]
+
+
+export const CouponScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  description: 'description',
+  discountType: 'discountType',
+  value: 'value',
+  minOrder: 'minOrder',
+  maxDiscount: 'maxDiscount',
+  usageLimit: 'usageLimit',
+  usedCount: 'usedCount',
+  active: 'active',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CouponScalarFieldEnum = (typeof CouponScalarFieldEnum)[keyof typeof CouponScalarFieldEnum]
+
+
+export const NavigationItemScalarFieldEnum = {
+  id: 'id',
+  label: 'label',
+  href: 'href',
+  placement: 'placement',
+  sortOrder: 'sortOrder',
+  newTab: 'newTab',
+  published: 'published',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NavigationItemScalarFieldEnum = (typeof NavigationItemScalarFieldEnum)[keyof typeof NavigationItemScalarFieldEnum]
+
+
+export const SiteSettingScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  value: 'value',
+  group: 'group',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SiteSettingScalarFieldEnum = (typeof SiteSettingScalarFieldEnum)[keyof typeof SiteSettingScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -1,12 +1,43 @@
 import { BookingStatus } from "@/src/generated/prisma/enums";
+import { ApiError } from "@/src/server/api/errors";
 import { prisma } from "@/src/server/db/prisma";
 import type { z } from "zod";
 import type { puppetBookingInputSchema } from "@/src/server/validation/content";
 
 type PuppetBookingInput = z.infer<typeof puppetBookingInputSchema>;
 
-export function createPuppetBooking(input: PuppetBookingInput) {
-  return prisma.puppetBooking.create({ data: input });
+export async function createPuppetBooking(input: PuppetBookingInput) {
+  return prisma.$transaction(async (transaction) => {
+    const branch = await transaction.branch.findFirst({
+      where: {
+        published: true,
+        OR: [{ name: input.branch }, { slug: input.branch }],
+      },
+    });
+    if (!branch) throw new ApiError(400, "Chi nhánh đã chọn không còn hoạt động.");
+
+    const occupied = await transaction.puppetBooking.aggregate({
+      where: {
+        branch: branch.name,
+        visitDate: input.visitDate,
+        status: { in: [BookingStatus.pending, BookingStatus.confirmed] },
+      },
+      _sum: { guestCount: true },
+    });
+    const remaining = branch.capacity - (occupied._sum.guestCount ?? 0);
+    if (input.guestCount > remaining) {
+      throw new ApiError(
+        409,
+        remaining > 0
+          ? `Suất diễn này chỉ còn ${remaining} chỗ. Vui lòng giảm số khách hoặc chọn ngày khác.`
+          : "Suất diễn này đã đủ khách. Vui lòng chọn ngày khác.",
+      );
+    }
+
+    return transaction.puppetBooking.create({
+      data: { ...input, branch: branch.name },
+    });
+  });
 }
 
 export async function listPuppetBookings(

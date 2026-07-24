@@ -12,7 +12,7 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const pagination = parsePagination(url.searchParams);
     const includeUnpublished = parseBoolean(url.searchParams.get("includeUnpublished")) ?? false;
-    if (includeUnpublished) requireAdmin(request);
+    if (includeUnpublished) await requireAdmin(request);
     const result = await listArticles({
       ...pagination,
       query: url.searchParams.get("q")?.trim() || undefined,
@@ -34,12 +34,13 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const input = articleInputSchema.parse(await request.json());
     const slug = slugify(input.slug || input.title);
     if (!slug) throw new ApiError(400, "Không thể tạo slug từ tiêu đề bài viết.");
     const article = await createArticle({ ...input, slug });
     revalidatePath("/tin-tuc");
+    revalidatePath("/");
     return Response.json({ data: article }, { status: 201 });
   } catch (error) {
     return errorResponse(error);

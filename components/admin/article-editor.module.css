@@ -1,6 +1,19 @@
+.adminPage,
+.adminPage h1,
+.adminPage h2,
+.adminPage button,
+.adminPage a,
+.adminPage input,
+.adminPage select,
+.adminPage textarea {
+  font-family: Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
 .adminPage {
-  min-height: 100vh;
-  padding: 28px;
+  margin: -28px -32px;
+  padding: 28px 32px;
   background: #f2f3f5;
   color: #1d2327;
   font-family: Arial, sans-serif;

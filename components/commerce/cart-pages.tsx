@@ -10,9 +10,13 @@ import {
 import {
   createOrder,
   getCart,
+  getCheckoutQuote,
   removeCartItem,
+  trackOrder,
   updateCartItem,
   type Cart,
+  type CheckoutQuote,
+  type CustomerOrder,
 } from "@/src/client/api";
 import {
   CART_UPDATED_EVENT,
@@ -163,6 +167,29 @@ export function CheckoutPageContent() {
   const [cart, setCart] = useCartState();
   const [submitting, setSubmitting] = useState(false);
   const [orderNumber, setOrderNumber] = useState("");
+  const [orderPhone, setOrderPhone] = useState("");
+  const [shippingMethod, setShippingMethod] = useState<"delivery" | "pickup">("delivery");
+  const [couponDraft, setCouponDraft] = useState("");
+  const [couponCode, setCouponCode] = useState("");
+  const [quote, setQuote] = useState<CheckoutQuote | null>(null);
+
+  useEffect(() => {
+    if (!cart?.items.length) return;
+    let active = true;
+    void getCheckoutQuote({ shippingMethod, couponCode })
+      .then(({ data }) => {
+        if (active) setQuote(data);
+      })
+      .catch((error) => {
+        if (active) {
+          setQuote(null);
+          showToast(error instanceof Error ? error.message : "Không thể tính đơn hàng.");
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [cart?.items.length, couponCode, shippingMethod]);
 
   if (orderNumber) {
     return (
@@ -170,7 +197,15 @@ export function CheckoutPageContent() {
         <div className="woocommerce-message" role="status">
           Mã đơn hàng của bạn là <strong>{orderNumber}</strong>. Nhà Đậu sẽ sớm liên hệ xác nhận.
         </div>
-        <p><Link href="/menu" className="button">Tiếp tục xem món</Link></p>
+        <p className="checkout-success-actions">
+          <Link
+            href={`/don-hang/${encodeURIComponent(orderNumber)}?phone=${encodeURIComponent(orderPhone)}`}
+            className="button alt"
+          >
+            Theo dõi đơn hàng
+          </Link>{" "}
+          <Link href="/menu" className="button">Tiếp tục xem món</Link>
+        </p>
       </PageFrame>
     );
   }
@@ -193,10 +228,16 @@ export function CheckoutPageContent() {
       const { data } = await createOrder({
         fullName: String(form.get("fullName") ?? ""),
         phone: String(form.get("phone") ?? ""),
-        address: String(form.get("address") ?? ""),
+        address:
+          shippingMethod === "pickup"
+            ? "Nhận tại chi nhánh Đậu Homemade"
+            : String(form.get("address") ?? ""),
         note: String(form.get("note") ?? ""),
+        shippingMethod,
+        couponCode,
       });
       setOrderNumber(data.orderNumber);
+      setOrderPhone(String(form.get("phone") ?? ""));
       setCart(emptyCart);
       publishCart(emptyCart);
       showToast("Đặt hàng thành công.");
@@ -215,17 +256,158 @@ export function CheckoutPageContent() {
             <h3>Thông tin nhận hàng</h3>
             <p><input className="input-text" name="fullName" placeholder="Họ và tên" required minLength={2} /></p>
             <p><input className="input-text" name="phone" placeholder="Số điện thoại" required minLength={8} /></p>
-            <p><textarea className="input-text" name="address" placeholder="Địa chỉ giao hàng" required minLength={5} /></p>
+            <p>
+              <label htmlFor="shipping-method">Cách nhận món</label>
+              <select
+                id="shipping-method"
+                className="input-text"
+                value={shippingMethod}
+                onChange={(event) =>
+                  setShippingMethod(event.target.value as "delivery" | "pickup")
+                }
+              >
+                <option value="delivery">Giao tận nơi</option>
+                <option value="pickup">Tự đến nhận</option>
+              </select>
+            </p>
+            {shippingMethod === "delivery" ? (
+              <p><textarea className="input-text" name="address" placeholder="Địa chỉ giao hàng" required minLength={5} /></p>
+            ) : (
+              <p className="woocommerce-info">Nhà Đậu sẽ gọi xác nhận chi nhánh nhận món.</p>
+            )}
             <p><textarea className="input-text" name="note" placeholder="Ghi chú đơn hàng (không bắt buộc)" /></p>
           </div>
           <div className="col-md-5">
             <h3>Đơn hàng</h3>
             {cart.items.map((item) => <p key={item.id}>{item.product.name} × {item.quantity} <strong>{formatPrice(item.lineTotal)}</strong></p>)}
-            <p className="order-total">Tổng cộng: <strong>{formatPrice(cart.total)}</strong></p>
-            <button className="button alt" type="submit" disabled={submitting}>{submitting ? "Đang đặt hàng..." : "Đặt hàng"}</button>
+            <div className="checkout-coupon">
+              <input
+                className="input-text"
+                value={couponDraft}
+                onChange={(event) => setCouponDraft(event.target.value.toUpperCase())}
+                placeholder="Mã giảm giá"
+              />
+              <button
+                className="button"
+                type="button"
+                onClick={() => setCouponCode(couponDraft.trim())}
+              >
+                Áp dụng
+              </button>
+            </div>
+            {quote?.couponDescription ? (
+              <p className="checkout-saving">{quote.couponDescription}</p>
+            ) : null}
+            <dl className="checkout-totals">
+              <div><dt>Tạm tính</dt><dd>{formatPrice(quote?.subtotal ?? cart.total)}</dd></div>
+              <div><dt>Giảm giá</dt><dd>-{formatPrice(quote?.discount ?? 0)}</dd></div>
+              <div><dt>Phí giao hàng</dt><dd>{formatPrice(quote?.shippingFee ?? 0)}</dd></div>
+              <div className="order-total"><dt>Tổng cộng</dt><dd><strong>{formatPrice(quote?.total ?? cart.total)}</strong></dd></div>
+            </dl>
+            <button className="button alt" type="submit" disabled={submitting || !quote}>{submitting ? "Đang đặt hàng..." : "Đặt hàng (COD)"}</button>
           </div>
         </div>
       </form>
+    </PageFrame>
+  );
+}
+
+const orderLabels: Record<string, string> = {
+  pending: "Chờ xác nhận",
+  confirmed: "Đã xác nhận",
+  preparing: "Đang chuẩn bị",
+  completed: "Hoàn tất",
+  cancelled: "Đã hủy",
+};
+
+export function OrderTrackingContent({
+  initialOrderNumber = "",
+  initialPhone = "",
+}: {
+  initialOrderNumber?: string;
+  initialPhone?: string;
+}) {
+  const [orderNumber, setOrderNumber] = useState(initialOrderNumber);
+  const [phone, setPhone] = useState(initialPhone);
+  const [order, setOrder] = useState<CustomerOrder | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setLoading(true);
+    try {
+      const { data } = await trackOrder(orderNumber, phone);
+      setOrder(data);
+    } catch (error) {
+      setOrder(null);
+      showToast(error instanceof Error ? error.message : "Không tìm thấy đơn hàng.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <PageFrame title="Theo dõi đơn hàng">
+      <form className="order-tracking-form" onSubmit={submit}>
+        <input
+          className="input-text"
+          value={orderNumber}
+          onChange={(event) => setOrderNumber(event.target.value.toUpperCase())}
+          placeholder="Mã đơn hàng"
+          required
+        />
+        <input
+          className="input-text"
+          value={phone}
+          onChange={(event) => setPhone(event.target.value)}
+          placeholder="Số điện thoại đặt hàng"
+          required
+          minLength={8}
+        />
+        <button className="button alt" disabled={loading}>
+          {loading ? "Đang tra cứu..." : "Tra cứu"}
+        </button>
+      </form>
+      {order ? (
+        <section className="order-tracking-card">
+          <div>
+            <span>Đơn hàng</span>
+            <strong>{order.orderNumber}</strong>
+          </div>
+          <div>
+            <span>Trạng thái</span>
+            <strong>{orderLabels[order.status] ?? order.status}</strong>
+          </div>
+          <div>
+            <span>Tổng tiền</span>
+            <strong>{formatPrice(order.total)}</strong>
+          </div>
+          <ol className="order-status-steps">
+            {["pending", "confirmed", "preparing", "completed"].map((status) => (
+              <li
+                key={status}
+                className={
+                  order.status === "cancelled" ||
+                  ["pending", "confirmed", "preparing", "completed"].indexOf(status) >
+                    ["pending", "confirmed", "preparing", "completed"].indexOf(order.status)
+                    ? ""
+                    : "is-done"
+                }
+              >
+                {orderLabels[status]}
+              </li>
+            ))}
+          </ol>
+          <div className="order-tracking-items">
+            {order.items.map((item) => (
+              <p key={item.id}>
+                {item.productName} × {item.quantity}
+                <strong>{formatPrice(item.lineTotal)}</strong>
+              </p>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </PageFrame>
   );
 }

@@ -11,6 +11,10 @@ npm run dev
 
 Mở [http://localhost:3002](http://localhost:3002).
 
+Trang quản trị: [http://localhost:3002/admin](http://localhost:3002/admin). Đăng nhập bằng
+tài khoản có `role=admin` (mặc định seed sẵn `ADMIN_SEED_EMAIL`/`ADMIN_SEED_PASSWORD` trong
+`.env.example`, đăng nhập tại `/admin/login`).
+
 Khởi tạo SQLite, chạy migration và seed dữ liệu mẫu:
 
 ```bash
@@ -24,7 +28,8 @@ Mở Prisma Studio (script tự dùng Node.js tương thích với SQLite):
 npm run db:studio
 ```
 
-Khi chạy production, đổi `ADMIN_API_KEY` trong `.env` thành một chuỗi bí mật dài và ngẫu nhiên.
+Khi chạy production, đổi `ADMIN_SEED_EMAIL`/`ADMIN_SEED_PASSWORD` trong `.env` trước khi seed,
+hoặc cập nhật mật khẩu quản trị trực tiếp trong CSDL sau khi seed.
 
 Kiểm tra bản production:
 
@@ -91,6 +96,16 @@ npm run verify:snapshots
 - Hai form đặt bàn gọi trực tiếp `POST /api/reservations`, có validation, trạng thái đang gửi, thông báo lỗi và mã yêu cầu thành công.
 - Form đăng ký múa rối gọi API riêng và được quản lý độc lập với đặt bàn.
 - Giỏ hàng dùng cookie HttpOnly ẩn danh, lưu SQLite; checkout tạo đơn hàng và chi tiết món trong một transaction.
+- `/admin` là bảng điều hành chung cho sản phẩm/danh mục, bài viết, tuyển dụng,
+  thư viện ảnh, chi nhánh, menu, cấu hình, đặt bàn, múa rối, đơn hàng, tồn kho
+  và mã giảm giá.
+- Đặt bàn được kiểm tra theo giờ mở cửa, bước khung giờ và sức chứa từng chi
+  nhánh; endpoint availability trả số chỗ còn lại cho từng khung.
+- Checkout hỗ trợ giao tận nơi hoặc tự nhận, phí giao hàng, ngưỡng miễn phí,
+  mã giảm giá phần trăm/số tiền và kiểm soát tồn kho trong transaction.
+- Khi hủy/xóa đơn, tồn kho được hoàn lại; khách có thể tra cứu trạng thái tại
+  `/don-hang/:orderNumber` bằng mã đơn và số điện thoại.
+- Theo yêu cầu hiện tại, chưa tích hợp cổng thanh toán, SMS hoặc email.
 
 ## Backend API
 
@@ -106,12 +121,16 @@ Các API đọc công khai:
 - `GET /api/jobs?page=1&limit=20&q=`
 - `GET /api/jobs/:slug`
 - `POST /api/reservations`
+- `GET /api/reservations/availability?branch=:slug&date=YYYY-MM-DD`
 - `POST /api/puppet-bookings`
 - `GET|POST|DELETE /api/cart`
 - `PATCH|DELETE /api/cart/:itemId`
 - `POST /api/orders`
+- `POST /api/checkout/quote`
+- `GET /api/orders/track?orderNumber=&phone=`
 
-Các API quản trị cần header `Authorization: Bearer <ADMIN_API_KEY>` hoặc `X-API-Key`:
+Các API quản trị yêu cầu đăng nhập bằng tài khoản `role=admin` (cookie phiên
+`dau_customer_session` lấy từ `POST /api/auth/login`):
 
 - `POST /api/products`, `PATCH|DELETE /api/products/:slug`
 - `POST /api/product-categories`, `PATCH|DELETE /api/product-categories/:slug`
@@ -121,12 +140,15 @@ Các API quản trị cần header `Authorization: Bearer <ADMIN_API_KEY>` hoặ
 - `GET /api/reservations`, `PATCH|DELETE /api/reservations/:id`
 - `GET /api/puppet-bookings`, `PATCH|DELETE /api/puppet-bookings/:id`
 - `GET /api/orders`, `PATCH|DELETE /api/orders/:id`
+- `GET|POST /api/coupons`, `PATCH|DELETE /api/coupons/:id`
+- `GET /api/admin/summary`
+- CRUD `/api/branches`, `/api/navigation` và `PATCH /api/site-settings`
 
-Ví dụ upload ảnh:
+Ví dụ upload ảnh (sau khi đăng nhập, dùng cookie `dau_customer_session`):
 
 ```bash
 curl -X POST http://localhost:3002/api/uploads \
-  -H "X-API-Key: $ADMIN_API_KEY" \
+  -b "dau_customer_session=$SESSION_TOKEN" \
   -F "file=@./photo.jpg" \
   -F "altText=Mẹt bún đậu đặc biệt"
 ```

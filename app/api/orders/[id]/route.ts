@@ -19,7 +19,7 @@ function parseId(value: string) {
 
 export async function PATCH(request: Request, { params }: Context) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const id = parseId((await params).id);
     const input = orderStatusSchema.parse(await request.json());
     const order = await updateOrderStatus(id, input.status as OrderStatus);
@@ -32,7 +32,7 @@ export async function PATCH(request: Request, { params }: Context) {
 
 export async function DELETE(request: Request, { params }: Context) {
   try {
-    requireAdmin(request);
+    await requireAdmin(request);
     const id = parseId((await params).id);
     if (!(await deleteOrder(id))) throw new ApiError(404, "Không tìm thấy đơn hàng.");
     return new Response(null, { status: 204 });
