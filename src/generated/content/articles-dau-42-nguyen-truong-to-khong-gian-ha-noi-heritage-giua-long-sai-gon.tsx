@@ -231,7 +231,7 @@ export default function Dau42NguyenTruongToKhongGianHaNoiHeritageGiuaLongSaiGonC
                     {"className":"list-inline-item"},
                     h(
                       "a",
-                      {"className":"share-social","href":"http://www.facebook.com/sharer.php?u=https://dauhomemade.vn/dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/","target":"_blank","\"":""},
+                      {"className":"share-social","href":"http://www.facebook.com/sharer.php?u=https://dauhomemade.vn/dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/","target":"_blank"},
                       h(
                         "i",
                         {"className":"fa fa-facebook","aria-hidden":"true"}

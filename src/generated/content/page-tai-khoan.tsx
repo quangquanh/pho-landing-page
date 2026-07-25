@@ -198,7 +198,7 @@ export default function TaiKhoanContent() {
                     {"className":"list-inline-item"},
                     h(
                       "a",
-                      {"className":"share-social","href":"http://www.facebook.com/sharer.php?u=/tai-khoan/","target":"_blank","\"":""},
+                      {"className":"share-social","href":"http://www.facebook.com/sharer.php?u=/tai-khoan/","target":"_blank"},
                       h(
                         "i",
                         {"className":"fa fa-facebook","aria-hidden":"true"}

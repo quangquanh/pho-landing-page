@@ -143,7 +143,7 @@ export default function ChinhSachDoiTraContent() {
                     {"className":"list-inline-item"},
                     h(
                       "a",
-                      {"className":"share-social","href":"http://www.facebook.com/sharer.php?u=/chinh-sach-doi-tra/","target":"_blank","\"":""},
+                      {"className":"share-social","href":"http://www.facebook.com/sharer.php?u=/chinh-sach-doi-tra/","target":"_blank"},
                       h(
                         "i",
                         {"className":"fa fa-facebook","aria-hidden":"true"}

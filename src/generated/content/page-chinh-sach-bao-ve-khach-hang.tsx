@@ -268,7 +268,7 @@ export default function ChinhSachBaoVeKhachHangContent() {
                     {"className":"list-inline-item"},
                     h(
                       "a",
-                      {"className":"share-social","href":"http://www.facebook.com/sharer.php?u=/chinh-sach-bao-ve-khach-hang/","target":"_blank","\"":""},
+                      {"className":"share-social","href":"http://www.facebook.com/sharer.php?u=/chinh-sach-bao-ve-khach-hang/","target":"_blank"},
                       h(
                         "i",
                         {"className":"fa fa-facebook","aria-hidden":"true"}
