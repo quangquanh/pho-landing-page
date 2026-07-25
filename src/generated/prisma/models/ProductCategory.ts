@@ -1269,6 +1269,7 @@ export type ProductCategoryCreateManyArgs<ExtArgs extends runtime.Types.Extensio
    * The data used to create many ProductCategories.
    */
   data: Prisma.ProductCategoryCreateManyInput | Prisma.ProductCategoryCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1287,6 +1288,7 @@ export type ProductCategoryCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    * The data used to create many ProductCategories.
    */
   data: Prisma.ProductCategoryCreateManyInput | Prisma.ProductCategoryCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

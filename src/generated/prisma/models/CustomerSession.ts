@@ -450,6 +450,7 @@ export type CustomerSessionCreateOrConnectWithoutUserInput = {
 
 export type CustomerSessionCreateManyUserInputEnvelope = {
   data: Prisma.CustomerSessionCreateManyUserInput | Prisma.CustomerSessionCreateManyUserInput[]
+  skipDuplicates?: boolean
 }
 
 export type CustomerSessionUpsertWithWhereUniqueWithoutUserInput = {
@@ -1239,6 +1240,7 @@ export type CustomerSessionCreateManyArgs<ExtArgs extends runtime.Types.Extensio
    * The data used to create many CustomerSessions.
    */
   data: Prisma.CustomerSessionCreateManyInput | Prisma.CustomerSessionCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1257,6 +1259,7 @@ export type CustomerSessionCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    * The data used to create many CustomerSessions.
    */
   data: Prisma.CustomerSessionCreateManyInput | Prisma.CustomerSessionCreateManyInput[]
+  skipDuplicates?: boolean
   /**
    * Choose, which related nodes to fetch as well
    */

@@ -1,0 +1,282 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link [ref=e6] [cursor=pointer]:
+          - /url: /
+          - figure [ref=e7]
+        - generic [ref=e8] [cursor=pointer]: Menu
+      - generic [ref=e9]:
+        - generic [ref=e10]: NGÀY BÚN THÁNG ĐẬU NĂM MẮM TÔM
+        - generic [ref=e11]: THỜI BÁO
+        - generic [ref=e12]: BÚN ĐẬU
+        - generic [ref=e13]: TÂN THỜI - MÁT MẺ - TIỆN NGHI
+      - generic [ref=e15]:
+        - generic [ref=e16]: Trụ sở
+        - generic [ref=e17]: ĐẬU HOMEMADE BÚN ĐẬU MẮM TÔM & MORE
+        - text: "******"
+        - generic [ref=e18]: "Địa chỉ: 91 Xuân Thuỷ, phường Thảo Điền, quận 2, TP. Hồ Chí Minh"
+        - text: "******"
+        - generic [ref=e19]: "Điện thoại: 0938088284"
+        - text: "******"
+        - generic [ref=e20]: "Email: info@dauhomemade.com"
+      - generic [ref=e22]: SỐ ĐẶC - BIỆT, DUY NHẤT CHỈ CÓ TẠI ĐẬU
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "Tiếng Việt" [ref=e27] [cursor=pointer]:
+            - /url: /
+        - listitem [ref=e28]:
+          - link "English" [ref=e29] [cursor=pointer]:
+            - /url: /en
+  - generic [ref=e31]:
+    - generic [ref=e33]:
+      - generic [ref=e35]:
+        - figure [ref=e38]:
+          - generic [ref=e42]: Your browser does not support the video tag.
+        - generic [ref=e45]:
+          - generic [ref=e47]: ĐẶC SẢN ĐẤT HÀ THÀNH
+          - generic [ref=e50]:
+            - paragraph [ref=e51]: Hà Nội là cái nôi của một nền ẩm thực giản dị, đơn sơ nhưng chứa đựng trong từng món ăn sự chăm chút, tinh tế và tỉ mỉ của người nấu. Chỉ cần một chút thay đổi trong cách chế biến thì người Hà Nội cũng nhận ra món ăn đã bị biến thể ít nhiều. Đến đậu hũ cho món bún đậu cũng phải chiên lửa thật khéo, để mặt ngoài vẫn giòn nhưng bên trong thì đậu vẫn còn mềm, béo và thơm khi cắt ra, hay đến món chả rươi cũng phải làm thật kỹ lưỡng để chả không bị khô, và rươi trong chả vẫn không bị mất vị. Đến chén nước chấm cũng phải tỉ mỉ trong từng nguyên liệu thêm vào, vì chỉ thiếu một thành phần thì phần linh hồn của món ăn đã mất đi quá nửa.
+            - paragraph [ref=e52]
+      - generic [ref=e59]:
+        - generic [ref=e60]: MỘT VÒNG HÀ THÀNH
+        - generic [ref=e61]:
+          - paragraph [ref=e62]: Hà Nội là thủ đô của nước Cộng hòa xã hội chủ nghĩa Việt Nam và cũng là kinh đô của hầu hết các vương triều phong kiến Việt trước đây. Do đó, lịch sử Hà Nội gắn liền với sự thăng trầm của lịch sử Việt Nam qua các thời kỳ.
+          - paragraph [ref=e63]: Hà Nội là thành phố trực thuộc trung ương có diện tích lớn nhất cả nước từ khi tỉnh Hà Tây sáp nhập vào, đồng thời cũng là địa phương đứng thứ nhì về dân số với gần 8 triệu người (năm 2018), sau Thành phố Hồ Chí Minh. Tuy nhiên, nếu tính những người cư trú không đăng ký thì dân số thực tế của thành phố này năm 2017 là hơn 9 triệu người.
+          - paragraph [ref=e64]
+    - generic [ref=e66]:
+      - generic [ref=e68]:
+        - generic [ref=e69]:
+          - generic [ref=e70]: HÀNH TRÌNH
+          - generic [ref=e71]: BÚN ĐẬU
+          - paragraph [ref=e73]: "Bún đậu mắm tôm là một món ăn dân dã rất được ưa chuộng tại miền Bắc Việt Nam. Một mẹt bún đậu mắm tôm luôn có đầy đủ chất dinh dưỡng: bún lá ép chặt làm từ bột gạo, đậu mơ rán giòn ngoài mặt nhưng vẫn thơm bùi bên trong, thêm vài lát thịt chân giò hấp và chả cốm chiên ráo dầu, ăn kèm với rau kinh giới, rau tía tô và dưa leo. Tất cả đều tạo nên một bản giao hưởng bằng vị giác cuốn hút thực khách, bất kể tuổi tác, địa vị."
+        - generic [ref=e75]:
+          - generic [ref=e76]: BÍ QUYẾT MẮM TÔM
+          - generic [ref=e77]:
+            - paragraph [ref=e78]: "Để có một bát mắm tôm ngon, chuẩn vị Hà Thành, cần phải pha đúng kiểu:"
+            - list [ref=e79]:
+              - listitem [ref=e80]:
+                - generic [ref=e81]:
+                  - strong [ref=e82]: "Bước 1:"
+                  - text: Mắm tôm loại I được cho vào một bát con, vắt thêm 1 – 2 quả quất.
+              - listitem [ref=e83]:
+                - generic [ref=e84]:
+                  - strong [ref=e85]: "Bước 2:"
+                  - text: Cho thêm 1 ít đường nâu để mắm có vị ngọt dịu, không hăng, không gắt. Đổ thêm ít dầu chiên nóng còn đang xèo xèo, vừa giúp đánh bông mắm tôm dễ dàng, lại làm mắm tôm vừa thơm vừa chín.
+              - listitem [ref=e86]:
+                - generic [ref=e87]:
+                  - strong [ref=e88]: "Bước 3:"
+                  - text: Dùng đũa nhanh tay đánh hỗn hợp đến khi lớp mắm tôm bông lên.
+              - listitem [ref=e89]:
+                - generic [ref=e90]:
+                  - strong [ref=e91]: "Bước 4:"
+                  - text: Ớt tươi thái lát, cho thêm vào bát mắm tôm, tạo vị cay nhẹ “hít hà” ngon ngon.
+            - paragraph [ref=e92]: Hãy pha một bát mắm tôm theo tuần tự các bước nhà Đậu hướng dẫn, đừng đổ lỗi cho Đậu nếu quý khách lỡ “nghiện” món này nhé!
+            - paragraph [ref=e93]
+      - generic [ref=e96]:
+        - generic [ref=e97]:
+          - paragraph [ref=e100]: Bún lá
+          - paragraph [ref=e103]: Trái tắc
+          - generic [ref=e104]:
+            - paragraph [ref=e106]: Chả cốm
+            - paragraph [ref=e108]: Chanh và ớt
+          - generic [ref=e109]:
+            - paragraph [ref=e111]: Đậu mơ rán
+            - paragraph [ref=e113]: Mắm tôm
+          - paragraph [ref=e116]: Thịt chân giò
+        - generic [ref=e132]:
+          - generic [ref=e133]: ĐẶC SẢN ĐẤT HÀ THÀNH
+          - generic [ref=e135]:
+            - generic [ref=e137]:
+              - figure [ref=e138]:
+                - link [ref=e139] [cursor=pointer]:
+                  - /url: /san-pham/cha-muc/
+                  - img "Chả Mực" [ref=e140]
+              - link "Chả Mực" [ref=e142] [cursor=pointer]:
+                - /url: /san-pham/cha-muc/
+            - generic [ref=e144]:
+              - figure [ref=e145]:
+                - link [ref=e146] [cursor=pointer]:
+                  - /url: /san-pham/bun-dau-homemade-1/
+                  - img "Bún đậu Homemade" [ref=e147]
+              - link "Bún đậu Homemade" [ref=e149] [cursor=pointer]:
+                - /url: /san-pham/bun-dau-homemade-1/
+            - generic [ref=e151]:
+              - figure [ref=e152]:
+                - link [ref=e153] [cursor=pointer]:
+                  - /url: /san-pham/bun-dau-homemade-2/
+                  - img "Bún đậu Homemade đặc biệt" [ref=e154]
+              - link "Bún đậu Homemade đặc biệt" [ref=e156] [cursor=pointer]:
+                - /url: /san-pham/bun-dau-homemade-2/
+          - link "KHÁM PHÁ NGAY" [ref=e158] [cursor=pointer]:
+            - /url: /menu/
+    - generic [ref=e162]:
+      - generic [ref=e163]: CHƯƠNG TRÌNH MÚA RỐI NƯỚC
+      - generic [ref=e165]:
+        - paragraph [ref=e168]: Múa Rối Nước là một hình thức biểu diễn văn hoá nghệ thuật đặc trưng tại miền Bắc Việt Nam, nơi có chú Tễu pha trò, mục đồng chăn trâu, bác nông dân cày cấy...
+        - paragraph [ref=e171]: Múa Rối Nước tại Đậu Homemade không chỉ mang lại tiếng cười cho các em nhỏ và gia đình, mà còn đem lại những bài học đáng để chúng ta suy ngẫm.
+      - link "KHÁM PHÁ NGAY" [ref=e173] [cursor=pointer]:
+        - /url: /mua-roi-nuoc/
+    - generic [ref=e178]:
+      - generic [ref=e180]: SỰ KIỆN MỚI TỪ
+      - generic [ref=e181]: ĐẬU HOMEMADE
+      - generic [ref=e183]:
+        - generic [ref=e184]:
+          - figure [ref=e185]:
+            - link [ref=e186] [cursor=pointer]:
+              - /url: /dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/
+              - img "ĐẬU 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN" [ref=e187]
+          - generic [ref=e188]: 07:00 13/07/2026
+          - link "ĐẬU 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN" [ref=e190] [cursor=pointer]:
+            - /url: /dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/
+          - paragraph [ref=e191]: Ngôi nhà mới của Đậu mang một dáng vẻ rất riêng và gần Hà Nội hơn.
+          - link "ĐỌC TIẾP" [ref=e192] [cursor=pointer]:
+            - /url: /dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/
+        - generic [ref=e193]:
+          - figure [ref=e194]:
+            - link [ref=e195] [cursor=pointer]:
+              - /url: /nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi/
+              - img "NHÀ MỚI 42 NGUYỄN TRƯỜNG TỘ MỜI CẢ NHÀ GHÉ CHƠI" [ref=e196]
+          - generic [ref=e197]: 07:10 11/07/2026
+          - link "NHÀ MỚI 42 NGUYỄN TRƯỜNG TỘ MỜI CẢ NHÀ GHÉ CHƠI" [ref=e199] [cursor=pointer]:
+            - /url: /nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi/
+          - paragraph [ref=e200]: Sau những ngày tất bật chuẩn bị, căn nhà mới của Đậu đã chính thức mở cửa.
+          - link "ĐỌC TIẾP" [ref=e201] [cursor=pointer]:
+            - /url: /nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi/
+        - generic [ref=e202]:
+          - figure [ref=e203]:
+            - link [ref=e204] [cursor=pointer]:
+              - /url: /quay-nong-ha-noi-mon-ngon-moi-nha-dau/
+              - img "QUẨY NÓNG HÀ NỘI – MÓN NGON MỚI NHÀ ĐẬU" [ref=e205]
+          - generic [ref=e206]: 07:12 01/07/2026
+          - link "QUẨY NÓNG HÀ NỘI – MÓN NGON MỚI NHÀ ĐẬU" [ref=e208] [cursor=pointer]:
+            - /url: /quay-nong-ha-noi-mon-ngon-moi-nha-dau/
+          - paragraph [ref=e209]: Có những món ăn không chỉ để no mà còn để nhớ.
+          - link "ĐỌC TIẾP" [ref=e210] [cursor=pointer]:
+            - /url: /quay-nong-ha-noi-mon-ngon-moi-nha-dau/
+  - contentinfo [ref=e211]:
+    - generic [ref=e212]:
+      - generic [ref=e213]:
+        - generic [ref=e214]: ĐẶT BÀN NGAY
+        - generic [ref=e215]:
+          - generic [ref=e216]:
+            - status
+            - list
+          - form "Contact form" [ref=e217]:
+            - paragraph [ref=e218]: Đặt bàn ngay để nhận được sự phục vụ tốt nhất
+            - paragraph [ref=e219]: đến từ Đậu Homemade
+            - generic [ref=e220]:
+              - paragraph [ref=e222]:
+                - textbox "Họ và tên" [ref=e224]
+              - paragraph [ref=e226]:
+                - textbox "Số điện thoại" [ref=e228]
+              - paragraph [ref=e230]:
+                - combobox [ref=e232]:
+                  - option "CHI NHÁNH NGUYỄN TRƯỜNG TỘ" [selected]
+                  - option "CHI NHÁNH PHẠM VĂN NGHỊ"
+                  - option "CHI NHÁNH QUỐC HƯƠNG"
+                  - option "CHI NHÁNH NGUYỄN VĂN TRÁNG"
+                  - option "CHI NHÁNH PHAN XÍCH LONG"
+                  - option "CHI NHÁNH HỒNG HÀ"
+                  - option "CHI NHÁNH NGUYỄN GIA TRÍ, BÌNH THẠNH"
+                  - option "CHI NHÁNH ĐỒNG ĐEN, TÂN BÌNH"
+              - paragraph [ref=e234]:
+                - combobox [ref=e236]:
+                  - option "1 NGƯỜI" [selected]
+                  - option "2 NGƯỜI"
+                  - option "3 NGƯỜI"
+                  - option "4 NGƯỜI"
+                  - option "5 NGƯỜI"
+                  - option "6 NGƯỜI"
+                  - option "7 NGƯỜI"
+                  - option "8 NGƯỜI"
+                  - option "9 NGƯỜI"
+                  - option "10 NGƯỜI"
+                  - option "10 NGƯỜI TRỞ LÊN"
+              - paragraph [ref=e238]:
+                - textbox [ref=e240]:
+                  - /placeholder: NGÀY / THÁNG / NĂM
+              - paragraph [ref=e242]:
+                - textbox "THỜI GIAN" [ref=e244]
+            - paragraph [ref=e246]:
+              - button "Đặt bàn" [ref=e247] [cursor=pointer]
+      - generic [ref=e249]:
+        - link [ref=e251] [cursor=pointer]:
+          - /url: /
+          - figure [ref=e252]
+        - generic [ref=e253]:
+          - generic [ref=e254]: CÔNG TY TRÁCH NHIỆM HỮU HẠN ĐẬU HOMEMADE
+          - text: "*****"
+          - paragraph [ref=e255]: "Địa chỉ: 91 Xuân Thuỷ, phường Thảo Điền, quận 2, TP. Hồ Chí Minh"
+          - paragraph [ref=e256]: "Điện thoại: 0938088284"
+          - paragraph [ref=e257]: "Email: info@dauhomemade.com"
+          - paragraph [ref=e258]: "Số chứng nhận đăng ký kinh doanh: 0314520024"
+          - paragraph [ref=e259]: "Ngày cấp: 17/07/2017"
+          - paragraph [ref=e260]: "Nơi cấp: Sở kế hoạch & đầu tư TP.Hồ Chí Minh"
+        - generic [ref=e261]:
+          - generic [ref=e262]: site map
+          - text: "*****"
+          - list [ref=e263]:
+            - listitem [ref=e264]:
+              - link "Trang chủ" [ref=e265] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e266]:
+              - link "Cửa hàng" [ref=e267] [cursor=pointer]:
+                - /url: /cua-hang/
+            - listitem [ref=e268]:
+              - link "Múa rối nước" [ref=e269] [cursor=pointer]:
+                - /url: /mua-roi-nuoc/
+            - listitem [ref=e270]:
+              - link "Menu" [ref=e271] [cursor=pointer]:
+                - /url: /menu/
+            - listitem [ref=e272]:
+              - link "Tuyển dụng" [ref=e273] [cursor=pointer]:
+                - /url: /tuyen-dung/
+            - listitem [ref=e274]:
+              - link "Tin tức – sự kiện" [ref=e275] [cursor=pointer]:
+                - /url: /tin-tuc/
+            - listitem [ref=e276]:
+              - link "Chính sách bảo vệ khách hàng" [ref=e277] [cursor=pointer]:
+                - /url: /chinh-sach-bao-ve-khach-hang/
+            - listitem [ref=e278]:
+              - link "Chính sách đổi trả" [ref=e279] [cursor=pointer]:
+                - /url: /chinh-sach-doi-tra/
+          - generic [ref=e280]:
+            - generic [ref=e281]: Liên kết với
+            - list [ref=e284]:
+              - listitem [ref=e285]:
+                - link [ref=e286] [cursor=pointer]:
+                  - /url: https://www.facebook.com/BunDauMamTomDauHomemade
+                  - generic [ref=e287]: 
+              - listitem [ref=e288]:
+                - link [ref=e289] [cursor=pointer]:
+                  - /url: https://www.youtube.com/channel/UCkWJsDes9HksyaD65sKZbOw/featured
+                  - generic [ref=e290]: 
+              - listitem [ref=e291]:
+                - link [ref=e292] [cursor=pointer]:
+                  - /url: http://twitter.com/
+                  - generic [ref=e293]: 
+            - link [ref=e295] [cursor=pointer]:
+              - /url: http://online.gov.vn/HomePage/CustomWebsiteDisplay.aspx?DocId=52613
+    - generic [ref=e299]:
+      - generic [ref=e300]: Copyright © 2018 Dauhomemade.com. All right reserved
+      - generic [ref=e301]:
+        - text: Website by
+        - link "Comma" [ref=e302] [cursor=pointer]:
+          - /url: https://commacreative.vn
+  - list [ref=e304]:
+    - listitem [ref=e305]:
+      - link [ref=e306] [cursor=pointer]:
+        - /url: "javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')"
+    - listitem [ref=e307]:
+      - link [ref=e308] [cursor=pointer]:
+        - /url: "javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')"
+      - generic [ref=e309]: "0"
+  - list [ref=e311]:
+    - listitem [ref=e312]:
+      - link [ref=e313] [cursor=pointer]:
+        - /url: tel:02862885577
+    - listitem [ref=e314]:
+      - link [ref=e315] [cursor=pointer]:
+        - /url: https://m.me/524859060858305
+  - button "Open Next.js Dev Tools" [ref=e321] [cursor=pointer]

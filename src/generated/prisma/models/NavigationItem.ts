@@ -1147,6 +1147,7 @@ export type NavigationItemCreateManyArgs<ExtArgs extends runtime.Types.Extension
    * The data used to create many NavigationItems.
    */
   data: Prisma.NavigationItemCreateManyInput | Prisma.NavigationItemCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1165,6 +1166,7 @@ export type NavigationItemCreateManyAndReturnArgs<ExtArgs extends runtime.Types.
    * The data used to create many NavigationItems.
    */
   data: Prisma.NavigationItemCreateManyInput | Prisma.NavigationItemCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

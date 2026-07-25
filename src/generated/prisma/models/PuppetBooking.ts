@@ -1151,6 +1151,7 @@ export type PuppetBookingCreateManyArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many PuppetBookings.
    */
   data: Prisma.PuppetBookingCreateManyInput | Prisma.PuppetBookingCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1169,6 +1170,7 @@ export type PuppetBookingCreateManyAndReturnArgs<ExtArgs extends runtime.Types.E
    * The data used to create many PuppetBookings.
    */
   data: Prisma.PuppetBookingCreateManyInput | Prisma.PuppetBookingCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

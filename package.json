@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "postinstall": "prisma generate",
     "db:generate": "prisma generate",
-    "db:migrate": "tsx scripts/apply-migrations.ts",
+    "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "db:setup": "npm run db:generate && npm run db:migrate && npm run db:seed",
     "db:studio": "node scripts/prisma-studio.mjs",
@@ -20,8 +20,7 @@
     "verify:snapshots": "node scripts/verify-static-snapshots.mjs"
   },
   "dependencies": {
-    "@libsql/client": "^0.17.4",
-    "@prisma/adapter-libsql": "^7.9.0",
+    "@prisma/adapter-pg": "^7.9.0",
     "@prisma/client": "^7.9.0",
     "@tiptap/extension-file-handler": "^3.28.0",
     "@tiptap/extension-highlight": "^3.28.0",
@@ -33,6 +32,7 @@
     "@tiptap/starter-kit": "^3.28.0",
     "dotenv": "^17.4.2",
     "next": "16.2.11",
+    "pg": "^8.22.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "sanitize-html": "^2.17.5",
@@ -40,6 +40,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
+    "@types/pg": "^8.20.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/sanitize-html": "^2.16.1",

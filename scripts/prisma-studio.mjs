@@ -40,13 +40,17 @@ function findCompatibleNode() {
 const nodeExecutable = findCompatibleNode();
 if (!nodeExecutable) {
   console.error(
-    "Prisma Studio với SQLite cần Node.js >=22.5. Hãy cài Node 22/24 bằng nvm rồi chạy lại npm run db:studio.",
+    "Prisma Studio cần Node.js >=22.5. Hãy cài Node 22/24 bằng nvm rồi chạy lại npm run db:studio.",
   );
   process.exit(1);
 }
 
 const prismaCli = path.resolve("node_modules/prisma/build/index.js");
-const databaseUrl = process.env.DATABASE_URL ?? `file:${path.resolve("data/dau-homemade.sqlite")}`;
+const databaseUrl = process.env.DATABASE_URL;
+if (!databaseUrl) {
+  console.error("Thiếu DATABASE_URL trong .env — trỏ tới database PostgreSQL trước khi chạy Prisma Studio.");
+  process.exit(1);
+}
 const child = spawn(
   nodeExecutable,
   [prismaCli, "studio", "--url", databaseUrl, ...process.argv.slice(2)],

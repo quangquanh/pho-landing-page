@@ -1253,6 +1253,7 @@ export type JobPostingCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * The data used to create many JobPostings.
    */
   data: Prisma.JobPostingCreateManyInput | Prisma.JobPostingCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**
@@ -1271,6 +1272,7 @@ export type JobPostingCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * The data used to create many JobPostings.
    */
   data: Prisma.JobPostingCreateManyInput | Prisma.JobPostingCreateManyInput[]
+  skipDuplicates?: boolean
 }
 
 /**

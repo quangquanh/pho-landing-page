@@ -15,14 +15,15 @@ Trang quản trị: [http://localhost:3002/admin](http://localhost:3002/admin). 
 tài khoản có `role=admin` (mặc định seed sẵn `ADMIN_SEED_EMAIL`/`ADMIN_SEED_PASSWORD` trong
 `.env.example`, đăng nhập tại `/admin/login`).
 
-Khởi tạo SQLite, chạy migration và seed dữ liệu mẫu:
+Cấu hình `DATABASE_URL` trỏ tới PostgreSQL, chạy migration và seed dữ liệu mẫu:
 
 ```bash
 cp .env.example .env
+# sửa DATABASE_URL trong .env trỏ tới database PostgreSQL của bạn
 npm run db:setup
 ```
 
-Mở Prisma Studio (script tự dùng Node.js tương thích với SQLite):
+Mở Prisma Studio:
 
 ```bash
 npm run db:studio
@@ -56,12 +57,11 @@ npm start
 - `reference-site/raw/`: bản tải tham chiếu chưa chỉnh sửa.
 - `scripts/build-static-snapshots.mjs`: tạo lại toàn bộ HTML sạch từ bản tham chiếu.
 - `scripts/generate-tsx-snapshots.mjs`: chuyển các snapshot sạch thành React Server Components `.tsx`.
-- `prisma/schema.prisma`: schema ORM cho nội dung rich HTML, metadata SEO, media, đặt bàn, múa rối, giỏ hàng và đơn hàng.
-- `prisma/migrations/`: migration SQLite có đánh version.
+- `prisma/schema.prisma`: schema ORM (PostgreSQL) cho nội dung rich HTML, metadata SEO, media, đặt bàn, múa rối, giỏ hàng và đơn hàng.
+- `prisma/migrations/`: migration PostgreSQL có đánh version.
 - `prisma/seed.ts`: seed 8 danh mục món, 14 sản phẩm, 13 bài viết và 8 tin tuyển dụng từ dữ liệu trang tham chiếu.
 - `src/server/`: Prisma Client, repository, validation và tiện ích API.
 - `app/api/`: Route Handlers cho backend JSON và upload ảnh.
-- `data/dau-homemade.sqlite`: database local được tạo bởi `npm run db:setup` và không commit vào Git.
 
 Tạo lại snapshot sau khi cập nhật dữ liệu tham chiếu:
 
@@ -82,7 +82,7 @@ npm run verify:snapshots
 - Đã prerender 12 route page cấp 1: `/menu`, `/mua-roi-nuoc`, `/tuyen-dung`, `/cua-hang`, `/tin-tuc`, `/nhuong-quyen-dau-homemade`, `/chinh-sach-bao-ve-khach-hang`, `/chinh-sach-doi-tra`, `/tai-khoan`, `/gio-hang`, `/thanh-toan`, `/cam-on-dat-ban`.
 - Cùng với `/`, bản clone hiện có đủ 13 trang chính cùng trang chi tiết động cho bài viết, sản phẩm và tuyển dụng.
 - CSS, font, video, logo, ảnh món ăn và icon của các route trên được phục vụ từ local.
-- Backend dùng Prisma ORM 7 với SQLite/libSQL adapter; có migration và seed chạy lặp lại an toàn.
+- Backend dùng Prisma ORM 7 với PostgreSQL qua `@prisma/adapter-pg`; có migration và seed chạy lặp lại an toàn.
 - `/menu`, `/tin-tuc` và `/tuyen-dung` lấy dữ liệu Prisma trực tiếp trong React Server Components; nội dung vẫn có trong HTML ban đầu để giữ SEO.
 - Toàn bộ 14 sản phẩm, 13 bài viết và 8 tin tuyển dụng có trang chi tiết theo slug.
 - `/admin/articles/new` và `/admin/articles/:slug` cung cấp trình soạn thảo WYSIWYG kiểu WordPress với heading, font, cỡ chữ, màu, căn lề, danh sách, liên kết và ảnh.
@@ -95,7 +95,7 @@ npm run verify:snapshots
 - API đặt bàn nhận yêu cầu công khai; danh sách, đổi trạng thái và xóa yêu cầu cần khóa quản trị.
 - Hai form đặt bàn gọi trực tiếp `POST /api/reservations`, có validation, trạng thái đang gửi, thông báo lỗi và mã yêu cầu thành công.
 - Form đăng ký múa rối gọi API riêng và được quản lý độc lập với đặt bàn.
-- Giỏ hàng dùng cookie HttpOnly ẩn danh, lưu SQLite; checkout tạo đơn hàng và chi tiết món trong một transaction.
+- Giỏ hàng dùng cookie HttpOnly ẩn danh, lưu trong PostgreSQL; checkout tạo đơn hàng và chi tiết món trong một transaction.
 - `/admin` là bảng điều hành chung cho sản phẩm/danh mục, bài viết, tuyển dụng,
   thư viện ảnh, chi nhánh, menu, cấu hình, đặt bàn, múa rối, đơn hàng, tồn kho
   và mã giảm giá.
