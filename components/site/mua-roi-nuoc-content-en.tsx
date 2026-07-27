@@ -59,7 +59,7 @@ export default function MuaRoiNuocContentEn() {
                 id="menu-item-67765"
                 className="menu-item menu-item-type-post_type menu-item-object-page menu-item-67765"
               >
-                <Link href="/en/nhuong-quyen-dau-homemade">FRANCHISE ĐẬU HOMEMADE</Link>
+                <Link href="/en/nhuong-quyen-dau-homemade">FRANCHISE BÚN QUÊ CÔ NGA</Link>
               </li>
             </ul>
           </div>
@@ -155,7 +155,7 @@ export default function MuaRoiNuocContentEn() {
               <div className="title_light">
                 {" "}
                 KEEPING THE VIETNAMESE SPIRIT ALIVE WITH{" "}
-                <span> ĐẬU HOMEMADE </span>
+                <span> BÚN QUÊ CÔ NGA </span>
               </div>
               <p>
                 Water puppetry is a performing art form that is emblematic of
@@ -228,7 +228,7 @@ export default function MuaRoiNuocContentEn() {
                 <strong>Saturday</strong>
                 {" "}night
                 <br />
-                {" "}at Đậu Homemade, 1 Nguyễn Văn Tráng, Bến Thành Ward, District 1, Ho Chi Minh City
+                {" "}at Bún Quê Cô Nga, 1 Nguyễn Văn Tráng, Bến Thành Ward, District 1, Ho Chi Minh City
               </p>
               <p> </p>
               {" "}
@@ -266,7 +266,7 @@ export default function MuaRoiNuocContentEn() {
                   <span> LESSONS AND DREAMS </span>
                 </div>
                 <p>
-                  The water puppet shows at Đậu Homemade are performed by
+                  The water puppet shows at Bún Quê Cô Nga are performed by
                   skilled artisans who are also staff members of the
                   restaurant. These artisans were carefully trained and
                   passed on their passion by artisan Phan Thanh Liêm — the
@@ -305,7 +305,7 @@ export default function MuaRoiNuocContentEn() {
               <div className="col-md-6">
                 <div className="text-content">
                   <p>
-                    Water puppetry at Đậu Homemade brings a whole new meaning
+                    Water puppetry at Bún Quê Cô Nga brings a whole new meaning
                     to an art form that once seemed at risk of being lost.
                     Our floating pavilion stage can &ldquo;walk,&rdquo; and
                     audiences don&apos;t just watch the show and leave — they
@@ -314,7 +314,7 @@ export default function MuaRoiNuocContentEn() {
                     seconds before disappearing backstage.
                   </p>
                   <p>
-                    Water puppetry at Đậu Homemade is more approachable and
+                    Water puppetry at Bún Quê Cô Nga is more approachable and
                     more flexible, all in service of one goal: to make sure
                     Vietnamese people themselves come to know and appreciate
                     this art form well enough to proudly tell foreign

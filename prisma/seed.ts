@@ -4,12 +4,12 @@ import { hashPassword } from "../src/server/security/password";
 
 const products = [
   ["bao-tu-om-sau", "Bao tử om sấu", 189000, "/apps/uploads/2024/03/BAO-TU-OM-SAU-400x270.png", "Món ngon có nước dùng ngọt thanh với thành sấu dịu nhẹ."],
-  ["cha-muc", "Chả Mực", 119000, "/apps/uploads/2025/09/DauHomemade-13-05-20250406-400x400.jpg", "Chả mực thơm dai, đậm vị biển và được chiên vàng theo phong cách nhà Đậu."],
+  ["cha-muc", "Chả Mực", 119000, "/apps/uploads/2025/09/DauHomemade-13-05-20250406-400x400.jpg", "Chả mực thơm dai, đậm vị biển và được chiên vàng theo phong cách nhà Cô Nga."],
   ["bun-dau-homemade-1", "Bún đậu Homemade", 119000, "/apps/uploads/2021/10/DSC5806-1-400x400.jpg", "Mẹt bún đậu Homemade gồm bún lá, đậu mơ rán, thịt chân giò, chả cốm và rau thơm."],
   ["bun-dau-homemade-2", "Bún đậu Homemade đặc biệt", 289000, "/apps/uploads/2021/10/dặc-biệt-1-scaled-e1672555436164-400x270.jpg", "Phiên bản đầy đủ topping gồm bún lá, đậu mơ rán, chả cốm, chả mực, thịt chân giò và dồi sụn."],
   ["ca-chep-gion-them", "Cá Chép Giòn Thêm", 439000, "/apps/uploads/2025/10/Dau-13-09-20240024-400x270.jpg", "Phần cá chép giòn gọi thêm."],
   ["cha-ca-thac-lac-them", "Chả Cá Thác Lác Thêm", 89000, "/apps/uploads/2025/10/Dau-13-09-20240026-400x270.jpg", "Phần chả cá thác lác gọi thêm."],
-  ["cha-muc-dai-duong", "Chả mực đại dương", 119000, "/apps/uploads/2023/01/chả-mực-scaled-e1672554780194-400x270.jpg", "Mực đại dương tươi giã cùng thì là và gia vị nhà Đậu."],
+  ["cha-muc-dai-duong", "Chả mực đại dương", 119000, "/apps/uploads/2023/01/chả-mực-scaled-e1672554780194-400x270.jpg", "Mực đại dương tươi giã cùng thì là và gia vị nhà Cô Nga."],
   ["cha-muc-hut-chan-khong", "Chả mực hút chân không", 275000, "/apps/uploads/2023/06/CHA-MUC-DAI-DUONG-400x270.png", "Chả mực đóng gói hút chân không tiện bảo quản."],
   ["chan-ga-sa-tac", "Chân gà sả tắc", 215000, "/apps/uploads/2023/06/1nhygcuy-400x270.jpg", "Chân gà giòn thơm vị sả tắc."],
   ["che-com", "Chè Cốm", 45000, "/apps/uploads/2025/09/Capture-One-Catalog1538-400x270.jpg", "Chè cốm với hạt cốm non dẻo thơm và củ năng giòn."],
@@ -20,14 +20,14 @@ const products = [
 ] as const;
 
 const productCategories = [
-  ["combo-nha-dau", "Combo nhà Đậu"],
-  ["ngoi-sao-nha-dau", "Ngôi Sao Nhà Đậu"],
+  ["combo-nha-dau", "Combo nhà Cô Nga"],
+  ["ngoi-sao-nha-dau", "Ngôi Sao Nhà Cô Nga"],
   ["mon-ngon-ha-noi", "Món Ngon Hà Nội"],
   ["bun-dau-mam-tom", "Bún đậu mắm tôm"],
-  ["mon-chinh-nha-dau", "Món chính nhà Đậu"],
+  ["mon-chinh-nha-dau", "Món chính nhà Cô Nga"],
   ["la-set-trang-mieng", "La-sét tráng miệng"],
   ["ai-roi-cung-khat", "Ai rồi cũng khát"],
-  ["luong-thuc-nha-dau", "Lương thực nhà Đậu"],
+  ["luong-thuc-nha-dau", "Lương thực nhà Cô Nga"],
 ] as const;
 
 const branches = [
@@ -48,7 +48,7 @@ const primaryNavigation = [
   ["Tin tức – sự kiện", "/tin-tuc/"],
   ["Tuyển dụng", "/tuyen-dung/"],
   ["Hệ thống cửa hàng", "/cua-hang/"],
-  ["NHƯỢNG QUYỀN ĐẬU HOMEMADE", "/nhuong-quyen-dau-homemade/"],
+  ["NHƯỢNG QUYỀN BÚN QUÊ CÔ NGA", "/nhuong-quyen-dau-homemade/"],
 ] as const;
 
 const footerNavigation = [
@@ -63,7 +63,7 @@ const footerNavigation = [
 ] as const;
 
 const siteSettings = {
-  company_name: "CÔNG TY TRÁCH NHIỆM HỮU HẠN ĐẬU HOMEMADE",
+  company_name: "CÔNG TY TRÁCH NHIỆM HỮU HẠN BÚN QUÊ CÔ NGA",
   company_address: "91 Xuân Thuỷ, phường Thảo Điền, TP. Hồ Chí Minh",
   company_phone: "0938088284",
   company_email: "info@dauhomemade.com",
@@ -94,40 +94,40 @@ const productCategoryBySlug: Record<string, string> = {
 const articles = [
   {
     slug: "dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon",
-    title: "ĐẬU 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN",
-    excerpt: "Ngôi nhà mới của Đậu mang một dáng vẻ rất riêng và gần Hà Nội hơn.",
-    content: "Đậu Homemade 42 Nguyễn Trường Tộ giữ nguyên hầu hết kiến trúc của ngôi nhà cũ, tạo nên một không gian ấm cúng mang tinh thần Hà Nội.",
+    title: "CÔ NGA 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN",
+    excerpt: "Ngôi nhà mới của Cô Nga mang một dáng vẻ rất riêng và gần Hà Nội hơn.",
+    content: "Bún Quê Cô Nga 42 Nguyễn Trường Tộ giữ nguyên hầu hết kiến trúc của ngôi nhà cũ, tạo nên một không gian ấm cúng mang tinh thần Hà Nội.",
     imageUrl: "/apps/uploads/2026/07/IMG_9941-scaled.jpg",
     publishedAt: new Date("2026-07-13T07:00:00+07:00"),
   },
   {
     slug: "nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi",
     title: "NHÀ MỚI 42 NGUYỄN TRƯỜNG TỘ MỜI CẢ NHÀ GHÉ CHƠI",
-    excerpt: "Sau những ngày tất bật chuẩn bị, căn nhà mới của Đậu đã chính thức mở cửa.",
-    content: "Mời cả nhà ghé thăm không gian mới của Đậu Homemade tại 42 Nguyễn Trường Tộ.",
+    excerpt: "Sau những ngày tất bật chuẩn bị, căn nhà mới của Cô Nga đã chính thức mở cửa.",
+    content: "Mời cả nhà ghé thăm không gian mới của Bún Quê Cô Nga tại 42 Nguyễn Trường Tộ.",
     imageUrl: "/apps/uploads/2026/07/DSC03158-400x270.jpg",
     publishedAt: new Date("2026-07-11T07:10:00+07:00"),
   },
   {
     slug: "quay-nong-ha-noi-mon-ngon-moi-nha-dau",
-    title: "QUẨY NÓNG HÀ NỘI – MÓN NGON MỚI NHÀ ĐẬU",
+    title: "QUẨY NÓNG HÀ NỘI – MÓN NGON MỚI NHÀ CÔ NGA",
     excerpt: "Có những món ăn không chỉ để no mà còn để nhớ.",
-    content: "Quẩy nóng vàng ruộm là món ngon mới mang hương vị Hà Nội tại nhà Đậu.",
+    content: "Quẩy nóng vàng ruộm là món ngon mới mang hương vị Hà Nội tại nhà Cô Nga.",
     imageUrl: "/apps/uploads/2026/07/Untitled-3-01-400x270.png",
     publishedAt: new Date("2026-07-01T07:12:00+07:00"),
   },
   {
     slug: "dau-homemade-phan-xich-long-khong-gian-ha-noi-dam-chat-tho",
-    title: "ĐẬU HOMEMADE PHAN XÍCH LONG – KHÔNG GIAN HÀ NỘI ĐẬM CHẤT THƠ",
-    excerpt: "Giữa con phố ẩm thực hiện đại, Đậu Homemade vẫn mang nét Hà Nội bình yên và đậm chất thơ.",
-    content: "Không gian Đậu Homemade Phan Xích Long mang tinh thần Hà Nội giữa lòng Sài Gòn.",
+    title: "BÚN QUÊ CÔ NGA PHAN XÍCH LONG – KHÔNG GIAN HÀ NỘI ĐẬM CHẤT THƠ",
+    excerpt: "Giữa con phố ẩm thực hiện đại, Bún Quê Cô Nga vẫn mang nét Hà Nội bình yên và đậm chất thơ.",
+    content: "Không gian Bún Quê Cô Nga Phan Xích Long mang tinh thần Hà Nội giữa lòng Sài Gòn.",
     imageUrl: "/apps/uploads/2025/08/TAN_0161-400x270.jpg",
     publishedAt: new Date("2026-06-19T06:17:00+07:00"),
   },
   {
     slug: "mua-roi-nuoc-nha-dau-toi-thu-7-hang-tuan",
-    title: "MÚA RỐI NƯỚC NHÀ ĐẬU – TỐI THỨ 7 HÀNG TUẦN",
-    excerpt: "Mời các ông bà, cô chú và các em nhỏ thưởng thức nghệ thuật múa rối nước tại nhà Đậu.",
+    title: "MÚA RỐI NƯỚC NHÀ CÔ NGA – TỐI THỨ 7 HÀNG TUẦN",
+    excerpt: "Mời các ông bà, cô chú và các em nhỏ thưởng thức nghệ thuật múa rối nước tại nhà Cô Nga.",
     content: "Chương trình múa rối nước diễn ra vào tối thứ Bảy hàng tuần.",
     imageUrl: "/apps/uploads/2026/06/Untitled-1_Zalo-OA-copy-4_Zalo-OA-copy-2-400x270.png",
     publishedAt: new Date("2026-06-18T06:10:00+07:00"),
@@ -135,47 +135,47 @@ const articles = [
   {
     slug: "nha-hang-mon-bac-khong-the-bo-lo-tai-tphcm",
     title: "NHÀ HÀNG MÓN BẮC MÀ BẠN KHÔNG THỂ BỎ LỠ KHI ĐẾN THÀNH PHỐ HỒ CHÍ MINH",
-    excerpt: "Đậu Homemade là chuỗi nhà hàng món ăn Hà Nội nổi tiếng với bún đậu mắm tôm.",
-    content: "Khám phá hương vị Bắc Bộ tại các chi nhánh Đậu Homemade ở Thành phố Hồ Chí Minh.",
+    excerpt: "Bún Quê Cô Nga là chuỗi nhà hàng món ăn Hà Nội nổi tiếng với bún đậu mắm tôm.",
+    content: "Khám phá hương vị Bắc Bộ tại các chi nhánh Bún Quê Cô Nga ở Thành phố Hồ Chí Minh.",
     imageUrl: "/apps/uploads/2025/08/6-Hong-Ha.2-400x270.jpg",
     publishedAt: new Date("2026-06-17T06:10:00+07:00"),
   },
   {
     slug: "thang-6-nha-dau-ron-rang-uu-dai",
-    title: "THÁNG 6 NHÀ ĐẬU RỘN RÀNG ƯU ĐÃI",
-    excerpt: "Tháng 6 nhà Đậu có nhiều món quà tinh thần dành tặng thực khách.",
-    content: "Tổng hợp chương trình ưu đãi tháng 6 tại Đậu Homemade.",
+    title: "THÁNG 6 NHÀ CÔ NGA RỘN RÀNG ƯU ĐÃI",
+    excerpt: "Tháng 6 nhà Cô Nga có nhiều món quà tinh thần dành tặng thực khách.",
+    content: "Tổng hợp chương trình ưu đãi tháng 6 tại Bún Quê Cô Nga.",
     imageUrl: "/apps/uploads/2026/06/Thang-6-400x270.png",
     publishedAt: new Date("2026-06-02T06:14:00+07:00"),
   },
   {
     slug: "vui-tet-thieu-nhi-nha-dau-co-gi",
-    title: "VUI TẾT THIẾU NHI, NHÀ ĐẬU CÓ GÌ",
-    excerpt: "Quốc tế Thiếu nhi năm nay, nhà Đậu có nhiều hoạt động và chương trình vui cho cả gia đình.",
-    content: "Các hoạt động dành cho gia đình và em nhỏ tại nhà Đậu dịp Quốc tế Thiếu nhi.",
+    title: "VUI TẾT THIẾU NHI, NHÀ CÔ NGA CÓ GÌ",
+    excerpt: "Quốc tế Thiếu nhi năm nay, nhà Cô Nga có nhiều hoạt động và chương trình vui cho cả gia đình.",
+    content: "Các hoạt động dành cho gia đình và em nhỏ tại nhà Cô Nga dịp Quốc tế Thiếu nhi.",
     imageUrl: "/apps/uploads/2026/05/Zalo-OA-copy-400x270.png",
     publishedAt: new Date("2026-05-29T05:17:00+07:00"),
   },
   {
     slug: "tiec-dong-vui-goi-ngay-party-box-dau",
-    title: "TIỆC ĐÔNG VUI, GỌI NGAY PARTY BOX ĐẬU",
-    excerpt: "Party Box Đậu phù hợp liên hoan văn phòng, tụ tập sân vườn hoặc ăn uống tại nhà.",
-    content: "Giải pháp món ngon nhà Đậu dành cho những buổi tiệc đông người.",
+    title: "TIỆC ĐÔNG VUI, GỌI NGAY PARTY BOX CÔ NGA",
+    excerpt: "Party Box Cô Nga phù hợp liên hoan văn phòng, tụ tập sân vườn hoặc ăn uống tại nhà.",
+    content: "Giải pháp món ngon nhà Cô Nga dành cho những buổi tiệc đông người.",
     imageUrl: "/apps/uploads/2026/05/DES-Zalo-OA-T04-400x270.png",
     publishedAt: new Date("2026-05-13T05:16:00+07:00"),
   },
   {
     slug: "doi-voucher-hoa-trung-qua-cuc-da",
     title: "ĐỔI VOUCHER HOA – TRÚNG QUÀ CỰC ĐÃ",
-    excerpt: "Tháng 3 này, Đậu dành trọn yêu thương đến những bóng hồng xinh đẹp.",
-    content: "Chương trình đổi voucher và nhận quà trong tháng 3 tại Đậu Homemade.",
+    excerpt: "Tháng 3 này, Cô Nga dành trọn yêu thương đến những bóng hồng xinh đẹp.",
+    content: "Chương trình đổi voucher và nhận quà trong tháng 3 tại Bún Quê Cô Nga.",
     imageUrl: "/apps/uploads/2026/03/1-400x270.png",
     publishedAt: new Date("2026-03-13T03:10:00+07:00"),
   },
   {
     slug: "lau-ca-chep-gion-nhung-me-mon-signature-nha-dau",
-    title: "LẨU CÁ CHÉP GIÒN NHÚNG MẺ – MÓN ĂN SIGNATURE NHẤT ĐỊNH BẠN PHẢI THỬ KHI ĐẾN ĐẬU",
-    excerpt: "Lẩu cá chép giòn nhúng mẻ là món ăn mang đậm tinh thần Bắc Bộ tại nhà Đậu.",
+    title: "LẨU CÁ CHÉP GIÒN NHÚNG MẺ – MÓN ĂN SIGNATURE NHẤT ĐỊNH BẠN PHẢI THỬ KHI ĐẾN CÔ NGA",
+    excerpt: "Lẩu cá chép giòn nhúng mẻ là món ăn mang đậm tinh thần Bắc Bộ tại nhà Cô Nga.",
     content: "Món lẩu signature với cá chép giòn và vị mẻ chua dịu đặc trưng.",
     imageUrl: "/apps/uploads/2026/03/Untitled-2-01-400x270.png",
     publishedAt: new Date("2026-03-10T03:17:00+07:00"),
@@ -183,54 +183,54 @@ const articles = [
   {
     slug: "mung-ngay-8-3-nhan-voucher-xinh-boc-tham-rinh-qua-xin",
     title: "MỪNG NGÀY 8.3: NHẬN VOUCHER XINH – BỐC THĂM RINH QUÀ XỊN",
-    excerpt: "Thay lời tri ân, nhà Đậu gửi tặng nhiều voucher và quà xinh trong ngày 8.3.",
+    excerpt: "Thay lời tri ân, nhà Cô Nga gửi tặng nhiều voucher và quà xinh trong ngày 8.3.",
     content: "Chương trình ưu đãi dành tặng thực khách nữ nhân ngày Quốc tế Phụ nữ.",
     imageUrl: "/apps/uploads/2026/03/Web-768x512-1-400x270.png",
     publishedAt: new Date("2026-03-06T03:10:00+07:00"),
   },
   {
     slug: "thang-3-ngap-tran-uu-dai-tai-dau",
-    title: "THÁNG 3 NGẬP TRÀN ƯU ĐÃI TẠI ĐẬU",
-    excerpt: "Đến Đậu thưởng thức món ngon cùng nhiều ưu đãi hấp dẫn trong tháng 3.",
-    content: "Tổng hợp các chương trình ưu đãi tháng 3 tại Đậu Homemade.",
+    title: "THÁNG 3 NGẬP TRÀN ƯU ĐÃI TẠI CÔ NGA",
+    excerpt: "Đến Cô Nga thưởng thức món ngon cùng nhiều ưu đãi hấp dẫn trong tháng 3.",
+    content: "Tổng hợp các chương trình ưu đãi tháng 3 tại Bún Quê Cô Nga.",
     imageUrl: "/apps/uploads/2026/03/image-400x270.png",
     publishedAt: new Date("2026-03-01T03:17:00+07:00"),
   },
 ] as const;
 
 const featuredArticleHtml = `
-  <h2>NGÔI NHÀ MỚI CỦA ĐẬU</h2>
-  <p>Ngôi nhà mới của Đậu tọa lạc trên con đường Nguyễn Trường Tộ, phường Xóm Chiếu, TP. Hồ Chí Minh mang một dáng vẻ rất riêng. Không còn là những ngôi nhà bề thế 3, 4 tầng lầu với 2 mặt tiền giữa các ngã tư sầm uất, không còn bức tường vàng, mái ngói đen quen thuộc; mà thay vào đó là một không gian ấm cúng hơn, gần Hà Nội hơn.</p>
-  <figure><img src="/apps/uploads/2026/07/IMG_9941-scaled.jpg" alt="Mặt tiền Đậu Homemade 42 Nguyễn Trường Tộ"><figcaption>Ngôi nhà mới của Đậu tại 42 Nguyễn Trường Tộ.</figcaption></figure>
+  <h2>NGÔI NHÀ MỚI CỦA CÔ NGA</h2>
+  <p>Ngôi nhà mới của Cô Nga tọa lạc trên con đường Nguyễn Trường Tộ, phường Xóm Chiếu, TP. Hồ Chí Minh mang một dáng vẻ rất riêng. Không còn là những ngôi nhà bề thế 3, 4 tầng lầu với 2 mặt tiền giữa các ngã tư sầm uất, không còn bức tường vàng, mái ngói đen quen thuộc; mà thay vào đó là một không gian ấm cúng hơn, gần Hà Nội hơn.</p>
+  <figure><img src="/apps/uploads/2026/07/IMG_9941-scaled.jpg" alt="Mặt tiền Bún Quê Cô Nga 42 Nguyễn Trường Tộ"><figcaption>Ngôi nhà mới của Cô Nga tại 42 Nguyễn Trường Tộ.</figcaption></figure>
   <h2>KHÔNG GIAN HÀ NỘI HERITAGE</h2>
-  <p>Đậu Homemade 42 Nguyễn Trường Tộ giữ nguyên hầu hết kiến trúc của ngôi nhà cũ, không gian một trệt xuyên suốt, mái tôn đen với khung cửa gỗ và bức tường ngả vàng đúng kiểu Đậu yêu. Buổi chiều nắng chiếu qua hàng cây, tạo nên một không gian nên thơ, xanh mướt.</p>
-  <figure><img src="/apps/uploads/2026/07/IMG_9935-scaled.jpg" alt="Không gian Hà Nội heritage tại Đậu Homemade"></figure>
-  <p>Không gian bên trong là những dãy bàn gỗ nâu mà Đậu phải đi tìm tận nơi, đặt tận xưởng mới làm ra được cái vibe đúng chất Hà Nội. Những nét trang trí được nhấn nhá khéo léo, thả hồn vào họa tiết vân mây truyền thống và không thể thiếu những con rối nước quen thuộc của nhà Đậu.</p>
-  <p><img src="/apps/uploads/2026/07/IMG_9911-scaled.jpg" alt="Dãy bàn gỗ nâu bên trong nhà hàng Đậu Homemade"></p>
-  <p><img src="/apps/uploads/2026/07/IMG_9920-scaled.jpg" alt="Bàn ăn và khung cửa gỗ tại Đậu Homemade"></p>
+  <p>Bún Quê Cô Nga 42 Nguyễn Trường Tộ giữ nguyên hầu hết kiến trúc của ngôi nhà cũ, không gian một trệt xuyên suốt, mái tôn đen với khung cửa gỗ và bức tường ngả vàng đúng kiểu Cô Nga yêu. Buổi chiều nắng chiếu qua hàng cây, tạo nên một không gian nên thơ, xanh mướt.</p>
+  <figure><img src="/apps/uploads/2026/07/IMG_9935-scaled.jpg" alt="Không gian Hà Nội heritage tại Bún Quê Cô Nga"></figure>
+  <p>Không gian bên trong là những dãy bàn gỗ nâu mà Cô Nga phải đi tìm tận nơi, đặt tận xưởng mới làm ra được cái vibe đúng chất Hà Nội. Những nét trang trí được nhấn nhá khéo léo, thả hồn vào họa tiết vân mây truyền thống và không thể thiếu những con rối nước quen thuộc của nhà Cô Nga.</p>
+  <p><img src="/apps/uploads/2026/07/IMG_9911-scaled.jpg" alt="Dãy bàn gỗ nâu bên trong nhà hàng Bún Quê Cô Nga"></p>
+  <p><img src="/apps/uploads/2026/07/IMG_9920-scaled.jpg" alt="Bàn ăn và khung cửa gỗ tại Bún Quê Cô Nga"></p>
   <p><img src="/apps/uploads/2026/07/IMG_9917-scaled.jpg" alt="Họa tiết trang trí mang tinh thần Hà Nội"></p>
-  <p><img src="/apps/uploads/2026/07/IMG_9907-scaled.jpg" alt="Không gian nội thất Đậu Homemade Nguyễn Trường Tộ"></p>
-  <p><img src="/apps/uploads/2026/07/IMG_9905-scaled.jpg" alt="Con rối nước trang trí trong nhà hàng Đậu Homemade"></p>
+  <p><img src="/apps/uploads/2026/07/IMG_9907-scaled.jpg" alt="Không gian nội thất Bún Quê Cô Nga Nguyễn Trường Tộ"></p>
+  <p><img src="/apps/uploads/2026/07/IMG_9905-scaled.jpg" alt="Con rối nước trang trí trong nhà hàng Bún Quê Cô Nga"></p>
   <h2>THOẢI MÁI VÀ TIỆN NGHI</h2>
-  <p>Không gian nhỏ nhưng thoáng mát nhờ được trang bị máy lạnh, vẫn giữ được sự thoải mái, tiện nghi cho thực khách ghé ăn. Đậu Homemade 42 Nguyễn Trường Tộ cách không quá xa nhà cũ 104 Hoàng Diệu, chỉ 2 phút đi bộ.</p>
-  <p><img src="/apps/uploads/2026/07/DSC03132-scaled.jpg" alt="Không gian ăn uống thoáng mát tại Đậu Homemade"></p>
-  <p><img src="/apps/uploads/2026/07/DSC03089-scaled.jpg" alt="Thực khách dùng bữa tại Đậu Homemade Nguyễn Trường Tộ"></p>
+  <p>Không gian nhỏ nhưng thoáng mát nhờ được trang bị máy lạnh, vẫn giữ được sự thoải mái, tiện nghi cho thực khách ghé ăn. Bún Quê Cô Nga 42 Nguyễn Trường Tộ cách không quá xa nhà cũ 104 Hoàng Diệu, chỉ 2 phút đi bộ.</p>
+  <p><img src="/apps/uploads/2026/07/DSC03132-scaled.jpg" alt="Không gian ăn uống thoáng mát tại Bún Quê Cô Nga"></p>
+  <p><img src="/apps/uploads/2026/07/DSC03089-scaled.jpg" alt="Thực khách dùng bữa tại Bún Quê Cô Nga Nguyễn Trường Tộ"></p>
   <h2>HƯƠNG VỊ QUEN KHÔNG ĐỔI</h2>
-  <p>Nhà mới, nhưng vẫn là những món Đậu khách hàng thương mến suốt bao năm: mẹt bún đậu với bát mắm tôm đánh bông, nồi lẩu riêu cua bắp bò sườn sụn nghi ngút khói, bánh gối, bánh tôm, nem chua rán hay ly chè Đậu nhâm nhi mỗi chiều.</p>
-  <p><img src="/apps/uploads/2026/07/Untitled-3-03-scaled.png" alt="Mẹt bún đậu và các món ngon quen thuộc của Đậu Homemade"></p>
-  <p><img src="/apps/uploads/2026/06/IMG_2101-scaled.jpg" alt="Món ngon nhà Đậu Homemade"></p>
-  <p style="color:#b34b29"><strong>Mời bạn ghé căn nhà mới của Đậu tại 42 Nguyễn Trường Tộ, phường Xóm Chiếu, TP. Hồ Chí Minh nhé!</strong></p>
+  <p>Nhà mới, nhưng vẫn là những món Cô Nga khách hàng thương mến suốt bao năm: mẹt bún đậu với bát mắm tôm đánh bông, nồi lẩu riêu cua bắp bò sườn sụn nghi ngút khói, bánh gối, bánh tôm, nem chua rán hay ly chè Cô Nga nhâm nhi mỗi chiều.</p>
+  <p><img src="/apps/uploads/2026/07/Untitled-3-03-scaled.png" alt="Mẹt bún đậu và các món ngon quen thuộc của Bún Quê Cô Nga"></p>
+  <p><img src="/apps/uploads/2026/06/IMG_2101-scaled.jpg" alt="Món ngon nhà Bún Quê Cô Nga"></p>
+  <p style="color:#b34b29"><strong>Mời bạn ghé căn nhà mới của Cô Nga tại 42 Nguyễn Trường Tộ, phường Xóm Chiếu, TP. Hồ Chí Minh nhé!</strong></p>
 `;
 
 const jobs = [
-  ["ke-toan-quan-2", "[QUẬN 2] ĐẬU HOMEMADE TUYỂN DỤNG KẾ TOÁN", "/apps/uploads/2023/02/ktwweb-400x270.png", "Đã có kinh nghiệm trong lĩnh vực sản xuất, nhà hàng; biết tính giá thành và quản lý chứng từ."],
+  ["ke-toan-quan-2", "[QUẬN 2] BÚN QUÊ CÔ NGA TUYỂN DỤNG KẾ TOÁN", "/apps/uploads/2023/02/ktwweb-400x270.png", "Đã có kinh nghiệm trong lĩnh vực sản xuất, nhà hàng; biết tính giá thành và quản lý chứng từ."],
   ["content-team-leader", "TUYỂN DỤNG CONTENT TEAM LEADER", "/apps/uploads/2023/02/tuyển-dụng-website-400x270.png", "Lập kế hoạch nội dung trên các kênh truyền thông và phối hợp sản xuất ấn phẩm nhận diện."],
   ["nhan-vien-bao-tri", "[NGƯNG TUYỂN DỤNG] – NHÂN VIÊN BẢO TRÌ", "/apps/uploads/2022/06/2-400x270.png", "Trực tiếp xử lý các vấn đề kỹ thuật, bảo hành và bảo trì chuỗi nhà hàng."],
-  ["media-executive", "ĐẬU HOMEMADE ĐANG CHIÊU MỘ NHÂN TÀI – VỊ TRÍ MEDIA EXECUTIVE", "/apps/uploads/2022/04/web-media-400x270.jpg", "Chịu trách nhiệm sản xuất hình ảnh món ăn và hoạt động của chuỗi nhà hàng."],
-  ["graphic-designer", "ĐẬU TUYỂN ĐÌ – ZAI, ẠP – LAI NGAY KẺO LỠ", "/apps/uploads/2022/04/wb-400x270.jpg", "Lên kế hoạch và thiết kế các ấn phẩm nhận diện thương hiệu nhà Đậu."],
-  ["phuc-vu-da-nang", "ĐẬU TÌM NGƯỜI NHÀ – VỊ TRÍ PHỤC VỤ ĐA NĂNG", "/apps/uploads/2021/10/6-400x270.png", "Tìm đồng đội phục vụ đa năng cho các chi nhánh Đậu Homemade."],
-  ["bep-trung-tam-phu-bep", "ĐẬU TÌM NGƯỜI NHÀ – VỊ TRÍ BẾP TRUNG TÂM & PHỤ BẾP", "/apps/uploads/2021/10/4-400x270.png", "Tìm đồng đội cho bếp trung tâm và vị trí phụ bếp."],
-  ["gia-dinh-dau-homemade-tim-nguoi-nha", "GIA ĐÌNH ĐẬU HOMEMADE TÌM NGƯỜI NHÀ", "/apps/uploads/2020/07/tuyendungWEB-02-400x270.jpg", "Chúng tôi tìm kiếm những người đồng nghiệp cùng chia sẻ đam mê văn hóa ẩm thực Việt Nam."],
+  ["media-executive", "BÚN QUÊ CÔ NGA ĐANG CHIÊU MỘ NHÂN TÀI – VỊ TRÍ MEDIA EXECUTIVE", "/apps/uploads/2022/04/web-media-400x270.jpg", "Chịu trách nhiệm sản xuất hình ảnh món ăn và hoạt động của chuỗi nhà hàng."],
+  ["graphic-designer", "CÔ NGA TUYỂN ĐÌ – ZAI, ẠP – LAI NGAY KẺO LỠ", "/apps/uploads/2022/04/wb-400x270.jpg", "Lên kế hoạch và thiết kế các ấn phẩm nhận diện thương hiệu nhà Cô Nga."],
+  ["phuc-vu-da-nang", "CÔ NGA TÌM NGƯỜI NHÀ – VỊ TRÍ PHỤC VỤ ĐA NĂNG", "/apps/uploads/2021/10/6-400x270.png", "Tìm đồng đội phục vụ đa năng cho các chi nhánh Bún Quê Cô Nga."],
+  ["bep-trung-tam-phu-bep", "CÔ NGA TÌM NGƯỜI NHÀ – VỊ TRÍ BẾP TRUNG TÂM & PHỤ BẾP", "/apps/uploads/2021/10/4-400x270.png", "Tìm đồng đội cho bếp trung tâm và vị trí phụ bếp."],
+  ["gia-dinh-dau-homemade-tim-nguoi-nha", "GIA ĐÌNH BÚN QUÊ CÔ NGA TÌM NGƯỜI NHÀ", "/apps/uploads/2020/07/tuyendungWEB-02-400x270.jpg", "Chúng tôi tìm kiếm những người đồng nghiệp cùng chia sẻ đam mê văn hóa ẩm thực Việt Nam."],
 ] as const;
 
 async function main() {
@@ -295,11 +295,11 @@ async function main() {
   const demoPasswordHash = await hashPassword("DauHomemade123!");
   await prisma.user.upsert({
     where: { email: demoEmail },
-    update: { fullName: "Khách hàng Đậu", phone: "0900000000", active: true },
+    update: { fullName: "Khách hàng Cô Nga", phone: "0900000000", active: true },
     create: {
       email: demoEmail,
       passwordHash: demoPasswordHash,
-      fullName: "Khách hàng Đậu",
+      fullName: "Khách hàng Cô Nga",
       phone: "0900000000",
       active: true,
     },
@@ -405,7 +405,7 @@ async function main() {
         description,
         content: description,
         location: "TP. Hồ Chí Minh",
-        department: "Đậu Homemade",
+        department: "Bún Quê Cô Nga",
         employmentType: "full-time",
         published: true,
       },

@@ -3,7 +3,7 @@ import { prisma } from "@/src/server/db/prisma";
 import styles from "@/components/admin/admin-shell.module.css";
 
 export const metadata: Metadata = {
-  title: "Tổng quan | Đậu Homemade CMS",
+  title: "Tổng quan | Bún Quê Cô Nga CMS",
   robots: { index: false, follow: false },
 };
 

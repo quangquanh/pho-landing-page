@@ -1,50 +1,50 @@
 {
   "menu": {
-    "title": "Menu | Đậu Homemade",
+    "title": "Menu | Bún Quê Cô Nga",
     "bodyClass": "archive post-type-archive post-type-archive-product wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-shop woocommerce woocommerce-page woocommerce-no-js hfeed woocommerce-active"
   },
   "mua-roi-nuoc": {
-    "title": "Múa rối nước | Đậu Homemade",
+    "title": "Múa rối nước | Bún Quê Cô Nga",
     "bodyClass": "wp-singular page-template page-template-page-mua-roi-nuoc page-template-page-mua-roi-nuoc-php page page-id-17 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child page_puppet_style theme-bundau woocommerce-no-js woocommerce-active"
   },
   "tuyen-dung": {
-    "title": "Tuyển dụng | Đậu Homemade",
+    "title": "Tuyển dụng | Bún Quê Cô Nga",
     "bodyClass": "wp-singular page-template page-template-page-tuyen-dung page-template-page-tuyen-dung-php page page-id-15 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-no-js woocommerce-active"
   },
   "cua-hang": {
-    "title": "Cửa hàng | Đậu Homemade",
+    "title": "Cửa hàng | Bún Quê Cô Nga",
     "bodyClass": "wp-singular page-template page-template-page-cua-hang page-template-page-cua-hang-php page page-id-12 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-no-js woocommerce-active"
   },
   "tin-tuc": {
-    "title": "Tin tức | Đậu Homemade",
+    "title": "Tin tức | Bún Quê Cô Nga",
     "bodyClass": "blog wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-no-js hfeed woocommerce-active"
   },
   "nhuong-quyen-dau-homemade": {
-    "title": "NHƯỢNG QUYỀN ĐẬU HOMEMADE | Đậu Homemade",
+    "title": "NHƯỢNG QUYỀN BÚN QUÊ CÔ NGA | Bún Quê Cô Nga",
     "bodyClass": "wp-singular page-template-default page page-id-67763 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-no-js woocommerce-active"
   },
   "chinh-sach-bao-ve-khach-hang": {
-    "title": "Chính sách bảo vệ khách hàng | Đậu Homemade",
+    "title": "Chính sách bảo vệ khách hàng | Bún Quê Cô Nga",
     "bodyClass": "wp-singular page-template-default page page-id-1111 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-no-js woocommerce-active"
   },
   "chinh-sach-doi-tra": {
-    "title": "Chính sách đổi trả | Đậu Homemade",
+    "title": "Chính sách đổi trả | Bún Quê Cô Nga",
     "bodyClass": "wp-singular page-template-default page page-id-956 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-no-js woocommerce-active"
   },
   "tai-khoan": {
-    "title": "Tài khoản | Đậu Homemade",
+    "title": "Tài khoản | Bún Quê Cô Nga",
     "bodyClass": "wp-singular page-template-default page page-id-22 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-account woocommerce-page woocommerce-no-js woocommerce-active"
   },
   "gio-hang": {
-    "title": "Giỏ hàng | Đậu Homemade",
+    "title": "Giỏ hàng | Bún Quê Cô Nga",
     "bodyClass": "wp-singular page-template-default page page-id-20 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-cart woocommerce-page woocommerce-no-js woocommerce-active"
   },
   "thanh-toan": {
-    "title": "Giỏ hàng | Đậu Homemade",
+    "title": "Giỏ hàng | Bún Quê Cô Nga",
     "bodyClass": "wp-singular page-template-default page page-id-20 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-cart woocommerce-page woocommerce-no-js woocommerce-active"
   },
   "cam-on-dat-ban": {
-    "title": "Đặt bàn thành công | Đậu Homemade",
+    "title": "Đặt bàn thành công | Bún Quê Cô Nga",
     "bodyClass": "wp-singular page-template-default page page-id-770 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-no-js woocommerce-active"
   }
 }

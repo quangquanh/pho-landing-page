@@ -17,15 +17,52 @@ type HomeArticle = {
 };
 
 const fallbackProducts: HomeProduct[] = [
-  { slug: "cha-muc", name: "Chả Mực", imageUrl: "/apps/uploads/2025/09/DauHomemade-13-05-20250406-400x400.jpg" },
-  { slug: "bun-dau-homemade-2", name: "Bún đậu Homemade đặc biệt", imageUrl: "/apps/uploads/2021/10/dặc-biệt-1-scaled-e1672555436164-400x400.jpg" },
-  { slug: "bun-dau-homemade-1", name: "Bún đậu Homemade", imageUrl: "/apps/uploads/2021/10/DSC5806-1-400x400.jpg" },
+  {
+    slug: "cha-muc",
+    name: "Chả Mực",
+    imageUrl: "/apps/uploads/2025/09/DauHomemade-13-05-20250406-400x400.jpg",
+  },
+  {
+    slug: "bun-dau-homemade-2",
+    name: "Bún đậu Homemade đặc biệt",
+    imageUrl:
+      "/apps/uploads/2021/10/dặc-biệt-1-scaled-e1672555436164-400x400.jpg",
+  },
+  {
+    slug: "bun-dau-homemade-1",
+    name: "Bún đậu Homemade",
+    imageUrl: "/apps/uploads/2021/10/DSC5806-1-400x400.jpg",
+  },
 ];
 
 const fallbackArticles: HomeArticle[] = [
-  { slug: "dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon", title: "ĐẬU 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN", excerpt: "Ngôi nhà mới của Đậu mang một dáng vẻ rất riêng và gần Hà Nội hơn.", imageUrl: "/apps/uploads/2026/07/IMG_9941-400x270.jpg", publishedAt: "2026-07-13T07:00:00+07:00", createdAt: "2026-07-13T07:00:00+07:00" },
-  { slug: "nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi", title: "NHÀ MỚI 42 NGUYỄN TRƯỜNG TỘ MỜI CẢ NHÀ GHÉ CHƠI", excerpt: "Sau những ngày tất bật chuẩn bị, căn nhà mới của Đậu đã chính thức mở cửa.", imageUrl: "/apps/uploads/2026/07/DSC03158-400x270.jpg", publishedAt: "2026-07-11T07:10:00+07:00", createdAt: "2026-07-11T07:10:00+07:00" },
-  { slug: "quay-nong-ha-noi-mon-ngon-moi-nha-dau", title: "QUẨY NÓNG HÀ NỘI – MÓN NGON MỚI NHÀ ĐẬU", excerpt: "Có những món ăn không chỉ để no mà còn để nhớ.", imageUrl: "/apps/uploads/2026/07/Untitled-3-01-400x270.png", publishedAt: "2026-07-01T07:12:00+07:00", createdAt: "2026-07-01T07:12:00+07:00" },
+  {
+    slug: "dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon",
+    title:
+      "ĐẬU 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN",
+    excerpt:
+      "Ngôi nhà mới của Đậu mang một dáng vẻ rất riêng và gần Hà Nội hơn.",
+    imageUrl: "/apps/uploads/2026/07/IMG_9941-400x270.jpg",
+    publishedAt: "2026-07-13T07:00:00+07:00",
+    createdAt: "2026-07-13T07:00:00+07:00",
+  },
+  {
+    slug: "nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi",
+    title: "NHÀ MỚI 42 NGUYỄN TRƯỜNG TỘ MỜI CẢ NHÀ GHÉ CHƠI",
+    excerpt:
+      "Sau những ngày tất bật chuẩn bị, căn nhà mới của Đậu đã chính thức mở cửa.",
+    imageUrl: "/apps/uploads/2026/07/DSC03158-400x270.jpg",
+    publishedAt: "2026-07-11T07:10:00+07:00",
+    createdAt: "2026-07-11T07:10:00+07:00",
+  },
+  {
+    slug: "quay-nong-ha-noi-mon-ngon-moi-nha-dau",
+    title: "QUẨY NÓNG HÀ NỘI – MÓN NGON MỚI NHÀ ĐẬU",
+    excerpt: "Có những món ăn không chỉ để no mà còn để nhớ.",
+    imageUrl: "/apps/uploads/2026/07/Untitled-3-01-400x270.png",
+    publishedAt: "2026-07-01T07:12:00+07:00",
+    createdAt: "2026-07-01T07:12:00+07:00",
+  },
 ];
 
 function homeDate(article: HomeArticle) {
@@ -37,23 +74,26 @@ function homeDate(article: HomeArticle) {
     month: "2-digit",
     year: "numeric",
     timeZone: "Asia/Ho_Chi_Minh",
-  }).format(date).toUpperCase();
+  })
+    .format(date)
+    .toUpperCase();
 }
 
 function HanoiHistoryCopy() {
   return (
     <div className="content_editor">
       <p>
-        Hanoi is the capital of the Socialist Republic of Vietnam and was also the imperial
-        capital of most of Vietnam&apos;s feudal dynasties. As a result, the history of Hanoi is
-        closely intertwined with the ups and downs of Vietnamese history through the ages.
+        Hanoi is the capital of the Socialist Republic of Vietnam and was also
+        the imperial capital of most of Vietnam&apos;s feudal dynasties. As a
+        result, the history of Hanoi is closely intertwined with the ups and
+        downs of Vietnamese history through the ages.
       </p>
       <p>
-        Hanoi is the largest centrally-governed city in the country by area since Ha Tay
-        province was merged into it, and it is also the second most populous locality with
-        nearly 8 million people (as of 2018), after Ho Chi Minh City. However, if unregistered
-        residents are counted, the actual population of the city in 2017 was over 9 million
-        people.
+        Hanoi is the largest centrally-governed city in the country by area
+        since Ha Tay province was merged into it, and it is also the second most
+        populous locality with nearly 8 million people (as of 2018), after Ho
+        Chi Minh City. However, if unregistered residents are counted, the
+        actual population of the city in 2017 was over 9 million people.
       </p>
       <p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -98,7 +138,10 @@ export default function HomeContentEn({
                         <div className="red" />
                         <video muted loop autoPlay>
                           {" "}
-                          <source src="/apps/uploads/2018/10/output.mp4" type="video/mp4" />
+                          <source
+                            src="/apps/uploads/2018/10/output.mp4"
+                            type="video/mp4"
+                          />
                           Your browser does not support the video tag.
                         </video>
                       </figure>
@@ -107,7 +150,11 @@ export default function HomeContentEn({
                       <div className="note">
                         {" "}
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/apps/uploads/2018/10/note.png" className="img-fluid" alt="" />
+                        <img
+                          src="/apps/uploads/2018/10/note.png"
+                          className="img-fluid"
+                          alt=""
+                        />
                       </div>
                     </div>
                     <div className="col-12 d-block d-md-none">
@@ -124,16 +171,20 @@ export default function HomeContentEn({
                       <div className="col-md-6">
                         <div className="content_editor">
                           <p>
-                            Hanoi is the cradle of a simple, humble cuisine that carries in every
-                            dish the care, subtlety, and meticulousness of the cook. Even the
-                            slightest change in preparation is enough for a native of Hanoi to
-                            notice that a dish has been altered. Even the tofu for bún đậu must be
-                            fried over just the right heat, so the outside stays crisp while the
-                            inside remains soft, rich, and fragrant when cut open; even the rươi
-                            (sandworm) cake must be made with great care so it doesn&apos;t dry
-                            out and the rươi inside keeps its flavor. Even the dipping sauce must
-                            be prepared meticulously with every ingredient added, because missing
-                            just one component takes away more than half the soul of the dish.
+                            Hanoi is the cradle of a simple, humble cuisine that
+                            carries in every dish the care, subtlety, and
+                            meticulousness of the cook. Even the slightest
+                            change in preparation is enough for a native of
+                            Hanoi to notice that a dish has been altered. Even
+                            the tofu for bún đậu must be fried over just the
+                            right heat, so the outside stays crisp while the
+                            inside remains soft, rich, and fragrant when cut
+                            open; even the rươi (sandworm) cake must be made
+                            with great care so it doesn&apos;t dry out and the
+                            rươi inside keeps its flavor. Even the dipping sauce
+                            must be prepared meticulously with every ingredient
+                            added, because missing just one component takes away
+                            more than half the soul of the dish.
                           </p>
                           <p>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -152,7 +203,10 @@ export default function HomeContentEn({
                       <div className="col-md-6">
                         <div
                           className="bg_absolute"
-                          style={{ background: "url('/apps/uploads/2018/10/bundau-e1542700354476.png') no-repeat center center / cover" }}
+                          style={{
+                            background:
+                              "url('/apps/uploads/2018/10/bundau-e1542700354476.png') no-repeat center center / cover",
+                          }}
                         >
                           <div className="top" />
                           <div className="bottom" />
@@ -180,61 +234,69 @@ export default function HomeContentEn({
                     <div className="title_red"> BÚN ĐẬU</div>
                     <div>
                       <p>
-                        Bún đậu mắm tôm is a rustic dish that is hugely popular in Northern
-                        Vietnam.
-                        <br />
-                        {" "}A tray of bún đậu mắm tôm is always packed with nutrition: tightly
-                        pressed rice noodle sheets made from rice flour, fried tofu that is
-                        crispy outside yet still soft and fragrant inside, a few slices of
-                        steamed pork leg and drained fried cốm cake, served with Vietnamese
-                        balm, perilla leaves, and cucumber. Together they create a symphony of
-                        flavor that captivates every diner, regardless of age or status.
+                        Bún đậu mắm tôm is a rustic dish that is hugely popular
+                        in Northern Vietnam.
+                        <br /> A tray of bún đậu mắm tôm is always packed with
+                        nutrition: tightly pressed rice noodle sheets made from
+                        rice flour, fried tofu that is crispy outside yet still
+                        soft and fragrant inside, a few slices of steamed pork
+                        leg and drained fried cốm cake, served with Vietnamese
+                        balm, perilla leaves, and cucumber. Together they create
+                        a symphony of flavor that captivates every diner,
+                        regardless of age or status.
                       </p>
                     </div>
                   </div>
                   <div className="content_mid">
                     <div className="border_gray">
-                      <div className="title_gray"> THE SECRET TO MẮM TÔM SAUCE</div>
+                      <div className="title_gray">
+                        {" "}
+                        THE SECRET TO MẮM TÔM SAUCE
+                      </div>
                       <div className="content_editor">
                         <p>
                           <span style={{ fontWeight: "400" }}>
-                            To make a truly delicious bowl of mắm tôm (fermented shrimp paste),
-                            authentic Hanoi style, you need to mix it the right way:
+                            To make a truly delicious bowl of mắm tôm (fermented
+                            shrimp paste), authentic Hanoi style, you need to
+                            mix it the right way:
                           </span>
                         </p>
                         <ul>
                           <li>
                             <span style={{ fontWeight: "400" }}>
-                              <strong>Step 1:</strong> Put grade-I mắm tôm into a small bowl and
-                              squeeze in 1–2 kumquats.
+                              <strong>Step 1:</strong> Put grade-I mắm tôm into
+                              a small bowl and squeeze in 1–2 kumquats.
                             </span>
                           </li>
                           <li>
                             <span style={{ fontWeight: "400" }}>
-                              <strong>Step 2:</strong> Add a little brown sugar so the sauce has a
-                              mild sweetness, without being pungent or harsh. Pour in a bit of
-                              still-sizzling hot cooking oil, which makes it easy to whip the
-                              sauce into a foam while also making it fragrant and fully
-                              &quot;cooked&quot;.{" "}
+                              <strong>Step 2:</strong> Add a little brown sugar
+                              so the sauce has a mild sweetness, without being
+                              pungent or harsh. Pour in a bit of still-sizzling
+                              hot cooking oil, which makes it easy to whip the
+                              sauce into a foam while also making it fragrant
+                              and fully &quot;cooked&quot;.{" "}
                             </span>
                           </li>
                           <li>
                             <span style={{ fontWeight: "400" }}>
-                              <strong>Step 3:</strong> Use chopsticks to briskly beat the mixture
-                              until the mắm tôm turns foamy.
+                              <strong>Step 3:</strong> Use chopsticks to briskly
+                              beat the mixture until the mắm tôm turns foamy.
                             </span>
                           </li>
                           <li>
                             <span style={{ fontWeight: "400" }}>
-                              <strong>Step 4:</strong> Slice fresh chili and add it to the bowl of
-                              mắm tôm for a light, pleasantly sharp spiciness.
+                              <strong>Step 4:</strong> Slice fresh chili and add
+                              it to the bowl of mắm tôm for a light, pleasantly
+                              sharp spiciness.
                             </span>
                           </li>
                         </ul>
                         <p>
                           <span style={{ fontWeight: "400" }}>
-                            Mix a bowl of mắm tôm following Đậu&apos;s step-by-step guide — but
-                            don&apos;t blame us if you end up &quot;addicted&quot; to this dish!
+                            Mix a bowl of mắm tôm following Đậu&apos;s
+                            step-by-step guide — but don&apos;t blame us if you
+                            end up &quot;addicted&quot; to this dish!
                           </span>
                         </p>
                         <p>
@@ -256,7 +318,11 @@ export default function HomeContentEn({
                   <div className="content_bottom d-none d-md-block">
                     {" "}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/apps/uploads/2018/10/intro.png" className="img-fluid" alt="" />
+                    <img
+                      src="/apps/uploads/2018/10/intro.png"
+                      className="img-fluid"
+                      alt=""
+                    />
                   </div>
                 </div>
               </div>
@@ -265,7 +331,7 @@ export default function HomeContentEn({
                   <div className="text-center product_detail" id="scroll_show">
                     <div className="left-top text-right">
                       <div className="text_animate">
-                        <p>Rice noodle</p>
+                        <p>Beef noodle soup</p>
                       </div>
                     </div>
                     <div className="right-top">
@@ -277,7 +343,7 @@ export default function HomeContentEn({
                     </div>
                     <div className="left-bottom">
                       <div className="text_animate">
-                        <p>Cốm rice cake</p>
+                        <p>Bean sprouts</p>
                       </div>{" "}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src="/apps/themes/bundau/img/chanhot.png" alt="" />
@@ -286,13 +352,15 @@ export default function HomeContentEn({
                       </div>
                     </div>
                     <div className="right-bottom">
-                      <div className="pull-rigth text_animate">
-                        <p>Fried tofu</p>
-                      </div>{" "}
+                      {" "}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/apps/themes/bundau/img/chenmamtom.png" alt="" />
+                      <img
+                        src="/apps/themes/bundau/img/chenmamtom.png"
+                        alt=""
+                        className="clone-chili-bowl"
+                      />
                       <div className="text_animate">
-                        <p>Shrimp paste</p>
+                        <p>Chili sauce</p>
                       </div>
                     </div>
                     <div className="right-mid">
@@ -300,53 +368,91 @@ export default function HomeContentEn({
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src="/apps/themes/bundau/img/la.png" alt="" />
                       <div className="text_animate">
-                        <p>Pork leg</p>
+                        <p>Beef</p>
                       </div>
                     </div>
                     <div className="top_arrow">
                       {" "}
-                      <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="146.000000pt" height="161.000000pt" viewBox="0 0 146.000000 161.000000" preserveAspectRatio="xMidYMid meet">
+                      <svg
+                        version="1.0"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="146.000000pt"
+                        height="161.000000pt"
+                        viewBox="0 0 146.000000 161.000000"
+                        preserveAspectRatio="xMidYMid meet"
+                      >
                         {" "}
-                        <metadata>Created by potrace 1.15, written by Peter Selinger 2001-2017</metadata>
-                        {" "}
-                        <g transform="translate(0.000000,161.000000) scale(0.100000,-0.100000)" stroke="#38260E" fill="none" strokeWidth="10" strokeLinecap="round" strokeMiterlimit="0">
+                        <metadata>
+                          Created by potrace 1.15, written by Peter Selinger
+                          2001-2017
+                        </metadata>{" "}
+                        <g
+                          transform="translate(0.000000,161.000000) scale(0.100000,-0.100000)"
+                          stroke="#38260E"
+                          fill="none"
+                          strokeWidth="10"
+                          strokeLinecap="round"
+                          strokeMiterlimit="0"
+                        >
                           {" "}
-                          <path id="top1" d="M135 1579 c-22 -17 -61 -42 -87 -55 -57 -29 -59 -43 -19 -105 47 -74
+                          <path
+                            id="top1"
+                            d="M135 1579 c-22 -17 -61 -42 -87 -55 -57 -29 -59 -43 -19 -105 47 -74
 98 -109 157 -109 19 0 24 5 24 25 0 17 -18 43 -60 84 -33 33 -60 61 -60 63 0
-2 24 22 53 43 63 48 69 56 55 72 -14 18 -17 17 -63 -18z" />
-                          {" "}
-                          <path id="top2" d="M177 1503 c-4 -3 -7 -14 -7 -23 0 -15 15 -18 108 -23 137 -7 234 -33
+2 24 22 53 43 63 48 69 56 55 72 -14 18 -17 17 -63 -18z"
+                          />{" "}
+                          <path
+                            id="top2"
+                            d="M177 1503 c-4 -3 -7 -14 -7 -23 0 -15 15 -18 108 -23 137 -7 234 -33
 378 -102 149 -70 293 -173 419 -300 152 -151 237 -290 271 -443 49 -221 -58
 -470 -237 -549 -30 -13 -39 -22 -37 -38 7 -48 152 7 233 90 164 167 195 437
-77 670 -134 267 -484 546 -829 664 -127 43 -355 76 -376 54z" />
-                          {" "}
-                        </g>
-                        {" "}
+77 670 -134 267 -484 546 -829 664 -127 43 -355 76 -376 54z"
+                          />{" "}
+                        </g>{" "}
                       </svg>
                     </div>
                     <div className="right1_arrow">
                       {" "}
-                      <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="131.000000pt" height="77.000000pt" viewBox="0 0 131.000000 77.000000" preserveAspectRatio="xMidYMid meet">
+                      <svg
+                        version="1.0"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="131.000000pt"
+                        height="77.000000pt"
+                        viewBox="0 0 131.000000 77.000000"
+                        preserveAspectRatio="xMidYMid meet"
+                      >
                         {" "}
-                        <metadata>Created by potrace 1.15, written by Peter Selinger 2001-2017</metadata>
-                        {" "}
-                        <g transform="translate(0.000000,77.000000) scale(0.100000,-0.100000)" stroke="#38260E" fill="none" strokeWidth="10" strokeLinecap="round" strokeMiterlimit="0">
+                        <metadata>
+                          Created by potrace 1.15, written by Peter Selinger
+                          2001-2017
+                        </metadata>{" "}
+                        <g
+                          transform="translate(0.000000,77.000000) scale(0.100000,-0.100000)"
+                          stroke="#38260E"
+                          fill="none"
+                          strokeWidth="10"
+                          strokeLinecap="round"
+                          strokeMiterlimit="0"
+                        >
                           {" "}
-                          <path id="right1" d="M41 762 c-19 -4 -36 -13 -39 -20 -3 -9 21 -11 110 -6 193 11 340 -18
+                          <path
+                            id="right1"
+                            d="M41 762 c-19 -4 -36 -13 -39 -20 -3 -9 21 -11 110 -6 193 11 340 -18
 513 -101 184 -89 364 -236 491 -405 63 -83 94 -108 94 -78 0 6 -14 36 -31 67
--146 259 -429 453 -770 527 -79 17 -312 27 -368 16z" />
-                          {" "}
-                          <path id="right2" d="M1260 170 c0 -93 -2 -102 -17 -95 -54 20 -134 37 -149 31 -17 -6 -17
+-146 259 -429 453 -770 527 -79 17 -312 27 -368 16z"
+                          />{" "}
+                          <path
+                            id="right2"
+                            d="M1260 170 c0 -93 -2 -102 -17 -95 -54 20 -134 37 -149 31 -17 -6 -17
 -8 2 -25 20 -20 133 -67 184 -77 36 -8 37 -2 14 106 -8 41 -14 92 -12 114 2
-25 -2 41 -9 43 -10 4 -13 -20 -13 -97z" />
-                          {" "}
-                        </g>
-                        {" "}
+25 -2 41 -9 43 -10 4 -13 -20 -13 -97z"
+                          />{" "}
+                        </g>{" "}
                       </svg>
                     </div>
                     <div className="right2_arrow">
                       {" "}
-                      <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="203.000000pt" height="104.000000pt" viewBox="0 0 203.000000 104.000000" preserveAspectRatio="xMidYMid meet">
+                      {/* <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="203.000000pt" height="104.000000pt" viewBox="0 0 203.000000 104.000000" preserveAspectRatio="xMidYMid meet">
                         {" "}
                         <metadata>Created by potrace 1.15, written by Peter Selinger 2001-2017</metadata>
                         {" "}
@@ -365,31 +471,53 @@ export default function HomeContentEn({
                           {" "}
                         </g>
                         {" "}
-                      </svg>
+                      </svg> */}
                     </div>
                     <div className="left_arrow">
                       {" "}
-                      <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="131.000000pt" height="77.000000pt" viewBox="0 0 131.000000 77.000000" preserveAspectRatio="xMidYMid meet">
+                      <svg
+                        version="1.0"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="131.000000pt"
+                        height="77.000000pt"
+                        viewBox="0 0 131.000000 77.000000"
+                        preserveAspectRatio="xMidYMid meet"
+                      >
                         {" "}
-                        <metadata>Created by potrace 1.15, written by Peter Selinger 2001-2017</metadata>
-                        {" "}
-                        <g transform="translate(0.000000,77.000000) scale(0.100000,-0.100000)" stroke="#38260E" fill="none" strokeWidth="10" strokeLinecap="round" strokeMiterlimit="0">
+                        <metadata>
+                          Created by potrace 1.15, written by Peter Selinger
+                          2001-2017
+                        </metadata>{" "}
+                        <g
+                          transform="translate(0.000000,77.000000) scale(0.100000,-0.100000)"
+                          stroke="#38260E"
+                          fill="none"
+                          strokeWidth="10"
+                          strokeLinecap="round"
+                          strokeMiterlimit="0"
+                        >
                           {" "}
-                          <path id="left1" d="M1020 765 c-8 -2 -49 -9 -90 -15 -332 -54 -648 -264 -799 -531 -17
+                          <path
+                            id="left1"
+                            d="M1020 765 c-8 -2 -49 -9 -90 -15 -332 -54 -648 -264 -799 -531 -17
 -31 -31 -61 -31 -67 0 -28 30 -8 66 46 60 89 258 280 354 344 229 150 431 208
-678 194 89 -5 113 -3 110 6 -3 7 -22 16 -44 20 -38 7 -214 9 -244 3z" />
-                          {" "}
-                          <path id="left2" d="M28 264 c-3 -3 -4 -22 -1 -42 2 -20 -2 -71 -11 -112 -23 -108 -22
+678 194 89 -5 113 -3 110 6 -3 7 -22 16 -44 20 -38 7 -214 9 -244 3z"
+                          />{" "}
+                          <path
+                            id="left2"
+                            d="M28 264 c-3 -3 -4 -22 -1 -42 2 -20 -2 -71 -11 -112 -23 -108 -22
 -114 14 -106 51 10 164 57 184 77 19 17 19 19 2 25 -15 6 -95 -11 -148 -31
--16 -7 -18 2 -18 94 0 91 -5 113 -22 95z" />
-                          {" "}
-                        </g>
-                        {" "}
+-16 -7 -18 2 -18 94 0 91 -5 113 -22 95z"
+                          />{" "}
+                        </g>{" "}
                       </svg>
-                    </div>
-                    {" "}
+                    </div>{" "}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/apps/themes/bundau/img/bundaufull.png" className="img-fluid margin-auto img_primary scroll" alt="" />
+                    <img
+                      src="/apps/themes/bundau/img/bundaufull.png"
+                      className="img-fluid margin-auto img_primary scroll"
+                      alt=""
+                    />
                   </div>
                   <div className="content-bottom">
                     <div className="title_light"> SPECIALTIES OF HANOI</div>
@@ -410,13 +538,14 @@ export default function HomeContentEn({
                                   alt={products[0].name}
                                   decoding="async"
                                   sizes="(max-width: 400px) 100vw, 400px"
-                                />
-                                {" "}
+                                />{" "}
                               </a>
                             </figure>
                             <div className="title_product text-center">
                               {" "}
-                              <a href={`/san-pham/${products[0].slug}/`}>{products[0].name}</a>
+                              <a href={`/san-pham/${products[0].slug}/`}>
+                                {products[0].name}
+                              </a>
                             </div>
                           </div>
                         </div>
@@ -435,13 +564,14 @@ export default function HomeContentEn({
                                   alt={products[1].name}
                                   decoding="async"
                                   sizes="(max-width: 400px) 100vw, 400px"
-                                />
-                                {" "}
+                                />{" "}
                               </a>
                             </figure>
                             <div className="title_product text-center">
                               {" "}
-                              <a href={`/san-pham/${products[1].slug}/`}>{products[1].name}</a>
+                              <a href={`/san-pham/${products[1].slug}/`}>
+                                {products[1].name}
+                              </a>
                             </div>
                           </div>
                         </div>
@@ -460,13 +590,14 @@ export default function HomeContentEn({
                                   alt={products[2].name}
                                   decoding="async"
                                   sizes="(max-width: 400px) 100vw, 400px"
-                                />
-                                {" "}
+                                />{" "}
                               </a>
                             </figure>
                             <div className="title_product text-center">
                               {" "}
-                              <a href={`/san-pham/${products[2].slug}/`}>{products[2].name}</a>
+                              <a href={`/san-pham/${products[2].slug}/`}>
+                                {products[2].name}
+                              </a>
                             </div>
                           </div>
                         </div>
@@ -488,42 +619,55 @@ export default function HomeContentEn({
               <div className="wave_1">
                 {" "}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/apps/themes/bundau/img/song1.png" className="img-fluid" alt="" />
+                <img
+                  src="/apps/themes/bundau/img/song1.png"
+                  className="img-fluid"
+                  alt=""
+                />
               </div>
               <div className="wave_2">
                 {" "}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/apps/themes/bundau/img/song2.png" className="img-fluid" alt="" />
+                <img
+                  src="/apps/themes/bundau/img/song2.png"
+                  className="img-fluid"
+                  alt=""
+                />
               </div>
               <div className="wave_3">
                 {" "}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/apps/themes/bundau/img/song3.png" className="img-fluid" alt="" />
+                <img
+                  src="/apps/themes/bundau/img/song3.png"
+                  className="img-fluid"
+                  alt=""
+                />
               </div>
               <div className="row">
                 <div className="col-md-6 order-md-2">
                   <div className="title_light text-center">
                     {" "}
                     WATER PUPPET
-                    <br />
-                    {" "}SHOW PROGRAM
+                    <br /> SHOW PROGRAM
                   </div>
                   <div className="content_padding">
                     <div className="row">
                       <div className="col-md-6">
                         <div>
                           <p>
-                            Water Puppetry is a distinctive folk performing art of Northern
-                            Vietnam, featuring Uncle Teu clowning around, young herders tending
-                            buffalo, and farmers plowing their fields...
+                            Water Puppetry is a distinctive folk performing art
+                            of Northern Vietnam, featuring Uncle Teu clowning
+                            around, young herders tending buffalo, and farmers
+                            plowing their fields...
                           </p>
                         </div>
                       </div>
                       <div className="col-md-6">
                         <div>
                           <p>
-                            Water Puppetry at Đậu Homemade doesn&apos;t just bring laughter to
-                            children and families — it also offers lessons worth reflecting on.
+                            Water Puppetry at Bún Quê Cô Nga doesn&apos;t just
+                            bring laughter to children and families — it also
+                            offers lessons worth reflecting on.
                           </p>
                         </div>
                       </div>
@@ -531,7 +675,10 @@ export default function HomeContentEn({
                   </div>
                   <div className="text-center">
                     {" "}
-                    <Link className="btn btn-style-site" href="/en/mua-roi-nuoc">
+                    <Link
+                      className="btn btn-style-site"
+                      href="/en/mua-roi-nuoc"
+                    >
                       DISCOVER NOW
                     </Link>
                   </div>
@@ -541,17 +688,29 @@ export default function HomeContentEn({
                     <div className="puppet_1">
                       {" "}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/apps/themes/bundau/img/roinuoc.png" className="img-fluid" alt="" />
+                      <img
+                        src="/apps/themes/bundau/img/roinuoc.png"
+                        className="img-fluid"
+                        alt=""
+                      />
                     </div>
                     <div className="puppet_2">
                       {" "}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/apps/themes/bundau/img/roinuoc.png" className="img-fluid" alt="" />
+                      <img
+                        src="/apps/themes/bundau/img/roinuoc.png"
+                        className="img-fluid"
+                        alt=""
+                      />
                     </div>
                     <div className="puppet_3">
                       {" "}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/apps/themes/bundau/img/roinuoc.png" className="img-fluid" alt="" />
+                      <img
+                        src="/apps/themes/bundau/img/roinuoc.png"
+                        className="img-fluid"
+                        alt=""
+                      />
                     </div>
                   </div>
                 </div>
@@ -563,7 +722,7 @@ export default function HomeContentEn({
             <div className="title_red text-center">LATEST NEWS FROM</div>
             <div className="title_gray text-center">
               {" "}
-              <span>ĐẬU HOMEMADE</span>
+              <span>BÚN QUÊ CÔ NGA</span>
             </div>
             <div className="list_post">
               <div className="row">
@@ -580,8 +739,7 @@ export default function HomeContentEn({
                         className="img-fluid zoom wp-post-image"
                         alt={articles[0].title}
                         decoding="async"
-                      />
-                      {" "}
+                      />{" "}
                     </a>
                   </figure>
                   <div className="date_info">{homeDate(articles[0])}</div>
@@ -589,8 +747,7 @@ export default function HomeContentEn({
                     {" "}
                     <a href={`/${articles[0].slug}/`}>{articles[0].title}</a>
                   </div>
-                  <p>{articles[0].excerpt}</p>
-                  {" "}
+                  <p>{articles[0].excerpt}</p>{" "}
                   <a href={`/${articles[0].slug}/`} className="read_more">
                     READ MORE
                   </a>
@@ -608,8 +765,7 @@ export default function HomeContentEn({
                         className="img-fluid zoom wp-post-image"
                         alt={articles[1].title}
                         decoding="async"
-                      />
-                      {" "}
+                      />{" "}
                     </a>
                   </figure>
                   <div className="date_info">{homeDate(articles[1])}</div>
@@ -617,8 +773,7 @@ export default function HomeContentEn({
                     {" "}
                     <a href={`/${articles[1].slug}/`}>{articles[1].title}</a>
                   </div>
-                  <p>{articles[1].excerpt}</p>
-                  {" "}
+                  <p>{articles[1].excerpt}</p>{" "}
                   <a href={`/${articles[1].slug}/`} className="read_more">
                     READ MORE
                   </a>
@@ -636,8 +791,7 @@ export default function HomeContentEn({
                         className="img-fluid zoom wp-post-image"
                         alt={articles[2].title}
                         decoding="async"
-                      />
-                      {" "}
+                      />{" "}
                     </a>
                   </figure>
                   <div className="date_info">{homeDate(articles[2])}</div>
@@ -645,8 +799,7 @@ export default function HomeContentEn({
                     {" "}
                     <a href={`/${articles[2].slug}/`}>{articles[2].title}</a>
                   </div>
-                  <p>{articles[2].excerpt}</p>
-                  {" "}
+                  <p>{articles[2].excerpt}</p>{" "}
                   <a href={`/${articles[2].slug}/`} className="read_more">
                     READ MORE
                   </a>

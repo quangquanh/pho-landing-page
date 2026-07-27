@@ -6,9 +6,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3002",
   ),
-  title: "Đậu Homemade | Bún Đậu Mắm Tôm",
+  title: "Bún Quê Cô Nga | Bún Đậu Mắm Tôm",
   description:
-    "Giao diện trang chủ Đậu Homemade được dựng lại bằng Next.js từ bản tham chiếu công khai.",
+    "Giao diện trang chủ Bún Quê Cô Nga được dựng lại bằng Next.js từ bản tham chiếu công khai.",
   icons: { icon: "/apps/uploads/2020/01/cropped-favicon.jpg" },
 };
 

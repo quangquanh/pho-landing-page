@@ -21,7 +21,7 @@ export default function NhuongQuyenContentEn() {
                     <div className="title_red ">
                       {" "}
                       <span>ARTICLE</span>
-                      <h1>FRANCHISE ĐẬU HOMEMADE</h1>
+                      <h1>FRANCHISE BÚN QUÊ CÔ NGA</h1>
                     </div>
                   </div>
                   <div className="post-thumbnail">
@@ -43,7 +43,7 @@ export default function NhuongQuyenContentEn() {
                       <div dir="auto">
                         2020 was a genuinely difficult year for the economy in general, and for the
                         F&amp;B industry in particular. Yet with the right direction and a clear
-                        understanding of our market and customers, Đậu Homemade closed out this
+                        understanding of our market and customers, Bún Quê Cô Nga closed out this
                         turbulent year with the successful launch of our 8th store in Thao Dien, Thu
                         Duc City, while also adapting our operations flexibly throughout the various
                         social-distancing periods.
@@ -81,7 +81,7 @@ export default function NhuongQuyenContentEn() {
                             height="16"
                           />
                         </span>
-                        {" "}What Đậu Homemade does NOT do:
+                        {" "}What Bún Quê Cô Nga does NOT do:
                       </div>
                       <div dir="auto">+ We do not offer cut-rate franchises.</div>
                       <div dir="auto">+ We do not make commitments based on inflated revenue or profit figures.</div>

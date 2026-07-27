@@ -9,7 +9,7 @@ const page = getStaticPage("tuyen-dung");
 const PAGE_SIZE = 12;
 
 export const metadata: Metadata = {
-  title: "Careers | Đậu Homemade",
+  title: "Careers | Bún Quê Cô Nga",
   alternates: { languages: { vi: "/tuyen-dung", en: "/en/tuyen-dung" } },
 };
 export const revalidate = 3600;

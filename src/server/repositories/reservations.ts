@@ -11,8 +11,28 @@ function minutes(value: string) {
   return hour * 60 + minute;
 }
 
+const RESERVATION_TIME_ZONE = "Asia/Ho_Chi_Minh";
+
+function nowInReservationTimeZone() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: RESERVATION_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date());
+  const value = (type: string) => parts.find((part) => part.type === type)?.value ?? "00";
+  return {
+    date: `${value("year")}-${value("month")}-${value("day")}`,
+    minutesSinceMidnight: Number(value("hour")) * 60 + Number(value("minute")),
+  };
+}
+
 function validateSlot(
   branch: { openingTime: string; closingTime: string; slotMinutes: number },
+  reservationDate: string,
   time: string,
 ) {
   const value = minutes(time);
@@ -30,6 +50,11 @@ function validateSlot(
       `Vui lòng chọn khung giờ cách nhau ${branch.slotMinutes} phút.`,
     );
   }
+
+  const now = nowInReservationTimeZone();
+  if (reservationDate < now.date || (reservationDate === now.date && value <= now.minutesSinceMidnight)) {
+    throw new ApiError(400, "Vui lòng chọn ngày giờ trong tương lai.");
+  }
 }
 
 export async function createReservation(input: ReservationInput) {
@@ -41,7 +66,7 @@ export async function createReservation(input: ReservationInput) {
       },
     });
     if (!branch) throw new ApiError(400, "Chi nhánh đã chọn không còn hoạt động.");
-    validateSlot(branch, input.reservationTime);
+    validateSlot(branch, input.reservationDate, input.reservationTime);
 
     const occupied = await transaction.reservation.aggregate({
       where: {
@@ -93,12 +118,15 @@ export async function getReservationAvailability(
   const occupied = new Map(
     reservations.map((row) => [row.reservationTime, row._sum.guestCount ?? 0]),
   );
+  const now = nowInReservationTimeZone();
+  const isToday = reservationDate === now.date;
   const slots = [];
   for (
     let value = minutes(branch.openingTime);
     value < minutes(branch.closingTime);
     value += branch.slotMinutes
   ) {
+    if (reservationDate < now.date || (isToday && value <= now.minutesSinceMidnight)) continue;
     const time = `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`;
     slots.push({
       time,

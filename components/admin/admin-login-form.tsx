@@ -43,7 +43,7 @@ export function AdminLoginForm() {
         <div className={styles.brand}>
           <span className={styles.seal}>Đ</span>
           <div>
-            <h1>Đậu Homemade</h1>
+            <h1>Bún Quê Cô Nga</h1>
             <p>Bảng quản trị</p>
           </div>
         </div>

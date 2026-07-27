@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JobEditor } from "@/components/admin/job-editor";
 
 export const metadata: Metadata = {
-  title: "Đăng tuyển dụng | Đậu Homemade CMS",
+  title: "Đăng tuyển dụng | Bún Quê Cô Nga CMS",
   robots: { index: false, follow: false },
 };
 

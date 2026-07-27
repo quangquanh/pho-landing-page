@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProductEditor } from "@/components/admin/product-editor";
 
 export const metadata: Metadata = {
-  title: "Chỉnh sửa sản phẩm | Đậu Homemade CMS",
+  title: "Chỉnh sửa sản phẩm | Bún Quê Cô Nga CMS",
   robots: { index: false, follow: false },
 };
 

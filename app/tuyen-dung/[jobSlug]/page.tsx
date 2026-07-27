@@ -54,7 +54,7 @@ export default async function JobDetailPage({
     employmentType: job.employmentType.toUpperCase().replace(/-/g, "_"),
     hiringOrganization: {
       "@type": "Organization",
-      name: "Đậu Homemade",
+      name: "Bún Quê Cô Nga",
       logo: "/apps/uploads/2018/09/logo.png",
     },
     jobLocation: job.location

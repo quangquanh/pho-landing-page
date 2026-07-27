@@ -78,7 +78,7 @@ export default function CamOnDatBanContent() {
                   h(
                     "h2",
                     {"style":{"textAlign":"center"}},
-                    "Đậu Homemade"
+                    "Bún Quê Cô Nga"
                   ),
                   h(
                     "p",

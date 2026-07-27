@@ -3,7 +3,7 @@ import SitePageEn from "@/components/site/site-page-en";
 import NhuongQuyenContentEn from "@/components/site/nhuong-quyen-content-en";
 
 export const metadata: Metadata = {
-  title: "Franchise Đậu Homemade | Đậu Homemade",
+  title: "Franchise Bún Quê Cô Nga | Bún Quê Cô Nga",
   alternates: {
     languages: { vi: "/nhuong-quyen-dau-homemade", en: "/en/nhuong-quyen-dau-homemade" },
   },

@@ -3,7 +3,7 @@ import PasswordReset from "@/components/account/password-reset";
 import SitePage from "@/components/site/site-page";
 
 export const metadata: Metadata = {
-  title: "Quên mật khẩu | Đậu Homemade",
+  title: "Quên mật khẩu | Bún Quê Cô Nga",
   robots: { index: false, follow: true },
 };
 

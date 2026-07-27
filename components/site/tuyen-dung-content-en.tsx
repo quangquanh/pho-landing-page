@@ -15,7 +15,7 @@ export default function TuyenDungContentEn({ jobs = [] }: { jobs?: JobPosting[] 
                 We are always looking for colleagues who share our passion. If
                 you are looking for a stable job, or want to work in a
                 professional yet warm, family-like environment, or dream of
-                bringing Đậu Homemade and Vietnamese culture further afield,
+                bringing Bún Quê Cô Nga and Vietnamese culture further afield,
                 we would love to welcome you!
               </p>
             </div>

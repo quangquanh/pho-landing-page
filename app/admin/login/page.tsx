@@ -4,7 +4,7 @@ import { AdminLoginForm } from "@/components/admin/admin-login-form";
 import { getCurrentCustomer } from "@/src/server/auth/customer-session";
 
 export const metadata: Metadata = {
-  title: "Đăng nhập quản trị | Đậu Homemade",
+  title: "Đăng nhập quản trị | Bún Quê Cô Nga",
   robots: { index: false, follow: false },
 };
 

@@ -261,7 +261,7 @@ export function JobEditor({ jobSlug }: { jobSlug?: string }) {
       <form className={styles.editorShell} onSubmit={saveJob}>
         <header className={styles.adminHeader}>
           <div>
-            <span className={styles.eyebrow}>Đậu Homemade CMS</span>
+            <span className={styles.eyebrow}>Bún Quê Cô Nga CMS</span>
             <h1>{jobSlug ? "Chỉnh sửa tin tuyển dụng" : "Đăng tuyển dụng mới"}</h1>
           </div>
           <div className={styles.headerActions}>

@@ -3,7 +3,7 @@ import SitePageEn from "@/components/site/site-page-en";
 import CamOnDatBanContentEn from "@/components/site/cam-on-dat-ban-content-en";
 
 export const metadata: Metadata = {
-  title: "Thank You | Đậu Homemade",
+  title: "Thank You | Bún Quê Cô Nga",
   robots: { index: false, follow: false },
 };
 

@@ -40,7 +40,7 @@ export default function TuyenDungContent({ jobs = [] }: { jobs?: JobPosting[] })
               h(
                 "p",
                 null,
-                "Chúng tôi luôn trăn trở trong việc tìm kiếm những người đồng nghiệp chia sẻ chung đam mê. Nếu bạn đang tìm kiếm cho mình một công việc ổn định, hoặc có mong muốn được làm việc trong một môi trường chuyên nghiệp nhưng vẫn đầm ấm tình thương như gia đình, hoặc có khát vọng mang Đậu Homemade và nền văn hoá Việt Nam đi xa hơn nữa, chúng tôi xin đón chào!"
+                "Chúng tôi luôn trăn trở trong việc tìm kiếm những người đồng nghiệp chia sẻ chung đam mê. Nếu bạn đang tìm kiếm cho mình một công việc ổn định, hoặc có mong muốn được làm việc trong một môi trường chuyên nghiệp nhưng vẫn đầm ấm tình thương như gia đình, hoặc có khát vọng mang Bún Quê Cô Nga và nền văn hoá Việt Nam đi xa hơn nữa, chúng tôi xin đón chào!"
               )
             )
           )

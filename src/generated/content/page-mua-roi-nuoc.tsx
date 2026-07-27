@@ -112,7 +112,7 @@ export default function MuaRoiNuocContent() {
                 h(
                   "a",
                   {"href":"/nhuong-quyen-dau-homemade/"},
-                  "NHƯỢNG QUYỀN ĐẬU HOMEMADE"
+                  "NHƯỢNG QUYỀN BÚN QUÊ CÔ NGA"
                 )
               )
             )
@@ -306,7 +306,7 @@ export default function MuaRoiNuocContent() {
                 h(
                   "span",
                   null,
-                  " ĐẬU HOMEMADE "
+                  " BÚN QUÊ CÔ NGA "
                 )
               ),
               h(
@@ -406,7 +406,7 @@ export default function MuaRoiNuocContent() {
                   "br",
                   null
                 ),
-                " tại Đậu Homemade số 1 Nguyễn Văn Tráng, Phường Bến Thành, Quận 1, TP HCM"
+                " tại Bún Quê Cô Nga số 1 Nguyễn Văn Tráng, Phường Bến Thành, Quận 1, TP HCM"
               ),
               h(
                 "p",
@@ -492,7 +492,7 @@ export default function MuaRoiNuocContent() {
                 h(
                   "p",
                   null,
-                  "Các vở diễn rối nước tại Đậu Homemade được biểu diễn bởi các nghệ nhân cũng chính là nhân viên của quán. Các nghệ nhân được chỉ dẫn tận tình và được truyền đạt đam mê từ nghệ nhân Phan Thanh Liêm – cha đẻ của nghệ thuật múa rối nước mini.Các vở diễn múa rối nước mô phỏng lại cuộc sống của người dân lao động việt nam thời kì thịnh vượng của văn hóa lúa nước:"
+                  "Các vở diễn rối nước tại Bún Quê Cô Nga được biểu diễn bởi các nghệ nhân cũng chính là nhân viên của quán. Các nghệ nhân được chỉ dẫn tận tình và được truyền đạt đam mê từ nghệ nhân Phan Thanh Liêm – cha đẻ của nghệ thuật múa rối nước mini.Các vở diễn múa rối nước mô phỏng lại cuộc sống của người dân lao động việt nam thời kì thịnh vượng của văn hóa lúa nước:"
                 ),
                 h(
                   "p",
@@ -535,12 +535,12 @@ export default function MuaRoiNuocContent() {
                   h(
                     "p",
                     null,
-                    "Múa rối nước tại Đậu Homemade mang lại một định nghĩa rất khác cho hình thức nghệ thuật tưởng chừng như thất truyền. Sân khấu thuỷ đình biết “đi”, khán giả xem múa rối không chỉ xem xong rồi về mà còn được tự tay thử rối, và nghệ nhân cũng không phải chỉ xuất hiện được vài ba giây thì lại rút vào cánh gà."
+                    "Múa rối nước tại Bún Quê Cô Nga mang lại một định nghĩa rất khác cho hình thức nghệ thuật tưởng chừng như thất truyền. Sân khấu thuỷ đình biết “đi”, khán giả xem múa rối không chỉ xem xong rồi về mà còn được tự tay thử rối, và nghệ nhân cũng không phải chỉ xuất hiện được vài ba giây thì lại rút vào cánh gà."
                   ),
                   h(
                     "p",
                     null,
-                    "Múa rối nước tại Đậu Homemade gần gũi hơn, linh hoạt hơn, chỉ vì một mục tiêu: Phải làm sao người Việt mình biết đến, biết đến độ sành sõi để còn kể cho người nước ngoài nghe về nghệ thuật nước mình. Nếu mà ngược lại thì buồn lắm!"
+                    "Múa rối nước tại Bún Quê Cô Nga gần gũi hơn, linh hoạt hơn, chỉ vì một mục tiêu: Phải làm sao người Việt mình biết đến, biết đến độ sành sõi để còn kể cho người nước ngoài nghe về nghệ thuật nước mình. Nếu mà ngược lại thì buồn lắm!"
                   )
                 )
               )

@@ -77,7 +77,7 @@ export default function ChinhSachBaoVeKhachHangContentEn() {
                         <em>4. Address of the unit that collects and manages personal information</em>
                       </strong>
                     </p>
-                    <p>ĐẬU HOMEMADE COMPANY LIMITED</p>
+                    <p>BÚN QUÊ CÔ NGA COMPANY LIMITED</p>
                     <p>
                       Address: 06 Hong Ha, Ward 2, Tan Binh District
                       <br />

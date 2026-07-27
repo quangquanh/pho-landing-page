@@ -270,7 +270,7 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
       <form className={styles.editorShell} onSubmit={saveArticle}>
         <header className={styles.adminHeader}>
           <div>
-            <span className={styles.eyebrow}>Đậu Homemade CMS</span>
+            <span className={styles.eyebrow}>Bún Quê Cô Nga CMS</span>
             <h1>{articleSlug ? "Chỉnh sửa bài viết" : "Tạo bài viết mới"}</h1>
           </div>
           <div className={styles.headerActions}>

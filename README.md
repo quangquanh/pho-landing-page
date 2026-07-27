@@ -1,4 +1,4 @@
-# Đậu Homemade — Next.js TSX frontend clone
+# Bún Quê Cô Nga — Next.js TSX frontend clone
 
 Bản dựng frontend các trang công khai của `dauhomemade.vn` bằng Next.js 16. Nội dung và tài nguyên công khai của trang gốc được lưu cục bộ để đối chiếu và để giao diện chạy độc lập với website gốc.
 

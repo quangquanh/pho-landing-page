@@ -230,7 +230,7 @@ export function CheckoutPageContent() {
         phone: String(form.get("phone") ?? ""),
         address:
           shippingMethod === "pickup"
-            ? "Nhận tại chi nhánh Đậu Homemade"
+            ? "Nhận tại chi nhánh Bún Quê Cô Nga"
             : String(form.get("address") ?? ""),
         note: String(form.get("note") ?? ""),
         shippingMethod,

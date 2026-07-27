@@ -5,7 +5,7 @@ import StoreMapRuntimeEn from "@/components/site/store-map-runtime-en";
 import { listBranches } from "@/src/server/repositories/site";
 
 export const metadata: Metadata = {
-  title: "Our Stores | Đậu Homemade",
+  title: "Our Stores | Bún Quê Cô Nga",
   alternates: { languages: { vi: "/cua-hang", en: "/en/cua-hang" } },
 };
 
@@ -17,7 +17,7 @@ export default async function StoresPageEn() {
   const jsonLd = branches.map((branch) => ({
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    name: `Đậu Homemade - ${branch.name}`,
+    name: `Bún Quê Cô Nga - ${branch.name}`,
     address: { "@type": "PostalAddress", streetAddress: branch.address },
     telephone: branch.phone || undefined,
     geo: {

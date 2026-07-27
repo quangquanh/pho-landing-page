@@ -3,7 +3,7 @@ import { OrderTrackingContent } from "@/components/commerce/cart-pages";
 import SitePage from "@/components/site/site-page";
 
 export const metadata: Metadata = {
-  title: "Theo dõi đơn hàng | Đậu Homemade",
+  title: "Theo dõi đơn hàng | Bún Quê Cô Nga",
   robots: { index: false, follow: false },
 };
 

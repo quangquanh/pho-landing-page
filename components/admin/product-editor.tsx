@@ -205,7 +205,7 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
       <form className={styles.editorShell} onSubmit={saveProduct}>
         <header className={styles.adminHeader}>
           <div>
-            <span className={styles.eyebrow}>Đậu Homemade CMS</span>
+            <span className={styles.eyebrow}>Bún Quê Cô Nga CMS</span>
             <h1>{productSlug ? "Chỉnh sửa sản phẩm" : "Tạo sản phẩm mới"}</h1>
           </div>
           <div className={styles.headerActions}>

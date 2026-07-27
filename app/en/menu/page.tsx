@@ -10,7 +10,7 @@ const page = getStaticPage("menu");
 const PAGE_SIZE = 24;
 
 export const metadata: Metadata = {
-  title: "Our Menu | Đậu Homemade",
+  title: "Our Menu | Bún Quê Cô Nga",
   alternates: { languages: { vi: "/menu", en: "/en/menu" } },
 };
 export const revalidate = 3600;

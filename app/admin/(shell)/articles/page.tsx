@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArticlesListClient } from "@/components/admin/articles-list-client";
 
 export const metadata: Metadata = {
-  title: "Bài viết | Đậu Homemade CMS",
+  title: "Bài viết | Bún Quê Cô Nga CMS",
   robots: { index: false, follow: false },
 };
 

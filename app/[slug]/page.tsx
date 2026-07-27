@@ -76,7 +76,7 @@ export default async function StaticSnapshotPage({
     mainEntityOfPage: article.canonicalUrl || `/${article.slug}/`,
     publisher: {
       "@type": "Organization",
-      name: "Đậu Homemade",
+      name: "Bún Quê Cô Nga",
       logo: {
         "@type": "ImageObject",
         url: "/apps/uploads/2018/09/logo.png",

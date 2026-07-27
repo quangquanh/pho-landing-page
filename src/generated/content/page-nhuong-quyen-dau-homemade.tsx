@@ -63,7 +63,7 @@ export default function NhuongQuyenDauHomemadeContent() {
                     h(
                       "h1",
                       null,
-                      "NHƯỢNG QUYỀN ĐẬU HOMEMADE"
+                      "NHƯỢNG QUYỀN BÚN QUÊ CÔ NGA"
                     )
                   )
                 ),
@@ -85,7 +85,7 @@ export default function NhuongQuyenDauHomemadeContent() {
                     h(
                       "div",
                       {"dir":"auto"},
-                      "Năm 2020 là một năm thật sự khó khăn với nền kinh tế nói chung và ngành FnB nói riêng. Tuy nhiên với hướng đi đúng đắn, định vị đúng thị trường và khách hàng, Đậu Homemade vẫn kết thúc một năm sóng gió với cửa hàng thứ 8 ra mắt thành công tại Thảo Điền, TP. Thủ Đức cũng như chuyển đổi trạng thái, vận hành kinh doanh linh hoạt trong suốt các giai đoạn giãn cách."
+                      "Năm 2020 là một năm thật sự khó khăn với nền kinh tế nói chung và ngành FnB nói riêng. Tuy nhiên với hướng đi đúng đắn, định vị đúng thị trường và khách hàng, Bún Quê Cô Nga vẫn kết thúc một năm sóng gió với cửa hàng thứ 8 ra mắt thành công tại Thảo Điền, TP. Thủ Đức cũng như chuyển đổi trạng thái, vận hành kinh doanh linh hoạt trong suốt các giai đoạn giãn cách."
                     ),
                     h(
                       "div",
@@ -145,7 +145,7 @@ export default function NhuongQuyenDauHomemadeContent() {
                           {"decoding":"async","src":"https://static.xx.fbcdn.net/images/emoji.php/v9/t52/1.5/16/23ef.png","alt":"⏯","width":"16","height":"16"}
                         )
                       ),
-                      " Đậu Homemade KHÔNG:"
+                      " Bún Quê Cô Nga KHÔNG:"
                     ),
                     h(
                       "div",
@@ -182,7 +182,7 @@ export default function NhuongQuyenDauHomemadeContent() {
                     h(
                       "div",
                       {"dir":"auto"},
-                      "Chúng tôi rất mong muốn tìm kiếm những đối tác có thể đồng hành lâu dài, am hiểu về thị trường và có kinh nghiệm về FnB. Đây là thông tin chính thức và duy nhất về hoạt động nhượng quyền của Đậu Homemade."
+                      "Chúng tôi rất mong muốn tìm kiếm những đối tác có thể đồng hành lâu dài, am hiểu về thị trường và có kinh nghiệm về FnB. Đây là thông tin chính thức và duy nhất về hoạt động nhượng quyền của Bún Quê Cô Nga."
                     ),
                     h(
                       "div",

@@ -3,7 +3,7 @@ import SitePageEn from "@/components/site/site-page-en";
 import ChinhSachDoiTraContentEn from "@/components/site/chinh-sach-doi-tra-content-en";
 
 export const metadata: Metadata = {
-  title: "Return Policy | Đậu Homemade",
+  title: "Return Policy | Bún Quê Cô Nga",
   alternates: { languages: { vi: "/chinh-sach-doi-tra", en: "/en/chinh-sach-doi-tra" } },
 };
 

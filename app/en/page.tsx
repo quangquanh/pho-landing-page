@@ -6,9 +6,9 @@ import { listProducts } from "@/src/server/repositories/products";
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Đậu Homemade | Bún Đậu Mắm Tôm — Vietnamese Home-style Cuisine",
+  title: "Bún Quê Cô Nga | Bún Đậu Mắm Tôm — Vietnamese Home-style Cuisine",
   description:
-    "Đậu Homemade brings you bún đậu mắm tôm and other authentic Hanoi home-style dishes, served in a modern, fresh, and convenient space.",
+    "Bún Quê Cô Nga brings you bún đậu mắm tôm and other authentic Hanoi home-style dishes, served in a modern, fresh, and convenient space.",
   alternates: { languages: { vi: "/", en: "/en" } },
 };
 

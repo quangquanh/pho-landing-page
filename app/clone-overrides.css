@@ -18,6 +18,11 @@
   padding-left: 0;
   text-align: center;
 }
+
+/* Ảnh chén mắm ớt trên mẹt trang chủ crop sát viền chén nên trông to hơn ảnh gốc dù cùng width 100px. */
+.right-bottom img.clone-chili-bowl {
+  width: 180px !important;
+}
 .modal.show {
   background: rgba(40, 27, 13, 0.72);
   overflow-x: hidden;

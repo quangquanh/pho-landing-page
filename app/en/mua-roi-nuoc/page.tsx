@@ -3,7 +3,7 @@ import SitePageEn from "@/components/site/site-page-en";
 import MuaRoiNuocContentEn from "@/components/site/mua-roi-nuoc-content-en";
 
 export const metadata: Metadata = {
-  title: "Water Puppet Show | Đậu Homemade",
+  title: "Water Puppet Show | Bún Quê Cô Nga",
   alternates: { languages: { vi: "/mua-roi-nuoc", en: "/en/mua-roi-nuoc" } },
 };
 

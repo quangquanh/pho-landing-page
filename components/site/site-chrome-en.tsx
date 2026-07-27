@@ -35,12 +35,20 @@ export function SiteHeaderEn() {
             <Link href="/en">
               <figure>
                 {" "}
-                <img src="/apps/uploads/2018/09/logo.png" className="img-fluid" alt="" />
+                <img
+                  src="/apps/uploads/2018/09/logo.png"
+                  className="img-fluid"
+                  alt=""
+                />
               </figure>{" "}
             </Link>
             <div className="menu_site">
               {" "}
-              <img src="/apps/themes/bundau/img/icon_menu.png" className="img-fluid" alt="" />{" "}
+              <img
+                src="/apps/themes/bundau/img/icon_menu.png"
+                className="img-fluid"
+                alt=""
+              />{" "}
               <span>Menu</span>
               <div className="nav_primary">
                 <ul id="menu-menu-chinh" className="list-unstyled">
@@ -65,7 +73,9 @@ export function SiteHeaderEn() {
                     <Link href="/en/cua-hang">Our Stores</Link>
                   </li>
                   <li className="menu-item menu-item-type-post_type menu-item-object-page">
-                    <Link href="/en/nhuong-quyen-dau-homemade">FRANCHISE ĐẬU HOMEMADE</Link>
+                    <Link href="/en/nhuong-quyen-dau-homemade">
+                      FRANCHISE BÚN QUÊ CÔ NGA
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -82,7 +92,10 @@ export function SiteHeaderEn() {
             </div>
             <div className="title_line_top"> THOI BAO</div>
             <div className="text-center title_site_head"> BUN DAU</div>
-            <div className="slogan_site text-center"> MODERN - FRESH - CONVENIENT</div>
+            <div className="slogan_site text-center">
+              {" "}
+              MODERN - FRESH - CONVENIENT
+            </div>
             <div className="special text-center d-block d-md-none">
               {" "}
               A SPECIAL EXPERIENCE, ONLY AT ĐẬU
@@ -93,14 +106,13 @@ export function SiteHeaderEn() {
               <div className="title_gray"> Head Office</div>
               <div className="sub_title">
                 {" "}
-                ĐẬU HOMEMADE <br /> BUN DAU MAM TOM & MORE
+                BÚN QUÊ CÔ NGA <br /> BUN DAU MAM TOM & MORE
               </div>{" "}
-              <span data-aos="fade-righr">
-                ******
-              </span>
+              <span data-aos="fade-righr">******</span>
               <div className="address_head_site">
                 {" "}
-                <span>Address:</span> 91 Xuan Thuy, Thao Dien Ward, District 2, Ho Chi Minh City
+                <span>Address:</span> 91 Xuan Thuy, Thao Dien Ward, District 2,
+                Ho Chi Minh City
               </div>{" "}
               <span>******</span>
               <div className="phone_head_site">
@@ -147,18 +159,33 @@ export function SiteFooterEn() {
           <div className="title_red text-center">
             <span>BOOK A TABLE NOW</span>
           </div>
-          <div className="wpcf7 no-js" id="wpcf7-f382-o1-en" lang="en" dir="ltr">
+          <div
+            className="wpcf7 no-js"
+            id="wpcf7-f382-o1-en"
+            lang="en"
+            dir="ltr"
+          >
             <div className="screen-reader-response">
               <p role="status" aria-live="polite" aria-atomic="true" />
               <ul />
             </div>
-            <form action="/en/#wpcf7-f382-o1-en" method="post" className="wpcf7-form init" aria-label="Contact form" noValidate data-status="init">
+            <form
+              action="/en/#wpcf7-f382-o1-en"
+              method="post"
+              className="wpcf7-form init"
+              aria-label="Contact form"
+              noValidate
+              data-status="init"
+            >
               <p>Book a table now for the best service</p>
-              <p>from Đậu Homemade</p>
+              <p>from Bún Quê Cô Nga</p>
               <div className="row justify-content-center">
                 <div className="col-sm-5">
                   <p>
-                    <span className="wpcf7-form-control-wrap" data-name="full_name">
+                    <span
+                      className="wpcf7-form-control-wrap"
+                      data-name="full_name"
+                    >
                       <input
                         size={40}
                         maxLength={400}
@@ -175,7 +202,10 @@ export function SiteFooterEn() {
                 </div>
                 <div className="col-sm-5">
                   <p>
-                    <span className="wpcf7-form-control-wrap" data-name="phone_number">
+                    <span
+                      className="wpcf7-form-control-wrap"
+                      data-name="phone_number"
+                    >
                       <input
                         size={40}
                         maxLength={400}
@@ -192,7 +222,10 @@ export function SiteFooterEn() {
                 </div>
                 <div className="col-sm-7">
                   <p>
-                    <span className="wpcf7-form-control-wrap" data-name="branch">
+                    <span
+                      className="wpcf7-form-control-wrap"
+                      data-name="branch"
+                    >
                       <select
                         className="wpcf7-form-control wpcf7-select wpcf7-validates-as-required form-control my-3 input_style"
                         aria-required="true"
@@ -210,7 +243,10 @@ export function SiteFooterEn() {
                 </div>
                 <div className="col-sm-3">
                   <p>
-                    <span className="wpcf7-form-control-wrap" data-name="person_num">
+                    <span
+                      className="wpcf7-form-control-wrap"
+                      data-name="person_num"
+                    >
                       <select
                         className="wpcf7-form-control wpcf7-select form-control my-3 input_style"
                         aria-invalid="false"
@@ -227,7 +263,10 @@ export function SiteFooterEn() {
                 </div>
                 <div className="col-sm-5">
                   <p>
-                    <span className="wpcf7-form-control-wrap" data-name="date_info">
+                    <span
+                      className="wpcf7-form-control-wrap"
+                      data-name="date_info"
+                    >
                       <input
                         className="wpcf7-form-control wpcf7-date wpcf7-validates-as-required wpcf7-validates-as-date form-control my-3 input_style"
                         aria-required="true"
@@ -242,7 +281,10 @@ export function SiteFooterEn() {
                 </div>
                 <div className="col-sm-5">
                   <p>
-                    <span className="wpcf7-form-control-wrap" data-name="time_info">
+                    <span
+                      className="wpcf7-form-control-wrap"
+                      data-name="time_info"
+                    >
                       <input
                         size={40}
                         maxLength={400}
@@ -278,15 +320,21 @@ export function SiteFooterEn() {
               <Link href="/en">
                 <figure className="logo_footer">
                   {" "}
-                  <img src="/apps/uploads/2018/09/logo.png" className="img-fluid" alt="" />
+                  <img
+                    src="/apps/uploads/2018/09/logo.png"
+                    width="193px"
+                    className="img-fluid"
+                    alt=""
+                  />
                 </figure>{" "}
               </Link>
             </div>
             <div className="col-12 col-md padding-0 order-1">
-              <div className="title_gray"> ĐẬU HOMEMADE COMPANY LIMITED</div>{" "}
+              <div className="title_gray"> BÚN QUÊ CÔ NGA COMPANY LIMITED</div>{" "}
               <span>*****</span>
               <p>
-                <span>Address:</span> 91 Xuan Thuy, Thao Dien Ward, District 2, Ho Chi Minh City
+                <span>Address:</span> 91 Xuan Thuy, Thao Dien Ward, District 2,
+                Ho Chi Minh City
               </p>
               <p>
                 <span>Phone:</span> 0938088284
@@ -301,7 +349,8 @@ export function SiteFooterEn() {
                 <span>Issue date:</span> 17/07/2017
               </p>
               <p>
-                <span>Issued by:</span> Ho Chi Minh City Department of Planning & Investment
+                <span>Issued by:</span> Ho Chi Minh City Department of Planning
+                & Investment
               </p>
             </div>
             <div className="col-12 col-md padding-0 order-3">
@@ -328,7 +377,9 @@ export function SiteFooterEn() {
                   <Link href="/tin-tuc/">News</Link>
                 </li>
                 <li className="menu-item menu-item-type-post_type menu-item-object-page">
-                  <Link href="/en/chinh-sach-bao-ve-khach-hang">Customer Protection Policy</Link>
+                  <Link href="/en/chinh-sach-bao-ve-khach-hang">
+                    Customer Protection Policy
+                  </Link>
                 </li>
                 <li className="menu-item menu-item-type-post_type menu-item-object-page">
                   <Link href="/en/chinh-sach-doi-tra">Return Policy</Link>
@@ -377,11 +428,17 @@ export function SiteFooterEn() {
       <div className="copyright">
         <div className="container">
           <div className="row">
-            <div className="col-md-6">Copyright © 2018 Dauhomemade.com. All right reserved</div>
+            <div className="col-md-6">
+              Copyright © 2018 Dauhomemade.com. All right reserved
+            </div>
             <div className="col-md-6 web-by">
               {" "}
               Website by{" "}
-              <a target="_blank" href="https://commacreative.vn" rel="noreferrer">
+              <a
+                target="_blank"
+                href="https://commacreative.vn"
+                rel="noreferrer"
+              >
                 Comma
               </a>
             </div>
@@ -398,7 +455,11 @@ export function SiteOverlaysEn() {
       <div className="menu_fixed_right">
         <ul className="list-unstyled menu_right">
           <li className="order_cta">
-            <a href="javascript:;" data-toggle="modal" data-target="#order_form">
+            <a
+              href="javascript:;"
+              data-toggle="modal"
+              data-target="#order_form"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/apps/themes/bundau/img/order.png" alt="" />
             </a>
@@ -415,33 +476,65 @@ export function SiteOverlaysEn() {
           <h3 className="title_red">
             Cart <span className="pull-right">(0 items)</span>
           </h3>
-          <p className="woocommerce-mini-cart__empty-message">No products in the cart.</p>
+          <p className="woocommerce-mini-cart__empty-message">
+            No products in the cart.
+          </p>
         </div>
       </div>
       <div className="bg_site" />
       <div className="bg_dirty" />
       <div className="texture" />
-      <div className="modal fade" id="order_form" tabIndex={-1} role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div
+        className="modal fade"
+        id="order_form"
+        tabIndex={-1}
+        role="dialog"
+        aria-labelledby="exampleModalLabel"
+        aria-hidden="true"
+      >
         <div className="modal-dialog" role="document">
           <div className="modal-content">
             <div className="modal-body">
               {" "}
-              <button type="button" className="close" data-dismiss="modal" aria-label="Close">
+              <button
+                type="button"
+                className="close"
+                data-dismiss="modal"
+                aria-label="Close"
+              >
                 {" "}
                 <span aria-hidden="true">×</span>{" "}
               </button>
               <div className="order_form">
-                <div className="title_light text-center"> BOOK A TABLE NOW!</div>
-                <div className="wpcf7 no-js" id="wpcf7-f383-o2-en" lang="en" dir="ltr">
+                <div className="title_light text-center">
+                  {" "}
+                  BOOK A TABLE NOW!
+                </div>
+                <div
+                  className="wpcf7 no-js"
+                  id="wpcf7-f383-o2-en"
+                  lang="en"
+                  dir="ltr"
+                >
                   <div className="screen-reader-response">
                     <p role="status" aria-live="polite" aria-atomic="true" />
                     <ul />
                   </div>
-                  <form action="/en/#wpcf7-f383-o2-en" method="post" className="wpcf7-form init" aria-label="Contact form" noValidate data-status="init">
+                  <form
+                    action="/en/#wpcf7-f383-o2-en"
+                    method="post"
+                    className="wpcf7-form init"
+                    aria-label="Contact form"
+                    noValidate
+                    data-status="init"
+                  >
                     <div className="row">
                       <div className="col-sm-6">
                         <p>
-                          <span className="wpcf7-form-control-wrap" data-name="full_name">
+                          <span
+                            className="wpcf7-form-control-wrap"
+                            data-name="full_name"
+                          >
                             <input
                               size={40}
                               maxLength={400}
@@ -458,7 +551,10 @@ export function SiteOverlaysEn() {
                       </div>
                       <div className="col-sm-6">
                         <p>
-                          <span className="wpcf7-form-control-wrap" data-name="phone_number">
+                          <span
+                            className="wpcf7-form-control-wrap"
+                            data-name="phone_number"
+                          >
                             <input
                               size={40}
                               maxLength={400}
@@ -475,7 +571,10 @@ export function SiteOverlaysEn() {
                       </div>
                       <div className="col-sm-8">
                         <p>
-                          <span className="wpcf7-form-control-wrap" data-name="branch">
+                          <span
+                            className="wpcf7-form-control-wrap"
+                            data-name="branch"
+                          >
                             <select
                               className="wpcf7-form-control wpcf7-select wpcf7-validates-as-required form-control input_style"
                               aria-required="true"
@@ -493,7 +592,10 @@ export function SiteOverlaysEn() {
                       </div>
                       <div className="col-sm-4">
                         <p>
-                          <span className="wpcf7-form-control-wrap" data-name="person_num">
+                          <span
+                            className="wpcf7-form-control-wrap"
+                            data-name="person_num"
+                          >
                             <select
                               className="wpcf7-form-control wpcf7-select form-control input_style"
                               aria-invalid="false"
@@ -510,7 +612,10 @@ export function SiteOverlaysEn() {
                       </div>
                       <div className="col-sm-6">
                         <p>
-                          <span className="wpcf7-form-control-wrap" data-name="date_info">
+                          <span
+                            className="wpcf7-form-control-wrap"
+                            data-name="date_info"
+                          >
                             <input
                               className="wpcf7-form-control wpcf7-date wpcf7-validates-as-required wpcf7-validates-as-date form-control input_style"
                               aria-required="true"
@@ -525,7 +630,10 @@ export function SiteOverlaysEn() {
                       </div>
                       <div className="col-sm-6">
                         <p>
-                          <span className="wpcf7-form-control-wrap" data-name="time_info">
+                          <span
+                            className="wpcf7-form-control-wrap"
+                            data-name="time_info"
+                          >
                             <input
                               size={40}
                               maxLength={400}
@@ -558,12 +666,24 @@ export function SiteOverlaysEn() {
           </div>
         </div>
       </div>
-      <div className="modal fade" id="book_now" tabIndex={-1} role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div
+        className="modal fade"
+        id="book_now"
+        tabIndex={-1}
+        role="dialog"
+        aria-labelledby="exampleModalLabel"
+        aria-hidden="true"
+      >
         <div className="modal-dialog" role="document">
           <div className="modal-content">
             <div className="modal-body">
               {" "}
-              <button type="button" className="close" data-dismiss="modal" aria-label="Close">
+              <button
+                type="button"
+                className="close"
+                data-dismiss="modal"
+                aria-label="Close"
+              >
                 {" "}
                 <span aria-hidden="true">×</span>{" "}
               </button>
@@ -572,16 +692,31 @@ export function SiteOverlaysEn() {
                   {" "}
                   EXPERIENCE <span>FOLK ART</span>
                 </div>
-                <div className="wpcf7 no-js" id="wpcf7-f413-o3-en" lang="en" dir="ltr">
+                <div
+                  className="wpcf7 no-js"
+                  id="wpcf7-f413-o3-en"
+                  lang="en"
+                  dir="ltr"
+                >
                   <div className="screen-reader-response">
                     <p role="status" aria-live="polite" aria-atomic="true" />
                     <ul />
                   </div>
-                  <form action="/en/#wpcf7-f413-o3-en" method="post" className="wpcf7-form init" aria-label="Contact form" noValidate data-status="init">
+                  <form
+                    action="/en/#wpcf7-f413-o3-en"
+                    method="post"
+                    className="wpcf7-form init"
+                    aria-label="Contact form"
+                    noValidate
+                    data-status="init"
+                  >
                     <div className="row">
                       <div className="col-sm-6">
                         <p>
-                          <span className="wpcf7-form-control-wrap" data-name="name_customer">
+                          <span
+                            className="wpcf7-form-control-wrap"
+                            data-name="name_customer"
+                          >
                             <input
                               size={40}
                               maxLength={400}
@@ -598,7 +733,10 @@ export function SiteOverlaysEn() {
                       </div>
                       <div className="col-sm-6">
                         <p>
-                          <span className="wpcf7-form-control-wrap" data-name="phone_number">
+                          <span
+                            className="wpcf7-form-control-wrap"
+                            data-name="phone_number"
+                          >
                             <input
                               size={40}
                               maxLength={400}
@@ -616,7 +754,10 @@ export function SiteOverlaysEn() {
                       <div className="w-100" />
                       <div className="col-sm-4">
                         <p>
-                          <span className="wpcf7-form-control-wrap" data-name="person_num">
+                          <span
+                            className="wpcf7-form-control-wrap"
+                            data-name="person_num"
+                          >
                             <select
                               className="wpcf7-form-control wpcf7-select form-control input_style"
                               aria-invalid="false"
@@ -633,7 +774,10 @@ export function SiteOverlaysEn() {
                       </div>
                       <div className="col-sm-4">
                         <p>
-                          <span className="wpcf7-form-control-wrap" data-name="date_info">
+                          <span
+                            className="wpcf7-form-control-wrap"
+                            data-name="date_info"
+                          >
                             <input
                               className="wpcf7-form-control wpcf7-date wpcf7-validates-as-required wpcf7-validates-as-date form-control input_style"
                               aria-required="true"
@@ -648,14 +792,19 @@ export function SiteOverlaysEn() {
                       </div>
                       <div className="col-sm-4">
                         <p>
-                          <span className="wpcf7-form-control-wrap" data-name="branch">
+                          <span
+                            className="wpcf7-form-control-wrap"
+                            data-name="branch"
+                          >
                             <select
                               className="wpcf7-form-control wpcf7-select wpcf7-validates-as-required form-control input_style"
                               aria-required="true"
                               aria-invalid="false"
                               name="branch"
                             >
-                              <option value="NGUYEN VAN TRANG BRANCH">NGUYEN VAN TRANG BRANCH</option>
+                              <option value="NGUYEN VAN TRANG BRANCH">
+                                NGUYEN VAN TRANG BRANCH
+                              </option>
                             </select>
                           </span>
                         </p>
@@ -687,7 +836,11 @@ export function SiteOverlaysEn() {
             </a>
           </li>
           <li>
-            <a href="https://m.me/524859060858305" target="_blank" rel="noreferrer">
+            <a
+              href="https://m.me/524859060858305"
+              target="_blank"
+              rel="noreferrer"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/apps/themes/bundau/images/hotline.svg" alt="" />
             </a>

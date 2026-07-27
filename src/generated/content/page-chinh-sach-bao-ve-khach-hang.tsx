@@ -165,7 +165,7 @@ export default function ChinhSachBaoVeKhachHangContent() {
                   h(
                     "p",
                     null,
-                    "Công ty trách nhiệm hữu hạn Đậu Homemade"
+                    "Công ty trách nhiệm hữu hạn Bún Quê Cô Nga"
                   ),
                   h(
                     "p",

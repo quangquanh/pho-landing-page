@@ -14,7 +14,7 @@ export default async function StoresPage() {
   const jsonLd = branches.map((branch) => ({
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    name: `Đậu Homemade - ${branch.name}`,
+    name: `Bún Quê Cô Nga - ${branch.name}`,
     address: { "@type": "PostalAddress", streetAddress: branch.address },
     telephone: branch.phone || undefined,
     geo: {

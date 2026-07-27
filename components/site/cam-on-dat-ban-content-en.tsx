@@ -22,7 +22,7 @@ export default function CamOnDatBanContentEn() {
                   </div>
                   <div className="entry-content">
                     <h2 style={{ textAlign: "center" }}>Thank you for booking a table at</h2>
-                    <h2 style={{ textAlign: "center" }}>Đậu Homemade</h2>
+                    <h2 style={{ textAlign: "center" }}>Bún Quê Cô Nga</h2>
                     <p style={{ textAlign: "center" }}>See you at Đậu.</p>
                   </div>
                 </article>

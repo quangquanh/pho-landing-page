@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArticleEditor } from "@/components/admin/article-editor";
 
 export const metadata: Metadata = {
-  title: "Tạo bài viết | Đậu Homemade CMS",
+  title: "Tạo bài viết | Bún Quê Cô Nga CMS",
   robots: { index: false, follow: false },
 };
 

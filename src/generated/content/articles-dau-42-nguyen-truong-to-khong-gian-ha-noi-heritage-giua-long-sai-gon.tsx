@@ -93,7 +93,7 @@ export default function Dau42NguyenTruongToKhongGianHaNoiHeritageGiuaLongSaiGonC
                 h(
                   "p",
                   null,
-                  "Đậu Homemade 42 Nguyễn Trường Tộ giữ nguyên hầu hết các kiến trúc của ngôi nhà cũ, không gian 1 trệt xuyên suốt, mái tôn đen với khung cửa gỗ và bức tường ngả vàng đúng kiểu Đậu yêu. Buổi chiều nắng chiếu qua hàng cây, tạo nên một không gian nên thơ, xanh mướt."
+                  "Bún Quê Cô Nga 42 Nguyễn Trường Tộ giữ nguyên hầu hết các kiến trúc của ngôi nhà cũ, không gian 1 trệt xuyên suốt, mái tôn đen với khung cửa gỗ và bức tường ngả vàng đúng kiểu Cô Nga yêu. Buổi chiều nắng chiếu qua hàng cây, tạo nên một không gian nên thơ, xanh mướt."
                 ),
                 h(
                   "p",
@@ -144,7 +144,7 @@ export default function Dau42NguyenTruongToKhongGianHaNoiHeritageGiuaLongSaiGonC
                 h(
                   "p",
                   null,
-                  "Không gian nhỏ nhưng thoáng mát nhờ được trang bị máy lạnh, vẫn giữ được sự thoải mái, tiện nghi cho thực khách ghé ăn. Đậu Homemade 42 Nguyễn Trường Tộ cách không quá xa nhà cũ 104 Hoàng Diệu, chỉ 2 phút đi bộ. Nên các khách quen nhà Đậu là dân văn phòng ở các tòa nhà Đinh Lễ, ETown…gần đó vẫn có thể ghé và thưởng thức món ngon nhà Đậu một cách dễ dàng."
+                  "Không gian nhỏ nhưng thoáng mát nhờ được trang bị máy lạnh, vẫn giữ được sự thoải mái, tiện nghi cho thực khách ghé ăn. Bún Quê Cô Nga 42 Nguyễn Trường Tộ cách không quá xa nhà cũ 104 Hoàng Diệu, chỉ 2 phút đi bộ. Nên các khách quen nhà Cô Nga là dân văn phòng ở các tòa nhà Đinh Lễ, ETown…gần đó vẫn có thể ghé và thưởng thức món ngon nhà Cô Nga một cách dễ dàng."
                 ),
                 h(
                   "p",
@@ -386,13 +386,13 @@ export default function Dau42NguyenTruongToKhongGianHaNoiHeritageGiuaLongSaiGonC
                     h(
                       "a",
                       {"href":"/tin-tuc/"},
-                      "ĐẬU HOMEMADE PHAN XÍCH LONG – KHÔNG GIAN HÀ NỘI ĐẬM CHẤT THƠ"
+                      "BÚN QUÊ CÔ NGA PHAN XÍCH LONG – KHÔNG GIAN HÀ NỘI ĐẬM CHẤT THƠ"
                     )
                   ),
                   h(
                     "p",
                     null,
-                    "Tọa lạc trên con phố ẩm thực Phan Xích Long hiện đại và sầm uất, Đậu Homemade lại mang trong…"
+                    "Tọa lạc trên con phố ẩm thực Phan Xích Long hiện đại và sầm uất, Bún Quê Cô Nga lại mang trong…"
                   ),
                   " ",
                   h(
