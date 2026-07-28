@@ -1,5 +1,5 @@
-import SitePageEn from "@/components/site/site-page-en";
-import HomeContentEn from "@/components/site/home-content-en";
+import SitePage from "@/components/site/site-page";
+import { HomeContent } from "@/src/generated/content";
 import { listArticles } from "@/src/server/repositories/articles";
 import { listProducts } from "@/src/server/repositories/products";
 
@@ -13,37 +13,21 @@ export const metadata = {
 };
 
 export default async function HomePageEn() {
-  const [
-    { items: configuredFeaturedProducts },
-    { items: latestProducts },
-    { items: latestArticles },
-  ] =
+  const [{ items: allProducts }, { items: hotProducts }, { items: latestArticles }] =
     await Promise.all([
-      listProducts({
-        limit: 3,
-        offset: 0,
-        published: true,
-        featured: true,
-      }),
-      listProducts({ limit: 3, offset: 0, published: true }),
-      listArticles({ limit: 3, offset: 0, published: true }),
+      listProducts({ limit: 50, offset: 0, published: true }),
+      listProducts({ limit: 3, offset: 0, published: true, featured: true }),
+      listArticles({ limit: 4, offset: 0, published: true }),
     ]);
-  const featuredProducts = [
-    ...configuredFeaturedProducts,
-    ...latestProducts.filter(
-      (product) =>
-        !configuredFeaturedProducts.some(
-          (featured) => featured.id === product.id,
-        ),
-    ),
-  ].slice(0, 3);
 
   return (
-    <SitePageEn>
-      <HomeContentEn
-        featuredProducts={featuredProducts}
+    <SitePage locale="en">
+      <HomeContent
+        featuredProducts={allProducts}
+        hotProducts={hotProducts}
         latestArticles={latestArticles}
+        locale="en"
       />
-    </SitePageEn>
+    </SitePage>
   );
 }

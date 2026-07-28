@@ -2,6 +2,7 @@
 import { createElement, Fragment, type ElementType, type ReactNode } from "react";
 import type { Product, ProductCategory } from "@/src/generated/prisma/client";
 import { ProductCategoryNav, ProductGrid } from "@/components/backend-content";
+import type { Locale } from "@/src/i18n/dictionary";
 
 const h = (
   type: ElementType,
@@ -9,7 +10,17 @@ const h = (
   ...children: ReactNode[]
 ) => createElement(type, props, ...children);
 
-export default function MenuContent({ products = [], categories = [], activeCategory }: { products?: Product[]; categories?: ProductCategory[]; activeCategory?: string }) {
+export default function MenuContent({
+  products = [],
+  categories = [],
+  activeCategory,
+  locale = "vi",
+}: {
+  products?: Product[];
+  categories?: ProductCategory[];
+  activeCategory?: string;
+  locale?: Locale;
+}) {
   return h(
     Fragment,
     null,
@@ -28,8 +39,8 @@ export default function MenuContent({ products = [], categories = [], activeCate
             h(
               "div",
               {"className":"row"},
-              h(ProductCategoryNav, { categories, activeCategory }),
-              h(ProductGrid, { products })
+              h(ProductCategoryNav, { categories, activeCategory, locale }),
+              h(ProductGrid, { products, locale })
             )
           )
         )

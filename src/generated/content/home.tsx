@@ -3,6 +3,8 @@
 // ghi đè phần này nếu chạy lại — xem README trước khi chạy lại script đó.
 import Link from "next/link";
 import ProductCarousel from "@/components/site/product-carousel";
+import { t, type Locale } from "@/src/i18n/dictionary";
+import { translateArticle, translateProduct } from "@/src/i18n/en-content";
 import {
   IconBaskets,
   IconBasket,
@@ -71,95 +73,78 @@ const fallbackHotProducts: HomeProduct[] = [
 
 const fallbackArticles: HomeArticle[] = [
   {
-    slug: "dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon",
-    title:
-      "CÔ NGA 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN",
-    excerpt: "Ngôi nhà mới của Cô Nga mang một dáng vẻ rất riêng và gần Hà Nội hơn.",
-    imageUrl: "/apps/uploads/2026/07/IMG_9941-400x270.jpg",
-    publishedAt: "2026-07-13T07:00:00+07:00",
-    createdAt: "2026-07-13T07:00:00+07:00",
+    slug: "khai-truong-bun-que-co-nga-bau-cat-6",
+    title: "KHAI TRƯƠNG BÚN QUÊ CÔ NGA TẠI BÀU CÁT 6, TÂN BÌNH",
+    excerpt: "Quán chính thức mở cửa đón khách tại Lô 006, Chung cư Bàu Cát 1, đường Bàu Cát 6, Tân Bình.",
+    imageUrl: "/apps/uploads/2026/07/IMG_9911-scaled.jpg",
+    publishedAt: "2026-07-27T08:00:00+07:00",
+    createdAt: "2026-07-27T08:00:00+07:00",
   },
   {
-    slug: "nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi",
-    title: "NHÀ MỚI 42 NGUYỄN TRƯỜNG TỘ MỜI CẢ NHÀ GHÉ CHƠI",
-    excerpt: "Sau những ngày tất bật chuẩn bị, căn nhà mới của Cô Nga đã chính thức mở cửa.",
-    imageUrl: "/apps/uploads/2026/07/DSC03158-400x270.jpg",
-    publishedAt: "2026-07-11T07:10:00+07:00",
-    createdAt: "2026-07-11T07:10:00+07:00",
+    slug: "bi-quyet-chon-gao-lam-bun-ngon",
+    title: "BÍ QUYẾT CHỌN GẠO LÀM SỢI BÚN NGON",
+    excerpt: "Không phải loại gạo nào cũng cho ra sợi bún trắng, dai và thơm như ý.",
+    imageUrl: "/apps/uploads/2026/07/IMG_9907-scaled.jpg",
+    publishedAt: "2026-07-24T08:00:00+07:00",
+    createdAt: "2026-07-24T08:00:00+07:00",
   },
   {
-    slug: "quay-nong-ha-noi-mon-ngon-moi-nha-dau",
-    title: "QUẨY NÓNG HÀ NỘI – MÓN NGON MỚI NHÀ CÔ NGA",
-    excerpt: "Có những món ăn không chỉ để no mà còn để nhớ.",
-    imageUrl: "/apps/uploads/2026/07/Untitled-3-01-400x270.png",
-    publishedAt: "2026-07-01T07:12:00+07:00",
-    createdAt: "2026-07-01T07:12:00+07:00",
+    slug: "banh-trang-cuon-mon-an-kem-khong-the-thieu",
+    title: "BÁNH TRÁNG CUỐN – MÓN ĂN KÈM KHÔNG THỂ THIẾU",
+    excerpt: "Rau sống tươi, thịt luộc mềm và bánh tráng dẻo dai tạo nên món cuốn thanh mát.",
+    imageUrl: "/uploads/menu/banh-trang-cuon-goi.jpg",
+    publishedAt: "2026-07-20T08:00:00+07:00",
+    createdAt: "2026-07-20T08:00:00+07:00",
   },
 ];
 
 const processSteps = [
-  {
-    icon: IconRice,
-    title: "Chọn và ngâm gạo",
-    desc: "Chọn loại gạo tẻ ngon, đãi kỹ và ngâm nước sạch cho hạt gạo nở đều.",
-  },
-  {
-    icon: IconMortar,
-    title: "Xay và ủ bột",
-    desc: "Gạo được xay nhuyễn mịn rồi ủ đúng thời gian để bột lên men vừa đủ chua.",
-  },
-  {
-    icon: IconKnead,
-    title: "Nhào và pha bột",
-    desc: "Bột được khuấy tay tỉ mỉ để có độ dẻo dai vừa phải cho sợi bún.",
-  },
-  {
-    icon: IconStrand,
-    title: "Tạo sợi bún",
-    desc: "Bột được ép qua khuôn tạo sợi mảnh, đều tay theo bí quyết gia truyền.",
-  },
-  {
-    icon: IconBoil,
-    title: "Luộc bún",
-    desc: "Sợi bún chín tới trong nước sôi, giữ được độ dai và mùi thơm tự nhiên.",
-  },
-  {
-    icon: IconBasket,
-    title: "Làm nguội và ráo nước",
-    desc: "Bún được xả nước mát, để ráo trên mẹt tre trước khi dọn ra bàn.",
-  },
-];
+  { icon: IconRice, titleKey: "stepRiceTitle", descKey: "stepRiceDesc" },
+  { icon: IconMortar, titleKey: "stepFermentTitle", descKey: "stepFermentDesc" },
+  { icon: IconKnead, titleKey: "stepKneadTitle", descKey: "stepKneadDesc" },
+  { icon: IconStrand, titleKey: "stepStrandTitle", descKey: "stepStrandDesc" },
+  { icon: IconBoil, titleKey: "stepBoilTitle", descKey: "stepBoilDesc" },
+  { icon: IconBasket, titleKey: "stepCoolTitle", descKey: "stepCoolDesc" },
+] as const;
 
 const trustBadges = [
-  { icon: IconSunrise, label: "Làm mỗi sáng" },
-  { icon: IconLeaf, label: "Không hoá chất" },
-  { icon: IconWheat, label: "Nguyên liệu tốt" },
-  { icon: IconHeirloom, label: "Gia truyền" },
-  { icon: IconMortar, label: "Có tay nghề" },
-];
+  { icon: IconSunrise, labelKey: "badgeFresh" },
+  { icon: IconLeaf, labelKey: "badgeNoChem" },
+  { icon: IconWheat, labelKey: "badgeIngredients" },
+  { icon: IconHeirloom, labelKey: "badgeHeirloom" },
+  { icon: IconMortar, labelKey: "badgeSkilled" },
+] as const;
 
 const kitchenGallery = [
   "/apps/uploads/2026/07/IMG_9905-300x450.jpg",
   "/apps/uploads/2026/07/IMG_9911-300x450.jpg",
   "/apps/uploads/2026/07/IMG_9917-300x450.jpg",
-  "/apps/uploads/2026/07/IMG_9935-300x450.jpg",
+  "/apps/uploads/2026/07/IMG_9907-300x200.jpg",
 ];
 
 const testimonials = [
   {
-    name: "Chị Phương",
-    quote:
-      "Húp một ngụm nước dùng nóng hổi, thanh thanh, cả ngày mệt mỏi cũng tan biến.",
+    name: { vi: "Chị Phương", en: "Ms. Phuong" },
+    quote: {
+      vi: "Húp một ngụm nước dùng nóng hổi, thanh thanh, cả ngày mệt mỏi cũng tan biến.",
+      en: "One sip of the hot, light broth and the whole day's tiredness melts away.",
+    },
   },
   {
-    name: "Anh Khoa",
-    quote: "Bún dai, rau tươi, chỗ nào cũng sạch sẽ. Tuần nào gia đình mình cũng ghé.",
+    name: { vi: "Anh Khoa", en: "Mr. Khoa" },
+    quote: {
+      vi: "Bún dai, rau tươi, chỗ nào cũng sạch sẽ. Tuần nào gia đình mình cũng ghé.",
+      en: "Chewy noodles, fresh herbs, spotless everywhere. My family stops by every week.",
+    },
   },
   {
-    name: "Chị Hà",
-    quote: "Vị Bắc chuẩn giữa Sài Gòn, y hệt như bún mẹ nấu ở quê.",
+    name: { vi: "Chị Hà", en: "Ms. Ha" },
+    quote: {
+      vi: "Vị Bắc chuẩn giữa Sài Gòn, y hệt như bún mẹ nấu ở quê.",
+      en: "An authentic northern taste in Saigon, just like my mother's bún back home.",
+    },
   },
-];
+] as const;
 
 function homeDate(article: HomeArticle) {
   const date = new Date(article.publishedAt || article.createdAt);
@@ -179,14 +164,22 @@ export default function HomeContent({
   featuredProducts = fallbackProducts,
   hotProducts: hotProductsProp = fallbackHotProducts,
   latestArticles = fallbackArticles,
+  locale = "vi",
 }: {
   featuredProducts?: HomeProduct[];
   hotProducts?: HomeProduct[];
   latestArticles?: HomeArticle[];
+  locale?: Locale;
 }) {
-  const products = featuredProducts.length ? featuredProducts : fallbackProducts;
-  const articles = (latestArticles.length ? latestArticles : fallbackArticles).slice(0, 4);
-  const hotProducts = hotProductsProp.length ? hotProductsProp : products.slice(0, 3);
+  const products = (featuredProducts.length ? featuredProducts : fallbackProducts).map(
+    (product) => translateProduct(product, locale),
+  );
+  const articles = (latestArticles.length ? latestArticles : fallbackArticles)
+    .slice(0, 4)
+    .map((article) => translateArticle(article, locale));
+  const hotProducts = (hotProductsProp.length ? hotProductsProp : products.slice(0, 3)).map(
+    (product) => translateProduct(product, locale),
+  );
 
   return (
     <div className="content_site home_site">
@@ -210,13 +203,15 @@ export default function HomeContent({
               </span>
               <video muted loop autoPlay playsInline>
                 <source src="/apps/uploads/2018/10/output.mp4" type="video/mp4" />
-                Trình duyệt của bạn không hỗ trợ thẻ video.
+                {locale === "vi"
+                  ? "Trình duyệt của bạn không hỗ trợ thẻ video."
+                  : "Your browser does not support the video tag."}
               </video>
             </figure>
           </div>
           <div className="col-md-5 padding-5">
             <div className="tb-news-box">
-              <div className="tb-news-head">BẢN TIN HÔM NAY</div>
+              <div className="tb-news-head">{t(locale, "newsToday")}</div>
               <ul className="tb-news-list">
                 {articles.map((article) => (
                   <li key={article.slug}>
@@ -229,24 +224,19 @@ export default function HomeContent({
         </div>
 
         {/* Bún và cách làm bún */}
-        <div className="tb-section-banner">BÚN VÀ CÁCH LÀM BÚN</div>
+        <div className="tb-section-banner">{t(locale, "sectionHowMade")}</div>
         <div className="row margin-5">
           <div className="col-md-5 padding-5">
             <div className="tb-story-figure">
               <img
                 src="/apps/uploads/2026/07/DSC03089-768x512.jpg"
-                alt="Cuộc phiêu lưu của bún"
+                alt={t(locale, "storyTitle")}
               />
             </div>
-            <div className="title_red">CUỘC PHIÊU LƯU CỦA BÚN</div>
-            <p>
-              Là một loại thực phẩm chế biến từ gạo, bún đã trở thành món ăn quen
-              thuộc với đời sống người Việt. Qua bàn tay nghệ nhân ở mỗi vùng
-              miền, bún kết hợp cùng các đặc sản từng địa phương để tạo nên
-              những món ăn đặc sắc.
-            </p>
-            <Link className="tb-btn-red" href="/menu/">
-              Xem chi tiết
+            <div className="title_red">{t(locale, "storyTitle")}</div>
+            <p>{t(locale, "storyBody")}</p>
+            <Link className="tb-btn-red" href={locale === "vi" ? "/menu/" : "/en/menu"}>
+              {t(locale, "viewDetail")}
             </Link>
             <div
               style={{
@@ -262,10 +252,10 @@ export default function HomeContent({
           </div>
           <div className="col-md-7 padding-5">
             <div className="tb-process">
-              <div className="tb-process-head">QUY TRÌNH LÀM BÚN TƯƠI</div>
+              <div className="tb-process-head">{t(locale, "processTitle")}</div>
               <div className="tb-process-grid">
                 {processSteps.map((step, index) => (
-                  <div className="tb-process-step" key={step.title}>
+                  <div className="tb-process-step" key={step.titleKey}>
                     <span className="tb-process-num">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -273,18 +263,18 @@ export default function HomeContent({
                       <step.icon size={30} />
                     </div>
                     <div className="tb-process-title">
-                      B{index + 1}: {step.title}
+                      B{index + 1}: {t(locale, step.titleKey)}
                     </div>
-                    <div className="tb-process-desc">{step.desc}</div>
+                    <div className="tb-process-desc">{t(locale, step.descKey)}</div>
                   </div>
                 ))}
               </div>
             </div>
             <div className="tb-badge-strip">
               {trustBadges.map((badge) => (
-                <div className="tb-badge-item" key={badge.label}>
+                <div className="tb-badge-item" key={badge.labelKey}>
                   <badge.icon size={24} />
-                  <span>{badge.label}</span>
+                  <span>{t(locale, badge.labelKey)}</span>
                 </div>
               ))}
             </div>
@@ -294,28 +284,28 @@ export default function HomeContent({
         {/* Bún Quê / Cô Nga + Góc bếp */}
         <div className="tb-hero-compose">
           <div className="tb-hero-stack">
-            <div className="tb-hero-word is-top">BÚN QUÊ</div>
+            <div className="tb-hero-word is-top">{t(locale, "bunQueWord")}</div>
             <img src="/apps/uploads/2018/09/logo.png" alt="Bún Quê Cô Nga" />
-            <div className="tb-hero-word is-bottom">CÔ NGA</div>
+            <div className="tb-hero-word is-bottom">{t(locale, "coNgaWord")}</div>
           </div>
           <div className="tb-kitchen">
-            <div className="tb-kitchen-label">Góc bếp Cô Nga</div>
+            <div className="tb-kitchen-label">{t(locale, "kitchenLabel")}</div>
             <div className="tb-kitchen-grid">
               {kitchenGallery.map((src) => (
-                <img key={src} src={src} alt="Góc bếp Cô Nga" />
+                <img key={src} src={src} alt={t(locale, "kitchenLabel")} />
               ))}
             </div>
           </div>
         </div>
 
         {/* Đặc sản miền Trung */}
-        <div className="tb-section-banner">ĐẶC SẢN MIỀN TRUNG</div>
-        <ProductCarousel products={products} />
+        <div className="tb-section-banner">{t(locale, "specialtiesBanner")}</div>
+        <ProductCarousel products={products} locale={locale} />
 
         {/* Món được thích nhất / khách nói gì / video phóng sự */}
         <div className="tb-trio">
           <div className="tb-panel">
-            <div className="tb-panel-head">MÓN ĐƯỢC THÍCH NHẤT</div>
+            <div className="tb-panel-head">{t(locale, "hotDishesTitle")}</div>
             {hotProducts.map((product) => (
               <div className="tb-hot-item" key={product.slug}>
                 <img src={product.imageUrl} alt={product.name} />
@@ -327,11 +317,11 @@ export default function HomeContent({
             ))}
           </div>
           <div className="tb-panel">
-            <div className="tb-panel-head">KHÁCH NÓI GÌ</div>
+            <div className="tb-panel-head">{t(locale, "testimonialsTitle")}</div>
             {testimonials.map((item) => (
-              <div className="tb-testimonial" key={item.name}>
+              <div className="tb-testimonial" key={item.name.vi}>
                 <div className="tb-testimonial-head">
-                  <div className="tb-testimonial-name">{item.name}</div>
+                  <div className="tb-testimonial-name">{item.name[locale]}</div>
                 </div>
                 <div className="tb-stars">
                   <IconStar />
@@ -340,16 +330,16 @@ export default function HomeContent({
                   <IconStar />
                   <IconStar />
                 </div>
-                <p>“{item.quote}”</p>
+                <p>“{item.quote[locale]}”</p>
               </div>
             ))}
           </div>
           <div className="tb-panel">
-            <div className="tb-panel-head">VIDEO PHÓNG SỰ</div>
+            <div className="tb-panel-head">{t(locale, "videoReportTitle")}</div>
             <a className="tb-video-report" href="#video">
               <img
-                src="/apps/uploads/2026/07/DSC03132-768x512.jpg"
-                alt="Quy trình làm bún tươi"
+                src="/apps/uploads/2026/07/IMG_9920-768x512.jpg"
+                alt={t(locale, "processTitle")}
               />
               <span className="tb-video-report-play">
                 <IconPlay size={20} />
@@ -357,10 +347,10 @@ export default function HomeContent({
             </a>
             <div className="tb-video-report-cap">
               <div className="title_gray" style={{ fontSize: 15 }}>
-                QUY TRÌNH LÀM BÚN TƯƠI
+                {t(locale, "processTitle")}
               </div>
               <a className="tb-btn-red" href="#video">
-                Xem thêm video
+                {t(locale, "watchMoreVideo")}
               </a>
             </div>
           </div>

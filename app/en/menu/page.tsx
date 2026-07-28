@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import SitePageEn from "@/components/site/site-page-en";
+import SitePage from "@/components/site/site-page";
 import { Pagination } from "@/components/site/pagination";
 import { pageComponents } from "@/src/generated/content";
 import { getStaticPage } from "@/src/site/page-config";
@@ -41,11 +41,12 @@ export default async function MenuPageEn({ searchParams }: MenuPageProps) {
   const Content = pageComponents.menu;
 
   return (
-    <SitePageEn bodyClass={page.bodyClass}>
+    <SitePage bodyClass={page.bodyClass} locale="en">
       <Content
         products={items}
         categories={categories}
         activeCategory={activeCategory}
+        locale="en"
       />
       <Pagination
         basePath="/en/menu"
@@ -53,6 +54,6 @@ export default async function MenuPageEn({ searchParams }: MenuPageProps) {
         totalPages={totalPages}
         extraParams={{ category: activeCategory }}
       />
-    </SitePageEn>
+    </SitePage>
   );
 }

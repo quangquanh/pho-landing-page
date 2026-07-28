@@ -4,7 +4,10 @@ import SitePage from "@/components/site/site-page";
 import { getStaticPage } from "@/src/site/page-config";
 
 const page = getStaticPage("thanh-toan");
-export const metadata: Metadata = { title: page.title };
+export const metadata: Metadata = {
+  title: page.title,
+  alternates: { languages: { vi: "/thanh-toan", en: "/en/thanh-toan" } },
+};
 
 export default function CheckoutPage() {
   return <SitePage bodyClass={page.bodyClass}><CheckoutPageContent /></SitePage>;

@@ -186,7 +186,7 @@ export default function TaiKhoanContent() {
                     {"className":"active list-inline-item"},
                     h(
                       "a",
-                      {"href":"javascript:;"},
+                      {"href":"#"},
                       h(
                         "i",
                         {"className":"fa fa-share-alt","aria-hidden":"true"}
@@ -275,13 +275,13 @@ export default function TaiKhoanContent() {
                     h(
                       "a",
                       {"href":"/dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/"},
-                      "ĐẬU 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN"
+                      "CÔ NGA 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN"
                     )
                   ),
                   h(
                     "p",
                     null,
-                    "NGÔI NHÀ MỚI CỦA ĐẬU Ngôi nhà mới của Đậu tọa lạc trên con đường Nguyễn Trường tộ, phường Xóm…"
+                    "NGÔI NHÀ MỚI CỦA CÔ NGA Ngôi nhà mới của Cô Nga tọa lạc trên con đường Nguyễn Trường tộ, phường Xóm…"
                   ),
                   " ",
                   h(
@@ -320,7 +320,7 @@ export default function TaiKhoanContent() {
                   h(
                     "p",
                     null,
-                    "​Thưa cả nhà, Sau những ngày tất bật chuẩn bị, hôm nay căn nhà mới của Đậu đã chính thức…"
+                    "​Thưa cả nhà, Sau những ngày tất bật chuẩn bị, hôm nay căn nhà mới của Cô Nga đã chính thức…"
                   ),
                   " ",
                   h(
@@ -353,7 +353,7 @@ export default function TaiKhoanContent() {
                     h(
                       "a",
                       {"href":"/quay-nong-ha-noi-mon-ngon-moi-nha-dau/"},
-                      "QUẨY NỐNG HÀ NỘI – MÓN NGON MỚI NHÀ ĐẬU"
+                      "QUẨY NÓNG HÀ NỘI – MÓN NGON MỚI NHÀ CÔ NGA"
                     )
                   ),
                   h(

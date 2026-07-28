@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { t, type Locale } from "@/src/i18n/dictionary";
 
 type CarouselProduct = {
   slug: string;
@@ -16,8 +17,10 @@ function formatPrice(value: number) {
 
 export default function ProductCarousel({
   products,
+  locale = "vi",
 }: {
   products: CarouselProduct[];
+  locale?: Locale;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -34,7 +37,7 @@ export default function ProductCarousel({
       <button
         type="button"
         className="tb-carousel-nav is-prev"
-        aria-label="Xem món trước"
+        aria-label={locale === "vi" ? "Xem món trước" : "Previous dishes"}
         onClick={() => scrollByCard(-1)}
       >
         ‹
@@ -59,7 +62,7 @@ export default function ProductCarousel({
                   className="tb-add-cart add_to_cart_button"
                   data-product-slug={product.slug}
                 >
-                  Thêm vào giỏ
+                  {t(locale, "addToCart")}
                 </button>
               </div>
             </div>
@@ -69,13 +72,13 @@ export default function ProductCarousel({
       <button
         type="button"
         className="tb-carousel-nav is-next"
-        aria-label="Xem thêm món"
+        aria-label={locale === "vi" ? "Xem thêm món" : "More dishes"}
         onClick={() => scrollByCard(1)}
       >
         ›
       </button>
       <p className="tb-carousel-hint">
-        Vuốt hoặc bấm mũi tên để xem hết {products.length} món &rarr;
+        {t(locale, "carouselHint", { count: products.length })}
       </p>
     </div>
   );

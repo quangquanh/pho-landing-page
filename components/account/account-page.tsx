@@ -73,7 +73,7 @@ function AuthForms({ onAuthenticated }: { onAuthenticated: (user: Customer) => v
   return (
     <div className="account-auth-grid">
       <aside className="account-intro">
-        <span className="account-kicker">NHÀ ĐẬU XIN CHÀO</span>
+        <span className="account-kicker">BÚN QUÊ CÔ NGA XIN CHÀO</span>
         <h2>Lưu món thương,<br />theo dõi đơn quen.</h2>
         <p>Đăng nhập để đơn hàng mới được lưu vào tài khoản và xem lại bất cứ lúc nào.</p>
       </aside>
@@ -140,7 +140,7 @@ function Dashboard({
     <div className="account-dashboard">
       <div className="account-welcome">
         <div>
-          <span className="account-kicker">THÀNH VIÊN NHÀ ĐẬU</span>
+          <span className="account-kicker">THÀNH VIÊN CÔ NGA</span>
           <h2>Chào {user.fullName || user.email}</h2>
         </div>
         <button className="button" onClick={onLogout}>Đăng xuất</button>

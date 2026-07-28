@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import SitePageEn from "@/components/site/site-page-en";
+import SitePage from "@/components/site/site-page";
 import { Pagination } from "@/components/site/pagination";
-import TuyenDungContentEn from "@/components/site/tuyen-dung-content-en";
+import { pageComponents } from "@/src/generated/content";
 import { getStaticPage } from "@/src/site/page-config";
 import { listJobs } from "@/src/server/repositories/jobs";
 
@@ -28,11 +28,12 @@ export default async function RecruitmentPageEn({ searchParams }: RecruitmentPag
     published: true,
   });
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const Content = pageComponents["tuyen-dung"];
 
   return (
-    <SitePageEn bodyClass={page.bodyClass}>
-      <TuyenDungContentEn jobs={items} />
+    <SitePage bodyClass={page.bodyClass} locale="en">
+      <Content jobs={items} locale="en" />
       <Pagination basePath="/en/tuyen-dung" page={currentPage} totalPages={totalPages} />
-    </SitePageEn>
+    </SitePage>
   );
 }

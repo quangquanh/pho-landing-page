@@ -8,7 +8,10 @@ import { listArticles } from "@/src/server/repositories/articles";
 const page = getStaticPage("tin-tuc");
 const PAGE_SIZE = 12;
 
-export const metadata: Metadata = { title: page.title };
+export const metadata: Metadata = {
+  title: page.title,
+  alternates: { languages: { vi: "/tin-tuc", en: "/en/tin-tuc" } },
+};
 export const revalidate = 3600;
 
 type NewsPageProps = {

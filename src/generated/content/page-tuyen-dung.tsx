@@ -2,6 +2,7 @@
 import { createElement, Fragment, type ElementType, type ReactNode } from "react";
 import type { JobPosting } from "@/src/generated/prisma/client";
 import { JobList } from "@/components/backend-content";
+import { t, type Locale } from "@/src/i18n/dictionary";
 
 const h = (
   type: ElementType,
@@ -9,7 +10,13 @@ const h = (
   ...children: ReactNode[]
 ) => createElement(type, props, ...children);
 
-export default function TuyenDungContent({ jobs = [] }: { jobs?: JobPosting[] }) {
+export default function TuyenDungContent({
+  jobs = [],
+  locale = "vi",
+}: {
+  jobs?: JobPosting[];
+  locale?: Locale;
+}) {
   return h(
     Fragment,
     null,
@@ -31,7 +38,8 @@ export default function TuyenDungContent({ jobs = [] }: { jobs?: JobPosting[] })
               h(
                 "div",
                 {"className":"title_gray text-center"},
-                " Góc tuyển dụng"
+                " ",
+                t(locale, "careersCorner"),
               )
             ),
             h(
@@ -40,7 +48,7 @@ export default function TuyenDungContent({ jobs = [] }: { jobs?: JobPosting[] })
               h(
                 "p",
                 null,
-                "Chúng tôi luôn trăn trở trong việc tìm kiếm những người đồng nghiệp chia sẻ chung đam mê. Nếu bạn đang tìm kiếm cho mình một công việc ổn định, hoặc có mong muốn được làm việc trong một môi trường chuyên nghiệp nhưng vẫn đầm ấm tình thương như gia đình, hoặc có khát vọng mang Bún Quê Cô Nga và nền văn hoá Việt Nam đi xa hơn nữa, chúng tôi xin đón chào!"
+                t(locale, "careersIntro"),
               )
             )
           )
@@ -69,7 +77,7 @@ export default function TuyenDungContent({ jobs = [] }: { jobs?: JobPosting[] })
               )
             )
           ),
-          h(JobList, { jobs })
+          h(JobList, { jobs, locale })
         )
       )
     )

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import SitePageEn from "@/components/site/site-page-en";
-import ChinhSachDoiTraContentEn from "@/components/site/chinh-sach-doi-tra-content-en";
+import StaticContentPage from "@/components/site/static-content-page";
 
 export const metadata: Metadata = {
   title: "Return Policy | Bún Quê Cô Nga",
@@ -8,9 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function ReturnPolicyPageEn() {
-  return (
-    <SitePageEn bodyClass="wp-singular page-template-default page page-id-956 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-no-js woocommerce-active">
-      <ChinhSachDoiTraContentEn />
-    </SitePageEn>
-  );
+  return <StaticContentPage slug="chinh-sach-doi-tra" locale="en" />;
 }

@@ -432,7 +432,7 @@ export default function MuaRoiNuocContent() {
               " ",
               h(
                 "a",
-                {"href":"javascript:;","className":"btn btn-style-site","data-toggle":"modal","data-target":"#book_now"},
+                {"href":"#","className":"btn btn-style-site","data-toggle":"modal","data-target":"#book_now"},
                 " Đặt lịch ngay "
               )
             )
@@ -772,8 +772,8 @@ export default function MuaRoiNuocContent() {
                                 {"className":"wpcf7-form-control wpcf7-select wpcf7-validates-as-required form-control input_style","aria-required":"true","aria-invalid":"false","name":"branch"},
                                 h(
                                   "option",
-                                  {"value":"CHI NHÁNH NGUYỄN VĂN TRÁNG"},
-                                  "CHI NHÁNH NGUYỄN VĂN TRÁNG"
+                                  {"value":"BÚN QUÊ CÔ NGA - BÀU CÁT 6"},
+                                  "BÚN QUÊ CÔ NGA - BÀU CÁT 6"
                                 )
                               )
                             )

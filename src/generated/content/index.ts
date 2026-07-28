@@ -12,8 +12,6 @@ import TaiKhoanContent from "./page-tai-khoan";
 import GioHangContent from "./page-gio-hang";
 import ThanhToanContent from "./page-thanh-toan";
 import CamOnDatBanContent from "./page-cam-on-dat-ban";
-import Dau42NguyenTruongToKhongGianHaNoiHeritageGiuaLongSaiGonContent from "./articles-dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon";
-import BunDauHomemade2Content from "./products-bun-dau-homemade-2";
 
 export { HomeContent };
 export const pageComponents = {
@@ -29,10 +27,4 @@ export const pageComponents = {
   "gio-hang": GioHangContent,
   "thanh-toan": ThanhToanContent,
   "cam-on-dat-ban": CamOnDatBanContent,
-} as const;
-export const articleComponents = {
-  "dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon": Dau42NguyenTruongToKhongGianHaNoiHeritageGiuaLongSaiGonContent,
-} as const;
-export const productComponents = {
-  "bun-dau-homemade-2": BunDauHomemade2Content,
 } as const;

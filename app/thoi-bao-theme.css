@@ -825,3 +825,27 @@
   gap: 8px;
   color: #b34b29;
 }
+
+/* Banner "Tin tức" dạng bong bóng thoại, thay cho ảnh news.png cũ */
+.tb-news-banner {
+  position: relative;
+  display: inline-block;
+  padding: 14px 20px 20px;
+  background: #b34b29;
+  color: #efd698;
+  font-family: "iCielBCGrindstone-Regular", Arial;
+  font-size: clamp(18px, 2.4vw, 24px);
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  text-shadow: 2px 2px 0 rgba(56, 38, 14, 0.4);
+}
+
+.tb-news-banner:after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: -14px;
+  border-width: 14px 14px 0 0;
+  border-style: solid;
+  border-color: #7a331c transparent transparent transparent;
+}

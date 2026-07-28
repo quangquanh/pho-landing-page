@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import type { SiteBranch } from "./site-data-runtime";
+import { t, type Locale } from "@/src/i18n/dictionary";
 
 function mapUrl(branch: SiteBranch) {
   const span = branch.mapZoom >= 17 ? 0.004 : branch.mapZoom >= 15 ? 0.01 : 0.025;
@@ -14,7 +15,13 @@ function mapUrl(branch: SiteBranch) {
   return `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${branch.latitude}%2C${branch.longitude}`;
 }
 
-export default function StoreMapRuntime({ branches }: { branches: SiteBranch[] }) {
+export default function StoreMapRuntime({
+  branches,
+  locale = "vi",
+}: {
+  branches: SiteBranch[];
+  locale?: Locale;
+}) {
   useEffect(() => {
     const map = document.querySelector<HTMLElement>("#map");
     const items = Array.from(
@@ -40,8 +47,12 @@ export default function StoreMapRuntime({ branches }: { branches: SiteBranch[] }
       const title = item.querySelector<HTMLElement>(".title_gray");
       const paragraphs = item.querySelectorAll<HTMLParagraphElement>("p");
       if (title) title.textContent = branch.name;
-      if (paragraphs[0]) paragraphs[0].textContent = `Địa chỉ: ${branch.address}`;
-      if (paragraphs[1]) paragraphs[1].textContent = `Điện thoại: ${branch.phone}`;
+      if (paragraphs[0]) {
+        paragraphs[0].textContent = `${t(locale, "addressLabel")} ${branch.address}`;
+      }
+      if (paragraphs[1]) {
+        paragraphs[1].textContent = `${t(locale, "phoneLabel")} ${branch.phone}`;
+      }
       item.dataset.branchSlug = branch.slug;
 
       const selectBranch = (event: Event) => {
