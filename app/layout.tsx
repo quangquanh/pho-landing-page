@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./clone-overrides.css";
+import "./thoi-bao-theme.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(

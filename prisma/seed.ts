@@ -2,32 +2,69 @@ import "dotenv/config";
 import { prisma } from "../src/server/db/prisma";
 import { hashPassword } from "../src/server/security/password";
 
+// Thực đơn thật lấy từ bảng menu in tại quán (chụp ngày 2026-07-28).
+// Ảnh món ăn dùng ảnh chụp thật trên menu (cắt theo từng nhóm món), lưu tại
+// public/uploads/menu — mỗi nhóm chỉ có một ảnh đại diện vì menu gốc không
+// có ảnh riêng cho từng món.
+const IMG_BUN_MAM = "/uploads/menu/bun-mam.jpg";
+const IMG_BUN_NUOC_LEO = "/uploads/menu/bun-nuoc-leo.jpg";
+const IMG_BANH_TRANG_CUON = "/uploads/menu/banh-trang-cuon-goi.jpg";
+
 const products = [
-  ["bao-tu-om-sau", "Bao tử om sấu", 189000, "/apps/uploads/2024/03/BAO-TU-OM-SAU-400x270.png", "Món ngon có nước dùng ngọt thanh với thành sấu dịu nhẹ."],
-  ["cha-muc", "Chả Mực", 119000, "/apps/uploads/2025/09/DauHomemade-13-05-20250406-400x400.jpg", "Chả mực thơm dai, đậm vị biển và được chiên vàng theo phong cách nhà Cô Nga."],
-  ["bun-dau-homemade-1", "Bún đậu Homemade", 119000, "/apps/uploads/2021/10/DSC5806-1-400x400.jpg", "Mẹt bún đậu Homemade gồm bún lá, đậu mơ rán, thịt chân giò, chả cốm và rau thơm."],
-  ["bun-dau-homemade-2", "Bún đậu Homemade đặc biệt", 289000, "/apps/uploads/2021/10/dặc-biệt-1-scaled-e1672555436164-400x270.jpg", "Phiên bản đầy đủ topping gồm bún lá, đậu mơ rán, chả cốm, chả mực, thịt chân giò và dồi sụn."],
-  ["ca-chep-gion-them", "Cá Chép Giòn Thêm", 439000, "/apps/uploads/2025/10/Dau-13-09-20240024-400x270.jpg", "Phần cá chép giòn gọi thêm."],
-  ["cha-ca-thac-lac-them", "Chả Cá Thác Lác Thêm", 89000, "/apps/uploads/2025/10/Dau-13-09-20240026-400x270.jpg", "Phần chả cá thác lác gọi thêm."],
-  ["cha-muc-dai-duong", "Chả mực đại dương", 119000, "/apps/uploads/2023/01/chả-mực-scaled-e1672554780194-400x270.jpg", "Mực đại dương tươi giã cùng thì là và gia vị nhà Cô Nga."],
-  ["cha-muc-hut-chan-khong", "Chả mực hút chân không", 275000, "/apps/uploads/2023/06/CHA-MUC-DAI-DUONG-400x270.png", "Chả mực đóng gói hút chân không tiện bảo quản."],
-  ["chan-ga-sa-tac", "Chân gà sả tắc", 215000, "/apps/uploads/2023/06/1nhygcuy-400x270.jpg", "Chân gà giòn thơm vị sả tắc."],
-  ["che-com", "Chè Cốm", 45000, "/apps/uploads/2025/09/Capture-One-Catalog1538-400x270.jpg", "Chè cốm với hạt cốm non dẻo thơm và củ năng giòn."],
-  ["che-khoai-deo", "Chè Khoai Dẻo", 45000, "/apps/uploads/2026/04/IMG_2285-400x270.jpg", "Chè khoai lang dẻo với nhân củ năng."],
-  ["combo-gap-go", "Combo Gặp Gỡ", 427000, "/apps/uploads/2025/09/Artboard-1-copy-400x270.png", "Combo dành cho nhóm 2–3 người."],
-  ["combo-lien-hoan", "Combo Liên Hoan", 1098000, "/apps/uploads/2025/09/Artboard-1-400x270.png", "Combo liên hoan dành cho nhóm 4–5 người."],
-  ["dau-hu-hap-muoi-tieu-rau-ram", "Đậu hũ hấp muối tiêu rau răm", 58000, "/apps/uploads/2024/03/DAU-HU-HAP-MUOI-TIEU-RAU-RAM-400x270.png", "Vị béo của đậu hũ nóng hòa cùng muối tiêu và rau răm."],
+  // Bún mắm (tô)
+  ["bun-nuoc-mam-nuoc-tuong", "Bún nước mắm/ nước tương", 15000, IMG_BUN_MAM, "Bún trắng ăn kèm nước mắm hoặc nước tương pha chua ngọt."],
+  ["bun-mam-nem-thit-luoc", "Bún mắm nêm thịt luộc", 45000, IMG_BUN_MAM, "Bún mắm nêm đậm đà ăn kèm thịt luộc thái mỏng."],
+  ["bun-mam-nem-tai-chua", "Bún mắm nêm tai chua", 45000, IMG_BUN_MAM, "Bún mắm nêm ăn kèm tai heo chua giòn."],
+  ["bun-mam-nem-thap-cam", "Bún mắm nêm thập cẩm", 50000, IMG_BUN_MAM, "Bún mắm nêm đầy đủ topping thập cẩm."],
+  // Bún nước lèo (tô)
+  ["bun-gio-heo", "Bún giò heo", 60000, IMG_BUN_NUOC_LEO, "Bún nước lèo với giò heo hầm mềm, nước dùng đậm đà."],
+  ["bun-xuong", "Bún xương", 40000, IMG_BUN_NUOC_LEO, "Bún nước lèo nấu cùng xương heo ngọt thanh."],
+  ["bun-suon-heo", "Bún sườn heo", 45000, IMG_BUN_NUOC_LEO, "Bún nước lèo ăn kèm sườn heo mềm."],
+  ["bun-tai", "Bún tái", 50000, IMG_BUN_NUOC_LEO, "Bún nước lèo với thịt bò tái mềm."],
+  ["bun-tai-nam", "Bún tái nạm", 60000, IMG_BUN_NUOC_LEO, "Bún nước lèo với thịt bò tái và nạm bò."],
+  ["bun-bap-bo", "Bún bắp bò", 60000, IMG_BUN_NUOC_LEO, "Bún nước lèo với bắp bò thái lát."],
+  ["bun-dac-biet", "Bún đặc biệt", 80000, IMG_BUN_NUOC_LEO, "Bún nước lèo đầy đủ topping, phần đặc biệt của quán."],
+  ["bun-tai-bap-hoa", "Bún tái bắp hoa", 90000, IMG_BUN_NUOC_LEO, "Bún nước lèo với tái và bắp hoa bò cao cấp."],
+  // Bánh tráng cuốn - Gỏi (phần)
+  ["banh-trang-cuon-thit-heo-luoc", "Bánh tráng cuốn thịt heo luộc", 70000, IMG_BANH_TRANG_CUON, "Bánh tráng cuốn rau sống và thịt heo luộc."],
+  ["banh-trang-cuon-thit-dam-chua", "Bánh tráng cuốn thịt dằm chua", 80000, IMG_BANH_TRANG_CUON, "Bánh tráng cuốn rau sống và thịt dằm chua."],
+  ["goi-tai-heo", "Gỏi tai heo", 80000, IMG_BANH_TRANG_CUON, "Gỏi tai heo giòn trộn chua ngọt."],
 ] as const;
 
 const productCategories = [
-  ["combo-nha-dau", "Combo nhà Cô Nga"],
-  ["ngoi-sao-nha-dau", "Ngôi Sao Nhà Cô Nga"],
-  ["mon-ngon-ha-noi", "Món Ngon Hà Nội"],
-  ["bun-dau-mam-tom", "Bún đậu mắm tôm"],
-  ["mon-chinh-nha-dau", "Món chính nhà Cô Nga"],
-  ["la-set-trang-mieng", "La-sét tráng miệng"],
-  ["ai-roi-cung-khat", "Ai rồi cũng khát"],
-  ["luong-thuc-nha-dau", "Lương thực nhà Cô Nga"],
+  ["bun-mam", "Bún mắm"],
+  ["bun-nuoc-leo", "Bún nước lèo"],
+  ["banh-trang-cuon-goi", "Bánh tráng cuốn - Gỏi"],
+] as const;
+
+// Danh mục/món của thực đơn "bún đậu" cũ — xoá khỏi CSDL khi seed lại vì đã
+// được thay hoàn toàn bằng thực đơn thật ở trên.
+const legacyProductSlugs = [
+  "bao-tu-om-sau",
+  "cha-muc",
+  "bun-dau-homemade-1",
+  "bun-dau-homemade-2",
+  "ca-chep-gion-them",
+  "cha-ca-thac-lac-them",
+  "cha-muc-dai-duong",
+  "cha-muc-hut-chan-khong",
+  "chan-ga-sa-tac",
+  "che-com",
+  "che-khoai-deo",
+  "combo-gap-go",
+  "combo-lien-hoan",
+  "dau-hu-hap-muoi-tieu-rau-ram",
+] as const;
+
+const legacyCategorySlugs = [
+  "combo-nha-dau",
+  "ngoi-sao-nha-dau",
+  "mon-ngon-ha-noi",
+  "bun-dau-mam-tom",
+  "mon-chinh-nha-dau",
+  "la-set-trang-mieng",
+  "ai-roi-cung-khat",
+  "luong-thuc-nha-dau",
 ] as const;
 
 const branches = [
@@ -75,20 +112,21 @@ const siteSettings = {
 } as const;
 
 const productCategoryBySlug: Record<string, string> = {
-  "bao-tu-om-sau": "mon-chinh-nha-dau",
-  "cha-muc": "ngoi-sao-nha-dau",
-  "bun-dau-homemade-1": "bun-dau-mam-tom",
-  "bun-dau-homemade-2": "bun-dau-mam-tom",
-  "ca-chep-gion-them": "mon-chinh-nha-dau",
-  "cha-ca-thac-lac-them": "mon-chinh-nha-dau",
-  "cha-muc-dai-duong": "mon-ngon-ha-noi",
-  "cha-muc-hut-chan-khong": "luong-thuc-nha-dau",
-  "chan-ga-sa-tac": "mon-ngon-ha-noi",
-  "che-com": "ai-roi-cung-khat",
-  "che-khoai-deo": "la-set-trang-mieng",
-  "combo-gap-go": "combo-nha-dau",
-  "combo-lien-hoan": "combo-nha-dau",
-  "dau-hu-hap-muoi-tieu-rau-ram": "mon-ngon-ha-noi",
+  "bun-nuoc-mam-nuoc-tuong": "bun-mam",
+  "bun-mam-nem-thit-luoc": "bun-mam",
+  "bun-mam-nem-tai-chua": "bun-mam",
+  "bun-mam-nem-thap-cam": "bun-mam",
+  "bun-gio-heo": "bun-nuoc-leo",
+  "bun-xuong": "bun-nuoc-leo",
+  "bun-suon-heo": "bun-nuoc-leo",
+  "bun-tai": "bun-nuoc-leo",
+  "bun-tai-nam": "bun-nuoc-leo",
+  "bun-bap-bo": "bun-nuoc-leo",
+  "bun-dac-biet": "bun-nuoc-leo",
+  "bun-tai-bap-hoa": "bun-nuoc-leo",
+  "banh-trang-cuon-thit-heo-luoc": "banh-trang-cuon-goi",
+  "banh-trang-cuon-thit-dam-chua": "banh-trang-cuon-goi",
+  "goi-tai-heo": "banh-trang-cuon-goi",
 };
 
 const articles = [
@@ -322,6 +360,17 @@ async function main() {
     },
   });
 
+  // Dọn thực đơn "bún đậu" cũ trước khi nạp thực đơn thật ở trên.
+  await prisma.cartItem.deleteMany({
+    where: { product: { slug: { in: [...legacyProductSlugs] } } },
+  });
+  await prisma.product.deleteMany({
+    where: { slug: { in: [...legacyProductSlugs] } },
+  });
+  await prisma.productCategory.deleteMany({
+    where: { slug: { in: [...legacyCategorySlugs] } },
+  });
+
   for (const [index, [slug, name]] of productCategories.entries()) {
     await prisma.productCategory.upsert({
       where: { slug },
@@ -335,9 +384,9 @@ async function main() {
     const categoryName =
       productCategories.find(([candidate]) => candidate === categorySlug)?.[1] ?? "";
     const featured =
-      slug === "cha-muc" ||
-      slug === "bun-dau-homemade-2" ||
-      slug === "bun-dau-homemade-1";
+      slug === "bun-dac-biet" ||
+      slug === "bun-mam-nem-thap-cam" ||
+      slug === "goi-tai-heo";
     await prisma.product.upsert({
       where: { slug },
       update: {

@@ -1,0 +1,827 @@
+/*
+ * Bổ sung cho bản thiết kế lại "Thời báo Bún Quê Cô Nga" (mẫu Design11).
+ * Dùng lại đúng bảng màu/font đã load sẵn từ theme gốc (autoptimize CSS):
+ * #38260e (mực), #b34b29 (đỏ), #7a5a36 (viền nâu), #efd698/#e6dab2 (giấy kem),
+ * #41512b (xanh rêu), #f0c215 (vàng). Các class dưới đây chỉ thêm bố cục mới,
+ * không ghi đè class gốc của theme.
+ */
+
+.tb-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 2px dashed #7a5a36;
+  font-family: "RobotoMono-Regular", Arial;
+  font-size: 11px;
+  color: #7a5a36;
+  letter-spacing: 0.03em;
+}
+
+.tb-topbar-issue {
+  font-weight: 700;
+  color: #38260e;
+  white-space: nowrap;
+}
+
+.tb-topbar-date {
+  flex: 1;
+  text-align: center;
+  min-width: 180px;
+  text-transform: uppercase;
+}
+
+.tb-office {
+  margin: 10px 0 6px;
+  padding: 10px 14px;
+  border: 2px dashed #7a5a36;
+  background: rgba(230, 218, 178, 0.35);
+  font-family: "RobotoMono-Regular", Arial;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #38260e;
+}
+
+.tb-office-label {
+  margin-bottom: 4px;
+  font-family: "iCielBCGrindstone-Regular", Arial;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: #b34b29;
+}
+
+.tb-office span {
+  color: #7a5a36;
+  font-weight: 700;
+}
+
+.tb-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.tb-logo-row img {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #f0c215;
+  box-shadow: 0 0 0 2px #38260e;
+  flex-shrink: 0;
+}
+
+.tb-logo-title {
+  font-family: "iCielBCGrindstone-Regular", Arial;
+  color: #b34b29;
+  -webkit-text-stroke: 1.5px #fff;
+  font-size: clamp(26px, 6vw, 44px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.tb-navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 10px 14px;
+  background: #b34b29;
+  border-top: 3px solid #7a5a36;
+  border-bottom: 3px solid #7a5a36;
+}
+
+.tb-navbar ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+}
+
+.tb-navbar a {
+  font-family: "iCielBCPortico-Regular", Arial;
+  font-size: 13px;
+  color: #efd698;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.tb-navbar a:hover {
+  color: #fff;
+}
+
+.tb-navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tb-cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #efd698;
+  font-family: "RobotoMono-Bold", monospace;
+  font-size: 12px;
+}
+
+.tb-cart-link .number_item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 50%;
+  background: #f0c215;
+  color: #38260e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tb-book-btn {
+  padding: 7px 14px;
+  background: #f0c215;
+  border: 2px solid #38260e;
+  color: #38260e;
+  font-family: "iCielBCPortico-Regular", Arial;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tb-book-btn:hover {
+  background: #fff;
+}
+
+@media (max-width: 767px) {
+  .tb-navbar ul {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(239, 214, 152, 0.5);
+  }
+}
+
+/* Ribbon nhỏ dạng "VIDEO" dán góc trên trái ảnh/video */
+.tb-ribbon {
+  position: absolute;
+  top: 14px;
+  left: -6px;
+  z-index: 2;
+  padding: 5px 12px 5px 16px;
+  background: #b34b29;
+  color: #efd698;
+  font-family: "RobotoMono-Bold", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  box-shadow: 2px 3px 0 rgba(56, 38, 14, 0.4);
+}
+
+.tb-ribbon:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  border-width: 6px 6px 0 0;
+  border-style: solid;
+  border-color: #7a331c transparent transparent transparent;
+}
+
+.tb-video-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #efd698;
+  border: 2px solid #38260e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bảng tin hôm nay */
+.tb-news-box {
+  height: 100%;
+  border: 3px solid #7a5a36;
+  background: rgba(230, 218, 178, 0.55);
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-news-head {
+  padding: 10px 14px;
+  background: #b34b29;
+  color: #efd698;
+  font-family: "iCielBCGrindstone-Regular", Arial;
+  font-size: 17px;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.tb-news-list {
+  margin: 0;
+  padding: 10px 16px;
+  list-style: none;
+  flex: 1;
+}
+
+.tb-news-list li + li {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #7a5a36;
+}
+
+.tb-news-list a {
+  display: block;
+  font-family: "iCielBCPortico-Regular", Arial;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #38260e;
+}
+
+.tb-news-list a:hover {
+  color: #b34b29;
+}
+
+/* Banner tiêu đề section kiểu dải ruy băng vàng */
+.tb-section-banner {
+  position: relative;
+  margin: 46px auto 34px;
+  width: fit-content;
+  max-width: 92%;
+  padding: 12px 34px;
+  background: #f0c215;
+  border: 3px solid #38260e;
+  color: #38260e;
+  font-family: "iCielBCGrindstone-Regular", Arial;
+  font-size: clamp(18px, 3vw, 26px);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.tb-section-banner:before,
+.tb-section-banner:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: #f0c215;
+  border: 3px solid #38260e;
+}
+
+.tb-section-banner:before {
+  left: -14px;
+  border-right: 0;
+}
+
+.tb-section-banner:after {
+  right: -14px;
+  border-left: 0;
+}
+
+/* Cuộc phiêu lưu của bún */
+.tb-story-figure {
+  position: relative;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border: 3px solid #7a5a36;
+}
+
+.tb-story-figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tb-btn-red {
+  display: inline-block;
+  padding: 11px 26px;
+  margin: 14px 0;
+  background: #b34b29;
+  color: #efd698;
+  border: 3px solid #38260e;
+  font-family: "iCielBCPortico-Regular", Arial;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tb-btn-red:hover {
+  background: #963d21;
+  color: #fff;
+}
+
+/* Quy trình làm bún tươi */
+.tb-process {
+  border: 3px solid #7a5a36;
+  background: rgba(230, 218, 178, 0.4);
+}
+
+.tb-process-head {
+  padding: 12px 16px;
+  background: #38260e;
+  color: #f0d993;
+  font-family: "iCielBCGrindstone-Regular", Arial;
+  font-size: 18px;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+.tb-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #7a5a36;
+}
+
+.tb-process-step {
+  position: relative;
+  padding: 20px 12px 14px;
+  background: #f6ecd2;
+  text-align: center;
+}
+
+.tb-process-num {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #b34b29;
+  color: #efd698;
+  font-family: "RobotoMono-Bold", monospace;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tb-process-icon {
+  margin: 10px auto 8px;
+  color: #7a5a36;
+}
+
+.tb-process-title {
+  font-family: "iCielBCPortico-Regular", Arial;
+  font-weight: 700;
+  font-size: 13px;
+  color: #38260e;
+  margin-bottom: 4px;
+}
+
+.tb-process-desc {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #5c4a30;
+}
+
+@media (max-width: 767px) {
+  .tb-process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Dải huy hiệu uy tín */
+.tb-badge-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  margin-top: 1px;
+  background: #7a5a36;
+}
+
+.tb-badge-item {
+  flex: 1 1 18%;
+  min-width: 90px;
+  padding: 12px 6px;
+  background: #b34b29;
+  color: #efd698;
+  text-align: center;
+}
+
+.tb-badge-item svg {
+  margin-bottom: 6px;
+}
+
+.tb-badge-item span {
+  display: block;
+  font-family: "iCielBCPortico-Regular", Arial;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Bún Quê / Cô Nga - khối đồ hoạ trung tâm */
+.tb-hero-compose {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 30px 0;
+}
+
+.tb-hero-stack {
+  position: relative;
+  text-align: center;
+}
+
+.tb-hero-stack img {
+  max-width: 260px;
+  width: 80%;
+  margin: 0 auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.tb-hero-word {
+  font-family: "iCielBCGrindstone-Regular", Arial;
+  color: #b34b29;
+  -webkit-text-stroke: 2px #fff;
+  text-shadow: 3px 4px 0 rgba(0, 0, 0, 0.35);
+  font-size: clamp(38px, 9vw, 58px);
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+
+.tb-hero-word.is-top {
+  margin-bottom: -6px;
+}
+
+.tb-hero-word.is-bottom {
+  margin-top: -6px;
+}
+
+.tb-kitchen {
+  text-align: center;
+}
+
+.tb-kitchen-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "iCielBCPacifico-normal", cursive;
+  font-size: 26px;
+  color: #b34b29;
+  margin-bottom: 12px;
+}
+
+.tb-kitchen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.tb-kitchen-grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid #7a5a36;
+}
+
+@media (min-width: 768px) {
+  .tb-hero-compose {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+/* Carousel đặc sản */
+.tb-carousel {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 6px 6px 18px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tb-carousel::-webkit-scrollbar {
+  height: 6px;
+}
+
+.tb-carousel::-webkit-scrollbar-thumb {
+  background: #7a5a36;
+}
+
+.tb-carousel-card {
+  flex: 0 0 auto;
+  width: 210px;
+  scroll-snap-align: start;
+  background: #f6ecd2;
+  border: 3px solid #7a5a36;
+}
+
+.tb-carousel-card figure {
+  margin: 0;
+  overflow: hidden;
+}
+
+.tb-carousel-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tb-carousel-body {
+  padding: 12px;
+}
+
+.tb-carousel-body h3 {
+  font-family: "iCielBCGrindstone-Regular", Arial;
+  font-size: 16px;
+  color: #38260e;
+  margin: 0 0 6px;
+}
+
+.tb-carousel-body p {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #5c4a30;
+  margin: 0 0 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tb-carousel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tb-price {
+  font-family: "RobotoMono-Bold", monospace;
+  color: #b34b29;
+  font-size: 14px;
+}
+
+.tb-add-cart {
+  padding: 7px 12px;
+  background: #b34b29;
+  color: #efd698;
+  border: 2px solid #38260e;
+  font-size: 11px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tb-add-cart:hover {
+  background: #963d21;
+}
+
+.tb-carousel-wrap {
+  position: relative;
+  padding: 0 40px;
+}
+
+.tb-carousel-nav {
+  position: absolute;
+  top: 40%;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #b34b29;
+  color: #efd698;
+  border: 2px solid #38260e;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tb-carousel-nav:hover {
+  background: #963d21;
+}
+
+.tb-carousel-nav.is-prev {
+  left: 0;
+}
+
+.tb-carousel-nav.is-next {
+  right: 0;
+}
+
+.tb-carousel-hint {
+  margin: -6px 0 10px;
+  color: #7a5a36;
+  font-size: 11.5px;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .tb-carousel-wrap {
+    padding: 0;
+  }
+
+  .tb-carousel-nav {
+    display: none;
+  }
+}
+
+/* Hàng 3 cột: món được thích nhất / khách nói gì / video phóng sự */
+.tb-trio {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 992px) {
+  .tb-trio {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tb-panel {
+  border: 3px solid #7a5a36;
+  background: rgba(230, 218, 178, 0.4);
+}
+
+.tb-panel-head {
+  padding: 10px 14px;
+  background: #b34b29;
+  color: #efd698;
+  font-family: "iCielBCGrindstone-Regular", Arial;
+  font-size: 15px;
+  text-align: center;
+}
+
+.tb-hot-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+}
+
+.tb-hot-item + .tb-hot-item {
+  border-top: 1px dashed #7a5a36;
+}
+
+.tb-hot-item img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 2px solid #7a5a36;
+  flex-shrink: 0;
+}
+
+.tb-hot-item .tb-hot-name {
+  font-family: "iCielBCPortico-Regular", Arial;
+  font-weight: 700;
+  font-size: 13px;
+  color: #38260e;
+}
+
+.tb-hot-item .tb-hot-desc {
+  font-size: 11px;
+  color: #5c4a30;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tb-testimonial {
+  padding: 12px 14px;
+}
+
+.tb-testimonial + .tb-testimonial {
+  border-top: 1px dashed #7a5a36;
+}
+
+.tb-testimonial-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tb-testimonial-head img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.tb-testimonial-name {
+  font-family: "iCielBCPortico-Regular", Arial;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #38260e;
+}
+
+.tb-stars {
+  color: #f0c215;
+  font-size: 11px;
+}
+
+.tb-testimonial p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #5c4a30;
+  font-style: italic;
+}
+
+.tb-video-report {
+  position: relative;
+}
+
+.tb-video-report img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tb-video-report-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(56, 38, 14, 0.72);
+  color: #efd698;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tb-video-report-cap {
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.tb-video-report-cap .tb-btn-red {
+  margin: 8px 0 4px;
+  padding: 8px 18px;
+  font-size: 12px;
+}
+
+/* Icon nhỏ cho các trường trong form đặt bàn */
+.tb-field-icon {
+  position: relative;
+}
+
+.tb-field-icon svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7a5a36;
+  pointer-events: none;
+}
+
+.tb-field-icon input,
+.tb-field-icon select,
+.tb-field-icon textarea {
+  padding-left: 38px !important;
+}
+
+.tb-field-icon:has(textarea) svg {
+  top: 24px;
+  transform: none;
+}
+
+/* Nút "Đặt bàn" và giỏ hàng nổi cũ đã có bản tương đương ngay trong nav
+   bar mới của header nên ẩn đi để tránh trùng lặp trên mọi trang. */
+.menu_fixed_right .order_cta,
+.menu_fixed_right .cart_mini {
+  display: none;
+}
+
+.logo_footer img {
+  mix-blend-mode: multiply;
+}
+
+.tb-follow-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #b34b29;
+}
