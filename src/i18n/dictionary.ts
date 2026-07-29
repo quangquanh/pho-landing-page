@@ -170,6 +170,32 @@ const dict = {
   // Water puppet booking modal
   puppetModalTitle: { vi: "CÙNG TRẢI NGHIỆM", en: "COME EXPERIENCE" },
   puppetModalHighlight: { vi: "NGHỆ THUẬT DÂN GIAN", en: "VIETNAMESE FOLK ART" },
+
+  // SEO meta descriptions
+  homeDescription: {
+    vi: "Bún Quê Cô Nga phục vụ bún mắm, bún nước lèo và bánh tráng cuốn - gỏi tại đường Bàu Cát 6, phường Tân Bình, TP.HCM. Bún tươi làm mỗi sáng, không phụ gia, không chất bảo quản.",
+    en: "Bún Quê Cô Nga serves bún mắm, bún nước lèo, and bánh tráng cuốn - gỏi in Tân Bình, Ho Chi Minh City. Fresh bún made every morning, with no additives or preservatives.",
+  },
+  menuDescription: {
+    vi: "Thực đơn Bún Quê Cô Nga: bún mắm, bún nước lèo, bánh tráng cuốn - gỏi và các món đặc sản miền Trung. Xem đầy đủ các món cùng giá và mô tả chi tiết.",
+    en: "Bún Quê Cô Nga's menu: bún mắm, bún nước lèo, bánh tráng cuốn - gỏi, and other Central Vietnamese specialties. Browse every dish with prices and descriptions.",
+  },
+  storeDescription: {
+    vi: "Bún Quê Cô Nga tại Lô 006, Chung cư Bàu Cát 1, đường Bàu Cát 6, phường Tân Bình, TP.HCM. Xem địa chỉ, giờ mở cửa và số điện thoại đặt bàn.",
+    en: "Bún Quê Cô Nga is located at Lot 006, Bàu Cát 1 Apartments, Bàu Cát 6 street, Tân Bình Ward, Ho Chi Minh City. Find our address, opening hours, and phone number.",
+  },
+  newsDescription: {
+    vi: "Tin tức và câu chuyện về bún, ẩm thực miền Trung và Bún Quê Cô Nga.",
+    en: "News and stories about bún, Central Vietnamese cuisine, and Bún Quê Cô Nga.",
+  },
+  franchiseDescription: {
+    vi: "Thông tin nhượng quyền thương hiệu Bún Quê Cô Nga.",
+    en: "Franchise information for Bún Quê Cô Nga.",
+  },
+  customerProtectionDescription: {
+    vi: "Chính sách bảo vệ khách hàng của Bún Quê Cô Nga.",
+    en: "Bún Quê Cô Nga's customer protection policy.",
+  },
 } as const;
 
 export type DictKey = keyof typeof dict;

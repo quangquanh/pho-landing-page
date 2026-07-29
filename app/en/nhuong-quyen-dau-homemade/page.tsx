@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
 import StaticContentPage from "@/components/site/static-content-page";
+import { t } from "@/src/i18n/dictionary";
 
 export const metadata: Metadata = {
   title: "Franchise Bún Quê Cô Nga | Bún Quê Cô Nga",
+  description: t("en", "franchiseDescription"),
   alternates: {
+    canonical: "/en/nhuong-quyen-dau-homemade",
     languages: { vi: "/nhuong-quyen-dau-homemade", en: "/en/nhuong-quyen-dau-homemade" },
+  },
+  openGraph: {
+    type: "website",
+    title: "Franchise Bún Quê Cô Nga | Bún Quê Cô Nga",
+    description: t("en", "franchiseDescription"),
+    url: "/en/nhuong-quyen-dau-homemade",
+    images: [{ url: "/og-default.jpg", alt: "Bún Quê Cô Nga" }],
   },
 };
 

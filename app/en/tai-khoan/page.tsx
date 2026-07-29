@@ -7,6 +7,7 @@ import { getCurrentCustomer } from "@/src/server/auth/customer-session";
 export const metadata: Metadata = {
   title: "My Account | Bún Quê Cô Nga",
   alternates: { languages: { vi: "/tai-khoan", en: "/en/tai-khoan" } },
+  robots: { index: false, follow: false },
 };
 
 export default async function AccountPageEn() {

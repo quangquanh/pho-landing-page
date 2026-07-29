@@ -238,6 +238,43 @@
   -webkit-line-clamp: 3;
 }
 
+/* Thẻ món trong lưới thực đơn (ProductGrid): tên món dịch sang tiếng Anh dài
+   ngắn khác nhau khiến các thẻ lệch chiều cao và nút "Order now" không thẳng
+   hàng — ghim khối số lượng/nút xuống đáy thẻ và giới hạn số dòng tên món. */
+.product-grid-col {
+  display: flex;
+}
+
+.product-grid-col .wrap_product {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrap_product .meta_product {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.wrap_product .meta_product .title_red {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.wrap_product .meta_product > p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.wrap_product .meta_product form.cart {
+  margin-top: auto;
+}
+
 .product-related-card button:disabled,
 .summary .cart button:disabled {
   cursor: not-allowed;

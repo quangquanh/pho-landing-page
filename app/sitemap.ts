@@ -32,7 +32,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const hasEnglish = ENGLISH_ROUTES.includes(route);
     return {
       url: `${siteUrl}${path}`,
-      lastModified: new Date(),
       alternates: hasEnglish
         ? {
             languages: {
@@ -48,7 +47,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const path = route ? `/${route}` : "";
     return {
       url: `${siteUrl}/en${path}`,
-      lastModified: new Date(),
       alternates: {
         languages: {
           vi: `${siteUrl}${path}`,

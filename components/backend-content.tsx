@@ -46,7 +46,7 @@ export function ProductGrid({
         {products.map((productVi) => {
           const product = translateProduct(productVi, locale);
           return (
-            <div className="col-sm-6" key={product.id}>
+            <div className="col-sm-6 product-grid-col" key={product.id}>
               <div className="wrap_product">
                 <figure className="mark_img">
                   <Link href={productHref(product)}>
@@ -74,7 +74,7 @@ export function ProductGrid({
                     )}
                   </div>
                   <Link href={productHref(product)}>
-                    <span className="title_red">{product.name}</span>
+                    <h3 className="title_red">{product.name}</h3>
                   </Link>
                   <div>*****</div>
                   <p>{product.description}</p>
@@ -134,7 +134,7 @@ export function ProductCategoryNav({
     <div className="col-sm-4">
       <div id="menu_cat_product">
         <div className="border_gray product_list">
-          <div className="title_red">{t(locale, "menuHeading")}</div>
+          <h1 className="title_red">{t(locale, "menuHeading")}</h1>
           <ul className="list-unstyled">
             {categories.map((categoryVi) => {
               const category = translateCategory(categoryVi, locale);
@@ -191,9 +191,9 @@ export function FeaturedArticle({
               <span>{locale === "vi" ? "Tháng" : "Month"}</span>{" "}
               {String(date.getMonth() + 1).padStart(2, "0")}
             </div>
-            <div className="title_red">
+            <h2 className="title_red">
               <span>{t(locale, "newsKicker")}</span> {article.title}
-            </div>
+            </h2>
             <div>*****</div>
             <p>{article.excerpt}</p>
             <Link href={articleHref(article)} className="btn btn-style-site">
@@ -240,9 +240,9 @@ export function ArticleList({
                 <div className="date_info">
                   {formatArticleDate(article.publishedAt ?? article.createdAt, locale)}
                 </div>
-                <div className="title_post title_gray">
+                <h3 className="title_post title_gray">
                   <Link href={articleHref(article)}>{article.title}</Link>
-                </div>
+                </h3>
                 <p>{article.excerpt}</p>
                 <Link href={articleHref(article)} className="read_more">
                   {t(locale, "readMore")}

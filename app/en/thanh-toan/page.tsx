@@ -7,6 +7,7 @@ const page = getStaticPage("thanh-toan");
 export const metadata: Metadata = {
   title: "Checkout | Bún Quê Cô Nga",
   alternates: { languages: { vi: "/thanh-toan", en: "/en/thanh-toan" } },
+  robots: { index: false, follow: false },
 };
 
 export default function CheckoutPageEn() {

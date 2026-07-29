@@ -307,7 +307,7 @@ export default function NhuongQuyenDauHomemadeContent() {
                   {"className":"border_line"}
                 ),
                 h(
-                  "div",
+                  "h2",
                   {"className":"title_red"},
                   "Tin mới nhất"
                 ),
@@ -329,7 +329,7 @@ export default function NhuongQuyenDauHomemadeContent() {
                     " 17 Giờ 07 Phút - 13 tháng 07 2026"
                   ),
                   h(
-                    "div",
+                    "h3",
                     {"className":"title_post title_gray"},
                     " ",
                     h(
@@ -368,7 +368,7 @@ export default function NhuongQuyenDauHomemadeContent() {
                     " 10 Giờ 07 Phút - 11 tháng 07 2026"
                   ),
                   h(
-                    "div",
+                    "h3",
                     {"className":"title_post title_gray"},
                     " ",
                     h(
@@ -407,7 +407,7 @@ export default function NhuongQuyenDauHomemadeContent() {
                     " 12 Giờ 07 Phút - 01 tháng 07 2026"
                   ),
                   h(
-                    "div",
+                    "h3",
                     {"className":"title_post title_gray"},
                     " ",
                     h(

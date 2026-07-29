@@ -36,7 +36,7 @@ export default function CuaHangContent({ locale = "vi" }: { locale?: Locale }) {
               "div",
               {"className":"border_gray list_point_store"},
               h(
-                "div",
+                "h1",
                 {"className":"title_red"},
                 " ",
                 t(locale, "storeHeading").split("\n")[0],
@@ -66,7 +66,7 @@ export default function CuaHangContent({ locale = "vi" }: { locale?: Locale }) {
                         {"id":"1","href":"#"},
                         " ",
                         h(
-                          "span",
+                          "h3",
                           {"className":"title_gray"},
                           branch.name,
                         ),

@@ -3,10 +3,19 @@ import StaticContentPage from "@/components/site/static-content-page";
 import StoreMapRuntime from "@/components/site/store-map-runtime";
 import { listBranches } from "@/src/server/repositories/site";
 import { translateBranch } from "@/src/i18n/en-content";
+import { t } from "@/src/i18n/dictionary";
 
 export const metadata: Metadata = {
   title: "Our Stores | Bún Quê Cô Nga",
-  alternates: { languages: { vi: "/cua-hang", en: "/en/cua-hang" } },
+  description: t("en", "storeDescription"),
+  alternates: { canonical: "/en/cua-hang", languages: { vi: "/cua-hang", en: "/en/cua-hang" } },
+  openGraph: {
+    type: "website",
+    title: "Our Stores | Bún Quê Cô Nga",
+    description: t("en", "storeDescription"),
+    url: "/en/cua-hang",
+    images: [{ url: "/og-default.jpg", alt: "Bún Quê Cô Nga" }],
+  },
 };
 
 export default async function StoresPageEn() {

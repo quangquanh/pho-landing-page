@@ -7,6 +7,7 @@ const page = getStaticPage("gio-hang");
 export const metadata: Metadata = {
   title: "Cart | Bún Quê Cô Nga",
   alternates: { languages: { vi: "/gio-hang", en: "/en/gio-hang" } },
+  robots: { index: false, follow: false },
 };
 
 export default function CartPageEn() {

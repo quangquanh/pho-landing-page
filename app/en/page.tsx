@@ -1,15 +1,23 @@
+import type { Metadata } from "next";
 import SitePage from "@/components/site/site-page";
 import { HomeContent } from "@/src/generated/content";
 import { listArticles } from "@/src/server/repositories/articles";
 import { listProducts } from "@/src/server/repositories/products";
+import { t } from "@/src/i18n/dictionary";
 
 export const revalidate = 3600;
 
-export const metadata = {
-  title: "Bún Quê Cô Nga | Bún Đậu Mắm Tôm — Vietnamese Home-style Cuisine",
-  description:
-    "Bún Quê Cô Nga brings you bún đậu mắm tôm and other authentic Hanoi home-style dishes, served in a modern, fresh, and convenient space.",
-  alternates: { languages: { vi: "/", en: "/en" } },
+export const metadata: Metadata = {
+  title: "Bún Quê Cô Nga | Bún mắm, bún nước lèo, bánh tráng cuốn - gỏi",
+  description: t("en", "homeDescription"),
+  alternates: { canonical: "/en", languages: { vi: "/", en: "/en" } },
+  openGraph: {
+    type: "website",
+    title: "Bún Quê Cô Nga",
+    description: t("en", "homeDescription"),
+    url: "/en",
+    images: [{ url: "/og-default.jpg", alt: "Bún Quê Cô Nga" }],
+  },
 };
 
 export default async function HomePageEn() {

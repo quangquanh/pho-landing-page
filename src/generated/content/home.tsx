@@ -224,7 +224,7 @@ export default function HomeContent({
         </div>
 
         {/* Bún và cách làm bún */}
-        <div className="tb-section-banner">{t(locale, "sectionHowMade")}</div>
+        <h2 className="tb-section-banner">{t(locale, "sectionHowMade")}</h2>
         <div className="row margin-5">
           <div className="col-md-5 padding-5">
             <div className="tb-story-figure">
@@ -233,7 +233,7 @@ export default function HomeContent({
                 alt={t(locale, "storyTitle")}
               />
             </div>
-            <div className="title_red">{t(locale, "storyTitle")}</div>
+            <h1 className="title_red">{t(locale, "storyTitle")}</h1>
             <p>{t(locale, "storyBody")}</p>
             <Link className="tb-btn-red" href={locale === "vi" ? "/menu/" : "/en/menu"}>
               {t(locale, "viewDetail")}
@@ -252,7 +252,7 @@ export default function HomeContent({
           </div>
           <div className="col-md-7 padding-5">
             <div className="tb-process">
-              <div className="tb-process-head">{t(locale, "processTitle")}</div>
+              <h2 className="tb-process-head">{t(locale, "processTitle")}</h2>
               <div className="tb-process-grid">
                 {processSteps.map((step, index) => (
                   <div className="tb-process-step" key={step.titleKey}>
@@ -262,9 +262,9 @@ export default function HomeContent({
                     <div className="tb-process-icon">
                       <step.icon size={30} />
                     </div>
-                    <div className="tb-process-title">
+                    <h3 className="tb-process-title">
                       B{index + 1}: {t(locale, step.titleKey)}
-                    </div>
+                    </h3>
                     <div className="tb-process-desc">{t(locale, step.descKey)}</div>
                   </div>
                 ))}
@@ -299,25 +299,25 @@ export default function HomeContent({
         </div>
 
         {/* Đặc sản miền Trung */}
-        <div className="tb-section-banner">{t(locale, "specialtiesBanner")}</div>
+        <h2 className="tb-section-banner">{t(locale, "specialtiesBanner")}</h2>
         <ProductCarousel products={products} locale={locale} />
 
         {/* Món được thích nhất / khách nói gì / video phóng sự */}
         <div className="tb-trio">
           <div className="tb-panel">
-            <div className="tb-panel-head">{t(locale, "hotDishesTitle")}</div>
+            <h2 className="tb-panel-head">{t(locale, "hotDishesTitle")}</h2>
             {hotProducts.map((product) => (
               <div className="tb-hot-item" key={product.slug}>
                 <img src={product.imageUrl} alt={product.name} />
                 <div>
-                  <div className="tb-hot-name">{product.name}</div>
+                  <h3 className="tb-hot-name">{product.name}</h3>
                   <div className="tb-hot-desc">{product.description}</div>
                 </div>
               </div>
             ))}
           </div>
           <div className="tb-panel">
-            <div className="tb-panel-head">{t(locale, "testimonialsTitle")}</div>
+            <h2 className="tb-panel-head">{t(locale, "testimonialsTitle")}</h2>
             {testimonials.map((item) => (
               <div className="tb-testimonial" key={item.name.vi}>
                 <div className="tb-testimonial-head">
@@ -335,7 +335,7 @@ export default function HomeContent({
             ))}
           </div>
           <div className="tb-panel">
-            <div className="tb-panel-head">{t(locale, "videoReportTitle")}</div>
+            <h2 className="tb-panel-head">{t(locale, "videoReportTitle")}</h2>
             <a className="tb-video-report" href="#video">
               <img
                 src="/apps/uploads/2026/07/IMG_9920-768x512.jpg"
