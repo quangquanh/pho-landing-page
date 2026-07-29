@@ -97,7 +97,7 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
           price: String(product.price ?? ""),
           comparePrice: product.comparePrice != null ? String(product.comparePrice) : "",
           sku: product.sku ?? "",
-          categorySlug: product.categorySlug ?? "",
+          categorySlug: product.categoryRecord?.slug ?? "",
           imageUrl: product.imageUrl ?? "",
           images: Array.isArray(product.images) ? product.images.join("\n") : "",
           featured: Boolean(product.featured),

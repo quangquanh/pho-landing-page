@@ -142,8 +142,8 @@ const dict = {
   footerReturnPolicy: { vi: "Chính sách đổi trả", en: "Return Policy" },
   connectWith: { vi: "Liên kết với", en: "Connect with us" },
   copyright: {
-    vi: "Copyright © 2018 Dauhomemade.com. All right reserved",
-    en: "Copyright © 2018 Dauhomemade.com. All rights reserved",
+    vi: "Copyright © 2026 Bún Quê Cô Nga. All rights reserved",
+    en: "Copyright © 2026 Bún Quê Cô Nga. All rights reserved",
   },
   websiteBy: { vi: "Website by", en: "Website by" },
 

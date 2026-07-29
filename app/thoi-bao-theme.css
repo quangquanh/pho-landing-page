@@ -849,3 +849,82 @@
   border-style: solid;
   border-color: #7a331c transparent transparent transparent;
 }
+
+/* Quả cầu chọn ngôn ngữ */
+.tb-lang {
+  position: relative;
+  display: inline-flex;
+}
+
+.tb-lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: rgba(230, 218, 178, 0.5);
+  border: 1px solid #7a5a36;
+  border-radius: 3px;
+  color: #38260e;
+  font-family: "RobotoMono-Bold", monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.tb-lang-btn:hover {
+  background: rgba(230, 218, 178, 0.85);
+}
+
+.tb-lang-btn svg:first-child {
+  color: #b34b29;
+}
+
+.tb-lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 50;
+  min-width: 150px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: #f6ecd2;
+  border: 2px solid #7a5a36;
+  box-shadow: 3px 4px 0 rgba(56, 38, 14, 0.3);
+}
+
+.tb-lang-menu li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  color: #38260e;
+  font-family: "iCielBCPortico-Regular", Arial;
+  font-size: 13px;
+}
+
+.tb-lang-menu li a:hover {
+  background: rgba(179, 75, 41, 0.1);
+}
+
+.tb-lang-menu li[aria-selected="true"] a {
+  color: #b34b29;
+  font-weight: 700;
+}
+
+.tb-lang-menu li[aria-selected="true"] svg {
+  color: #b34b29;
+}
+
+/* Đồng bộ tỉ lệ ảnh trong các lưới danh sách (menu, tin tức, tuyển dụng...)
+   — ảnh gốc có nhiều tỉ lệ khác nhau nên cắt về chung 4:3 cho đều hàng. */
+.mark_img {
+  overflow: hidden;
+}
+
+.mark_img img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+}

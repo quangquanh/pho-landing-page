@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
+import LanguageSwitcher from "@/components/site/language-switcher";
 import {
   IconCalendar,
   IconClock,
@@ -36,7 +37,6 @@ function primaryNavLinks(locale: Locale) {
   return [
     ["/", t(locale, "navHome")],
     ["/menu/", t(locale, "navMenu")],
-    ["/mua-roi-nuoc/", t(locale, "navAbout")],
     ["/tin-tuc/", t(locale, "navNews")],
     ["/cua-hang/", t(locale, "navContact")],
   ] as const;
@@ -49,14 +49,7 @@ export function SiteHeader({ locale = "vi" }: { locale?: Locale }) {
         <div className="tb-topbar">
           <div className="tb-topbar-issue">SỐ 001/2026</div>
           <div className="tb-topbar-date">{t(locale, "issueDate")}</div>
-          <ul className="language_box" style={{ margin: 0, padding: 0 }}>
-            <li className={locale === "vi" ? "current-lang" : undefined}>
-              <Link href="/">Tiếng Việt</Link>
-            </li>
-            <li className={locale === "en" ? "current-lang" : undefined}>
-              <Link href="/en">English</Link>
-            </li>
-          </ul>
+          <LanguageSwitcher locale={locale} />
         </div>
 
         <div className="row align-items-center">
@@ -484,21 +477,6 @@ export function SiteFooter({ locale = "vi" }: { locale?: Locale }) {
               t(locale, "officeAddress"),
             ),
             h("p", null, h("span", null, t(locale, "phoneLabel")), " 0945.753.168"),
-            h("p", null, h("span", null, t(locale, "emailLabel")), " info@dauhomemade.com"),
-            h(
-              "p",
-              null,
-              h("span", null, t(locale, "bizRegLabel")),
-              " 0314520024",
-            ),
-            h("p", null, h("span", null, t(locale, "bizDateLabel")), " 17/07/2017"),
-            h(
-              "p",
-              null,
-              h("span", null, t(locale, "bizPlaceLabel")),
-              " ",
-              t(locale, "bizPlaceValue"),
-            ),
           ),
           h(
             "div",
@@ -534,37 +512,11 @@ export function SiteFooter({ locale = "vi" }: { locale?: Locale }) {
               h(
                 "li",
                 {
-                  id: "menu-item-269",
-                  className:
-                    "menu-item menu-item-type-post_type menu-item-object-page menu-item-269",
-                },
-                h(
-                  "a",
-                  { href: withLocale(locale, "/mua-roi-nuoc/") },
-                  t(locale, "footerPuppet"),
-                ),
-              ),
-              h(
-                "li",
-                {
                   id: "menu-item-268",
                   className:
                     "menu-item menu-item-type-post_type menu-item-object-page menu-item-268",
                 },
                 h("a", { href: withLocale(locale, "/menu/") }, t(locale, "navMenu")),
-              ),
-              h(
-                "li",
-                {
-                  id: "menu-item-275",
-                  className:
-                    "menu-item menu-item-type-post_type menu-item-object-page menu-item-275",
-                },
-                h(
-                  "a",
-                  { href: withLocale(locale, "/tuyen-dung/") },
-                  t(locale, "footerCareers"),
-                ),
               ),
               h(
                 "li",
@@ -588,19 +540,6 @@ export function SiteFooter({ locale = "vi" }: { locale?: Locale }) {
                   t(locale, "footerCustomerPolicy"),
                 ),
               ),
-              h(
-                "li",
-                {
-                  id: "menu-item-960",
-                  className:
-                    "menu-item menu-item-type-post_type menu-item-object-page menu-item-960",
-                },
-                h(
-                  "a",
-                  { href: withLocale(locale, "/chinh-sach-doi-tra/") },
-                  t(locale, "footerReturnPolicy"),
-                ),
-              ),
             ),
             h(
               "div",
@@ -621,9 +560,7 @@ export function SiteFooter({ locale = "vi" }: { locale?: Locale }) {
                     { className: "list-inline-item" },
                     h(
                       "a",
-                      {
-                        href: "https://www.facebook.com/BunDauMamTomDauHomemade",
-                      },
+                      { href: "#", "aria-label": "Facebook" },
                       h("i", {
                         className: "fa fa-facebook",
                         "aria-hidden": "true",
@@ -635,9 +572,7 @@ export function SiteFooter({ locale = "vi" }: { locale?: Locale }) {
                     { className: "list-inline-item" },
                     h(
                       "a",
-                      {
-                        href: "https://www.youtube.com/channel/UCkWJsDes9HksyaD65sKZbOw/featured",
-                      },
+                      { href: "#", "aria-label": "YouTube" },
                       h("i", {
                         className: "fa fa-youtube-play",
                         "aria-hidden": "true",
@@ -649,7 +584,7 @@ export function SiteFooter({ locale = "vi" }: { locale?: Locale }) {
                     { className: "list-inline-item" },
                     h(
                       "a",
-                      { href: "http://twitter.com/" },
+                      { href: "#", "aria-label": "Twitter" },
                       h("i", {
                         className: "fa fa-twitter",
                         "aria-hidden": "true",
@@ -700,8 +635,12 @@ export function SiteFooter({ locale = "vi" }: { locale?: Locale }) {
             " Website by ",
             h(
               "a",
-              { target: "_blank", href: "https://commacreative.vn" },
-              "Comma",
+              {
+                target: "_blank",
+                rel: "noopener noreferrer",
+                href: "https://www.facebook.com/share/1CBYRQoyWp/?mibextid=wwXIfr",
+              },
+              "Cấn Tuấn Anh",
             ),
           ),
         ),

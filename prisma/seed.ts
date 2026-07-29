@@ -76,9 +76,7 @@ const branches = [
 const primaryNavigation = [
   ["Trang chủ", "/"],
   ["Menu", "/menu/"],
-  ["Múa rối nước", "/mua-roi-nuoc/"],
   ["Tin tức – sự kiện", "/tin-tuc/"],
-  ["Tuyển dụng", "/tuyen-dung/"],
   ["Hệ thống cửa hàng", "/cua-hang/"],
   ["NHƯỢNG QUYỀN BÚN QUÊ CÔ NGA", "/nhuong-quyen-dau-homemade/"],
 ] as const;
@@ -86,12 +84,9 @@ const primaryNavigation = [
 const footerNavigation = [
   ["Trang chủ", "/"],
   ["Cửa hàng", "/cua-hang/"],
-  ["Múa rối nước", "/mua-roi-nuoc/"],
   ["Menu", "/menu/"],
-  ["Tuyển dụng", "/tuyen-dung/"],
   ["Tin tức – sự kiện", "/tin-tuc/"],
   ["Chính sách bảo vệ khách hàng", "/chinh-sach-bao-ve-khach-hang/"],
-  ["Chính sách đổi trả", "/chinh-sach-doi-tra/"],
 ] as const;
 
 const siteSettings = {

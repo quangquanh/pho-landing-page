@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { t, type Locale } from "@/src/i18n/dictionary";
 
 type CarouselProduct = {
@@ -10,6 +10,8 @@ type CarouselProduct = {
   price?: number;
   description?: string;
 };
+
+const AUTOPLAY_INTERVAL_MS = 2000;
 
 function formatPrice(value: number) {
   return `${new Intl.NumberFormat("vi-VN").format(value)}đ`;
@@ -23,17 +25,52 @@ export default function ProductCarousel({
   locale?: Locale;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
+
+  const cardStep = () => {
+    const track = trackRef.current;
+    const card = track?.querySelector<HTMLElement>(".tb-carousel-card");
+    return (card?.offsetWidth ?? 210) + 14;
+  };
 
   const scrollByCard = (direction: 1 | -1) => {
+    trackRef.current?.scrollBy({ left: cardStep() * 2 * direction, behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    if (products.length < 2) return;
     const track = trackRef.current;
     if (!track) return;
-    const card = track.querySelector<HTMLElement>(".tb-carousel-card");
-    const step = (card?.offsetWidth ?? 210) + 14;
-    track.scrollBy({ left: step * 2 * direction, behavior: "smooth" });
+
+    const tick = () => {
+      if (pausedRef.current) return;
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      if (atEnd) {
+        track.scrollTo({ left: 0, behavior: "instant" });
+      } else {
+        track.scrollBy({ left: cardStep(), behavior: "smooth" });
+      }
+    };
+
+    const id = window.setInterval(tick, AUTOPLAY_INTERVAL_MS);
+    return () => window.clearInterval(id);
+  }, [products.length]);
+
+  const pause = () => {
+    pausedRef.current = true;
+  };
+  const resume = () => {
+    pausedRef.current = false;
   };
 
   return (
-    <div className="tb-carousel-wrap">
+    <div
+      className="tb-carousel-wrap"
+      onMouseEnter={pause}
+      onMouseLeave={resume}
+      onTouchStart={pause}
+      onTouchEnd={resume}
+    >
       <button
         type="button"
         className="tb-carousel-nav is-prev"

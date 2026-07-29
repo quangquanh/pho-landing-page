@@ -174,6 +174,52 @@ export function IconNote({ size = 16 }: IconProps) {
   );
 }
 
+export function IconGlobe({ size = 16 }: IconProps) {
+  return (
+    <svg {...base(size)} strokeWidth={2} aria-hidden="true">
+      <circle cx="24" cy="24" r="18" />
+      <ellipse cx="24" cy="24" rx="7.5" ry="18" />
+      <path d="M6 24h36M8.5 15h31M8.5 33h31" />
+    </svg>
+  );
+}
+
+export function IconChevronDown({ size = 12 }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={3}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 8l7 8 7-8" />
+    </svg>
+  );
+}
+
+export function IconCheck({ size = 12 }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={3}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 12l6 6L20 6" />
+    </svg>
+  );
+}
+
 export function IconPin({ size = 16 }: IconProps) {
   return (
     <svg {...base(size)} strokeWidth={2.6} aria-hidden="true">
