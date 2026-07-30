@@ -132,8 +132,6 @@ const dict = {
   },
   siteMapLabel: { vi: "site map", en: "site map" },
   footerStores: { vi: "Cửa hàng", en: "Stores" },
-  footerPuppet: { vi: "Múa rối nước", en: "Water Puppet Show" },
-  footerCareers: { vi: "Tuyển dụng", en: "Careers" },
   footerNews: { vi: "Tin tức – sự kiện", en: "News & Events" },
   footerCustomerPolicy: {
     vi: "Chính sách bảo vệ khách hàng",
@@ -153,23 +151,9 @@ const dict = {
   readMore: { vi: "ĐỌC TIẾP", en: "READ MORE" },
   findOutMore: { vi: "Tìm hiểu thêm", en: "Find out more" },
   newsKicker: { vi: "Tin tức", en: "News" },
-  inStock: { vi: "Còn hàng", en: "In stock" },
-  outOfStock: { vi: "Hết hàng", en: "Out of stock" },
-  applyNow: { vi: "Ứng tuyển ngay", en: "Apply now" },
 
   // Store page
   storeHeading: { vi: "Cửa hàng\nBún Quê Cô Nga", en: "Our Store\nBún Quê Cô Nga" },
-
-  // Careers page
-  careersCorner: { vi: "Góc tuyển dụng", en: "Careers Corner" },
-  careersIntro: {
-    vi: "Chúng tôi luôn trăn trở trong việc tìm kiếm những người đồng nghiệp chia sẻ chung đam mê. Nếu bạn đang tìm kiếm cho mình một công việc ổn định, hoặc có mong muốn được làm việc trong một môi trường chuyên nghiệp nhưng vẫn đầm ấm tình thương như gia đình, hoặc có khát vọng mang Bún Quê Cô Nga và nền văn hoá Việt Nam đi xa hơn nữa, chúng tôi xin đón chào!",
-    en: "We're always looking for colleagues who share our passion. If you're looking for stable work, want to join a professional yet family-like environment, or dream of taking Bún Quê Cô Nga and Vietnamese food culture further, we'd love to welcome you!",
-  },
-
-  // Water puppet booking modal
-  puppetModalTitle: { vi: "CÙNG TRẢI NGHIỆM", en: "COME EXPERIENCE" },
-  puppetModalHighlight: { vi: "NGHỆ THUẬT DÂN GIAN", en: "VIETNAMESE FOLK ART" },
 
   // SEO meta descriptions
   homeDescription: {

@@ -15,7 +15,6 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/admin/orders", label: "Đơn hàng" },
       { href: "/admin/reservations", label: "Đặt bàn" },
-      { href: "/admin/puppet-bookings", label: "Đăng ký múa rối" },
     ],
   },
   {
@@ -30,7 +29,6 @@ const NAV_GROUPS: NavGroup[] = [
     title: "Nội dung",
     items: [
       { href: "/admin/articles", label: "Bài viết" },
-      { href: "/admin/jobs", label: "Tuyển dụng" },
       { href: "/admin/media", label: "Thư viện ảnh" },
     ],
   },

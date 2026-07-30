@@ -78,21 +78,6 @@ export function getReservationAvailability(branch: string, date: string) {
   }>(`/api/reservations/availability?${params}`);
 }
 
-export type PuppetBookingInput = {
-  fullName: string;
-  phone: string;
-  branch: string;
-  guestCount: number;
-  visitDate: string;
-};
-
-export function createPuppetBooking(input: PuppetBookingInput) {
-  return requestJson<{ data: { id: number; status: string } }>("/api/puppet-bookings", {
-    method: "POST",
-    body: JSON.stringify(input),
-  });
-}
-
 export type Cart = {
   items: Array<{
     id: number;

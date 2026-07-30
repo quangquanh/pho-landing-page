@@ -205,17 +205,6 @@ const featuredArticleHtml = `
   <p style="color:#b34b29"><strong>Mời bạn ghé Bún Quê Cô Nga tại Bàu Cát 6, phường Tân Bình, TP.HCM nhé!</strong></p>
 `;
 
-const jobs = [
-  ["ke-toan-quan-2", "[QUẬN 2] BÚN QUÊ CÔ NGA TUYỂN DỤNG KẾ TOÁN", "/apps/uploads/2023/02/ktwweb-400x270.png", "Đã có kinh nghiệm trong lĩnh vực sản xuất, nhà hàng; biết tính giá thành và quản lý chứng từ."],
-  ["content-team-leader", "TUYỂN DỤNG CONTENT TEAM LEADER", "/apps/uploads/2023/02/tuyển-dụng-website-400x270.png", "Lập kế hoạch nội dung trên các kênh truyền thông và phối hợp sản xuất ấn phẩm nhận diện."],
-  ["nhan-vien-bao-tri", "[NGƯNG TUYỂN DỤNG] – NHÂN VIÊN BẢO TRÌ", "/apps/uploads/2022/06/2-400x270.png", "Trực tiếp xử lý các vấn đề kỹ thuật, bảo hành và bảo trì chuỗi nhà hàng."],
-  ["media-executive", "BÚN QUÊ CÔ NGA ĐANG CHIÊU MỘ NHÂN TÀI – VỊ TRÍ MEDIA EXECUTIVE", "/apps/uploads/2022/04/web-media-400x270.jpg", "Chịu trách nhiệm sản xuất hình ảnh món ăn và hoạt động của chuỗi nhà hàng."],
-  ["graphic-designer", "CÔ NGA TUYỂN ĐÌ – ZAI, ẠP – LAI NGAY KẺO LỠ", "/apps/uploads/2022/04/wb-400x270.jpg", "Lên kế hoạch và thiết kế các ấn phẩm nhận diện thương hiệu nhà Cô Nga."],
-  ["phuc-vu-da-nang", "CÔ NGA TÌM NGƯỜI NHÀ – VỊ TRÍ PHỤC VỤ ĐA NĂNG", "/apps/uploads/2021/10/6-400x270.png", "Tìm đồng đội phục vụ đa năng cho các chi nhánh Bún Quê Cô Nga."],
-  ["bep-trung-tam-phu-bep", "CÔ NGA TÌM NGƯỜI NHÀ – VỊ TRÍ BẾP TRUNG TÂM & PHỤ BẾP", "/apps/uploads/2021/10/4-400x270.png", "Tìm đồng đội cho bếp trung tâm và vị trí phụ bếp."],
-  ["gia-dinh-dau-homemade-tim-nguoi-nha", "GIA ĐÌNH BÚN QUÊ CÔ NGA TÌM NGƯỜI NHÀ", "/apps/uploads/2020/07/tuyendungWEB-02-400x270.jpg", "Chúng tôi tìm kiếm những người đồng nghiệp cùng chia sẻ đam mê văn hóa ẩm thực Việt Nam."],
-] as const;
-
 const legacyBranchSlugs = [
   "nguyen-gia-tri",
   "phu-my-hung",
@@ -408,24 +397,6 @@ async function main() {
     });
   }
 
-  for (const [slug, title, imageUrl, description] of jobs) {
-    await prisma.jobPosting.upsert({
-      where: { slug },
-      update: { title, imageUrl, description, published: true },
-      create: {
-        slug,
-        title,
-        imageUrl,
-        description,
-        content: description,
-        location: "TP. Hồ Chí Minh",
-        department: "Bún Quê Cô Nga",
-        employmentType: "full-time",
-        published: true,
-      },
-    });
-  }
-
   await prisma.coupon.upsert({
     where: { code: "CHAONHADAU" },
     update: {
@@ -448,7 +419,7 @@ async function main() {
   });
 
   console.log(
-    `Đã seed ${branches.length} chi nhánh, ${productCategories.length} danh mục, ${products.length} sản phẩm, ${articles.length} bài viết, ${jobs.length} tin tuyển dụng và tài khoản demo.`,
+    `Đã seed ${branches.length} chi nhánh, ${productCategories.length} danh mục, ${products.length} sản phẩm, ${articles.length} bài viết và tài khoản demo.`,
   );
 }
 

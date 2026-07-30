@@ -7,7 +7,6 @@ import type { Locale } from "./dictionary";
 type ProductTranslation = { name: string; description: string };
 type CategoryTranslation = { name: string };
 type ArticleTranslation = { title: string; excerpt: string; content: string };
-type JobTranslation = { title: string; description: string };
 type BranchTranslation = { name: string; address: string };
 
 const productTranslations: Record<string, ProductTranslation> = {
@@ -123,47 +122,6 @@ const articleTranslations: Record<string, ArticleTranslation> = {
   },
 };
 
-const jobTranslations: Record<string, JobTranslation> = {
-  "ke-toan-quan-2": {
-    title: "[DISTRICT 2] BÚN QUÊ CÔ NGA HIRING ACCOUNTANT",
-    description:
-      "Experience in manufacturing or restaurants; able to cost products and manage documentation.",
-  },
-  "content-team-leader": {
-    title: "HIRING CONTENT TEAM LEADER",
-    description:
-      "Plan content across media channels and coordinate production of brand materials.",
-  },
-  "nhan-vien-bao-tri": {
-    title: "[NO LONGER HIRING] — MAINTENANCE STAFF",
-    description:
-      "Handle technical issues, warranty work, and maintenance across the restaurant chain.",
-  },
-  "media-executive": {
-    title: "BÚN QUÊ CÔ NGA IS HIRING — MEDIA EXECUTIVE",
-    description:
-      "Responsible for producing food photography and content for the restaurant chain's activities.",
-  },
-  "graphic-designer": {
-    title: "CÔ NGA IS HIRING A GRAPHIC DESIGNER — APPLY NOW",
-    description: "Plan and design brand identity materials for Cô Nga's house.",
-  },
-  "phuc-vu-da-nang": {
-    title: "CÔ NGA IS LOOKING FOR TEAM MEMBERS — MULTI-TASK SERVER",
-    description:
-      "Looking for teammates for general service roles across Bún Quê Cô Nga branches.",
-  },
-  "bep-trung-tam-phu-bep": {
-    title: "CÔ NGA IS LOOKING FOR TEAM MEMBERS — CENTRAL KITCHEN & KITCHEN ASSISTANT",
-    description: "Looking for teammates for the central kitchen and kitchen assistant roles.",
-  },
-  "gia-dinh-dau-homemade-tim-nguoi-nha": {
-    title: "THE BÚN QUÊ CÔ NGA FAMILY IS HIRING",
-    description:
-      "We're looking for colleagues who share a passion for Vietnamese food culture.",
-  },
-};
-
 const branchTranslations: Record<string, BranchTranslation> = {
   "bau-cat-6": {
     name: "BÚN QUÊ CÔ NGA - BÀU CÁT 6",
@@ -200,13 +158,6 @@ export function translateArticle<
   T extends { slug: string; title: string; excerpt: string },
 >(article: T, locale: Locale): T {
   return pick(locale, article.slug, articleTranslations, article);
-}
-
-export function translateJob<T extends { slug: string; title: string; description: string }>(
-  job: T,
-  locale: Locale,
-): T {
-  return pick(locale, job.slug, jobTranslations, job);
 }
 
 export function translateBranch<T extends { slug: string; name: string; address: string }>(

@@ -1,8 +1,6 @@
 export { SiteFooter, SiteHeader, SiteOverlays } from "./site-chrome";
 import HomeContent from "./home";
 import MenuContent from "./page-menu";
-import MuaRoiNuocContent from "./page-mua-roi-nuoc";
-import TuyenDungContent from "./page-tuyen-dung";
 import CuaHangContent from "./page-cua-hang";
 import TinTucContent from "./page-tin-tuc";
 import NhuongQuyenDauHomemadeContent from "./page-nhuong-quyen-dau-homemade";
@@ -16,8 +14,6 @@ import CamOnDatBanContent from "./page-cam-on-dat-ban";
 export { HomeContent };
 export const pageComponents = {
   "menu": MenuContent,
-  "mua-roi-nuoc": MuaRoiNuocContent,
-  "tuyen-dung": TuyenDungContent,
   "cua-hang": CuaHangContent,
   "tin-tuc": TinTucContent,
   "nhuong-quyen-dau-homemade": NhuongQuyenDauHomemadeContent,

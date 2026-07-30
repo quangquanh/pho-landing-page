@@ -2,12 +2,11 @@
 import Link from "next/link";
 import type {
   Article,
-  JobPosting,
   Product,
   ProductCategory,
 } from "@/src/generated/prisma/client";
 import { t, type Locale } from "@/src/i18n/dictionary";
-import { translateArticle, translateCategory, translateJob, translateProduct } from "@/src/i18n/en-content";
+import { translateArticle, translateCategory, translateProduct } from "@/src/i18n/en-content";
 
 function productHref(product: Product) {
   return `/san-pham/${product.slug}/`;
@@ -252,48 +251,6 @@ export function ArticleList({
           );
         })}
       </div>
-    </div>
-  );
-}
-
-export function JobList({ jobs, locale = "vi" }: { jobs: JobPosting[]; locale?: Locale }) {
-  return (
-    <div className="post_list">
-      {jobs.map((jobVi) => {
-        const job = translateJob(jobVi, locale);
-        return (
-          <div className="post_item" key={job.id}>
-            <div className="row">
-              <div className="col-md-5">
-                <Link href={`/tuyen-dung/${job.slug}/`}>
-                  <figure className="mark_img">
-                    <img
-                      width="400"
-                      height="270"
-                      src={job.imageUrl}
-                      className="img-fluid zoom wp-post-image"
-                      alt={job.title}
-                      decoding="async"
-                      loading="lazy"
-                    />
-                  </figure>
-                </Link>
-              </div>
-              <div className="col-md-7">
-                <Link href={`/tuyen-dung/${job.slug}/`}>
-                  <div className="title_light">{job.title}</div>
-                </Link>
-                <div className="description">
-                  <p>{job.description}</p>
-                </div>
-                <Link href={`/tuyen-dung/${job.slug}/`} className="btn btn-style-site">
-                  {t(locale, "findOutMore")}
-                </Link>
-              </div>
-            </div>
-          </div>
-        );
-      })}
     </div>
   );
 }

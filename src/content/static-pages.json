@@ -3,14 +3,6 @@
     "title": "Menu | Bún Quê Cô Nga",
     "bodyClass": "archive post-type-archive post-type-archive-product wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-shop woocommerce woocommerce-page woocommerce-no-js hfeed woocommerce-active"
   },
-  "mua-roi-nuoc": {
-    "title": "Múa rối nước | Bún Quê Cô Nga",
-    "bodyClass": "wp-singular page-template page-template-page-mua-roi-nuoc page-template-page-mua-roi-nuoc-php page page-id-17 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child page_puppet_style theme-bundau woocommerce-no-js woocommerce-active"
-  },
-  "tuyen-dung": {
-    "title": "Tuyển dụng | Bún Quê Cô Nga",
-    "bodyClass": "wp-singular page-template page-template-page-tuyen-dung page-template-page-tuyen-dung-php page page-id-15 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-no-js woocommerce-active"
-  },
   "cua-hang": {
     "title": "Cửa hàng | Bún Quê Cô Nga",
     "bodyClass": "wp-singular page-template page-template-page-cua-hang page-template-page-cua-hang-php page page-id-12 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-no-js woocommerce-active"

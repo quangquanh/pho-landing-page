@@ -13,20 +13,16 @@ export default async function AdminOverviewPage() {
   const [
     products,
     articles,
-    jobs,
     branches,
     pendingReservations,
-    puppetBookings,
     pendingOrders,
     media,
     lowStock,
   ] = await prisma.$transaction([
     prisma.product.count(),
     prisma.article.count(),
-    prisma.jobPosting.count(),
     prisma.branch.count(),
     prisma.reservation.count({ where: { status: "pending" } }),
-    prisma.puppetBooking.count(),
     prisma.order.count({ where: { status: "pending" } }),
     prisma.media.count(),
     prisma.product.count({ where: { trackInventory: true, stock: { lte: 10 } } }),
@@ -39,7 +35,6 @@ export default async function AdminOverviewPage() {
     ["Tổng bài viết", articles],
     ["Tổng sản phẩm", products],
     ["Chi nhánh", branches],
-    ["Lịch múa rối", puppetBookings],
     ["Thư viện ảnh", media],
   ];
 
