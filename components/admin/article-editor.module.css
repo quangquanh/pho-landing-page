@@ -1,123 +1,8 @@
-.adminPage,
-.adminPage h1,
-.adminPage h2,
-.adminPage button,
-.adminPage a,
-.adminPage input,
-.adminPage select,
-.adminPage textarea {
-  font-family: Arial, sans-serif;
-  text-transform: none;
-  letter-spacing: normal;
-}
-
-.adminPage {
-  margin: -28px -32px;
-  padding: 28px 32px;
-  background: #f2f3f5;
-  color: #1d2327;
-  font-family: Arial, sans-serif;
-}
-
-.editorShell {
-  max-width: 1460px;
-  margin: 0 auto;
-}
-
-.adminHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 22px;
-}
-
-.adminHeader h1 {
-  margin: 3px 0 0;
-  color: #1d2327;
-  font-family: Georgia, serif;
-  font-size: 31px;
-}
-
-.eyebrow {
-  color: #b34b29;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.headerActions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.headerActions a,
-.headerActions button,
-.panel button {
-  border: 1px solid #8c8f94;
-  border-radius: 3px;
-  background: #fff;
-  color: #2271b1;
-  padding: 9px 14px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.headerActions button {
-  border-color: #2271b1;
-  background: #2271b1;
-  color: #fff;
-}
-
-.notice {
-  margin-bottom: 18px;
-  padding: 12px 16px;
-  border-left: 4px solid #b34b29;
-  background: #fff;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
-}
-
-.workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 22px;
-}
-
-.mainColumn {
-  min-width: 0;
-}
-
-.titleInput,
-.slugInput,
-.field input,
-.field textarea,
-.panel > input {
-  width: 100%;
-  border: 1px solid #8c8f94;
-  border-radius: 2px;
-  background: #fff;
-  color: #1d2327;
-  font-family: Arial, sans-serif;
-}
-
-.titleInput {
-  padding: 13px 16px;
-  font-size: 27px;
-}
-
-.slugInput {
-  margin: 9px 0 16px;
-  padding: 8px 11px;
-  font-family: monospace;
-}
-
-.editorCard,
-.panel {
-  border: 1px solid #c3c4c7;
-  background: #fff;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+.editorCard {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .toolbar {
@@ -125,60 +10,75 @@
   flex-wrap: wrap;
   gap: 5px;
   padding: 9px;
-  border-bottom: 1px solid #c3c4c7;
-  background: #f6f7f7;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 10;
 }
 
-.toolbar button,
-.toolbar select,
-.colorTool {
+.toolbar select {
+  box-sizing: border-box;
   min-height: 32px;
-  border: 1px solid #8c8f94;
-  border-radius: 2px;
-  background: #fff;
-  color: #2c3338;
   padding: 5px 8px;
-  font: 13px Arial, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: 13px inherit;
   cursor: pointer;
 }
 
-.toolbar button:hover,
-.toolbar .activeTool {
-  border-color: #2271b1;
-  background: #e8f2fa;
-  color: #135e96;
-}
-
+.toolbar button,
 .colorTool {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
+  min-height: 32px;
+  min-width: 32px;
+  padding: 5px 8px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: 13px inherit;
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  border-color: var(--faint);
+}
+
+.activeTool {
+  color: var(--accent-ink) !important;
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.colorTool {
   font-weight: 700;
 }
 
 .colorTool input {
   width: 20px;
   height: 20px;
-  border: 0;
   padding: 0;
+  border: 0;
 }
 
 .editorContent :global(.tiptap) {
-  min-height: 620px;
-  padding: 28px 34px;
+  min-height: 480px;
+  padding: 24px 28px;
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.7;
   outline: none;
-  color: #38260e;
-  font-family: "RobotoMono-Regular", Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.75;
 }
 
 .editorContent :global(.tiptap h2),
 .editorContent :global(.tiptap h3) {
-  color: #b34b29;
+  color: var(--accent);
 }
 
 .editorContent :global(.tiptap img) {
@@ -186,90 +86,19 @@
   max-width: 100%;
   height: auto;
   margin: 18px auto;
+  border-radius: 8px;
 }
 
 .editorContent :global(.tiptap blockquote) {
   margin-left: 0;
-  padding-left: 18px;
-  border-left: 4px solid #b34b29;
+  padding-left: 16px;
+  color: var(--muted);
+  border-left: 3px solid var(--accent);
 }
 
 .editorHint {
   padding: 9px 14px;
-  border-top: 1px solid #dcdcde;
-  color: #646970;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
   font-size: 12px;
-}
-
-.field {
-  display: block;
-  margin-top: 17px;
-}
-
-.field > span {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 600;
-}
-
-.field input,
-.field textarea,
-.panel > input {
-  padding: 8px 10px;
-}
-
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.panel {
-  padding: 14px;
-}
-
-.panel h2 {
-  margin: -14px -14px 14px;
-  padding: 11px 14px;
-  border-bottom: 1px solid #c3c4c7;
-  color: #1d2327;
-  font: 600 14px Arial, sans-serif;
-}
-
-.panel label:not(.field) {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.featuredPreview {
-  display: block;
-  width: 100%;
-  max-height: 210px;
-  margin-bottom: 10px;
-  object-fit: cover;
-}
-
-.panel button {
-  width: 100%;
-  margin-bottom: 9px;
-}
-
-@media (max-width: 900px) {
-  .adminPage {
-    padding: 16px;
-  }
-
-  .workspace {
-    grid-template-columns: 1fr;
-  }
-
-  .sidebar {
-    order: -1;
-  }
-
-  .adminHeader {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 }

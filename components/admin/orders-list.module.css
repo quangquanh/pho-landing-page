@@ -1,0 +1,120 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) 110px 120px minmax(230px, auto);
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.row:hover {
+  border-color: var(--faint);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+}
+
+.orderInfo {
+  min-width: 0;
+}
+
+.orderNumber {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.orderDate {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.customer {
+  min-width: 0;
+}
+
+.customerName {
+  display: block;
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.customerPhone {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.tag {
+  display: inline-flex;
+  padding: 2px 8px;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.total {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.statusGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-self: end;
+}
+
+.statusSelect {
+  min-width: 150px;
+  padding: 6px 8px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12.5px;
+}
+
+.statusSelect:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "orderInfo"
+      "customer"
+      "shipping"
+      "total"
+      "status";
+    row-gap: 8px;
+  }
+
+  .orderInfo { grid-area: orderInfo; }
+  .customer { grid-area: customer; }
+  .shipping { grid-area: shipping; }
+  .total { grid-area: total; }
+  .statusGroup { grid-area: status; justify-self: start; }
+}

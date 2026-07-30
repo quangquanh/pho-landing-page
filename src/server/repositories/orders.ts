@@ -1,4 +1,5 @@
 import { OrderStatus } from "@/src/generated/prisma/enums";
+import type { Prisma } from "@/src/generated/prisma/client";
 import { ApiError } from "@/src/server/api/errors";
 import { prisma } from "@/src/server/db/prisma";
 import type { z } from "zod";
@@ -184,8 +185,22 @@ export async function createOrderFromCart(
   });
 }
 
-export async function listOrders(limit: number, offset: number, status?: string) {
-  const where = status ? { status: status as OrderStatus } : undefined;
+export async function listOrders(
+  limit: number,
+  offset: number,
+  status?: string,
+  query?: string,
+) {
+  const where: Prisma.OrderWhereInput = {
+    status: status ? (status as OrderStatus) : undefined,
+    OR: query
+      ? [
+          { orderNumber: { contains: query } },
+          { fullName: { contains: query } },
+          { phone: { contains: query } },
+        ]
+      : undefined,
+  };
   const [items, total] = await prisma.$transaction([
     prisma.order.findMany({
       where,

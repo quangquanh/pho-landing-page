@@ -1,61 +1,56 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
 import styles from "./admin-shell.module.css";
-import {
-  bool,
-  formatMoney,
-  number,
-  PageControls,
-  text,
-  ToggleBadge,
-  useAdminFetch,
-} from "./admin-helpers";
+import productStyles from "./products-list.module.css";
+import { AdminListToolbar, AdminPagination } from "./admin-list-controls";
+import { useAdminListQuery } from "./use-admin-list-query";
+import { bool, formatMoney, number, text, ToggleBadge, useAdminFetch } from "./admin-helpers";
 
 type Row = Record<string, unknown> & { id: number };
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE_OPTIONS = [10, 20, 50, 100] as const;
+const LOW_STOCK_THRESHOLD = 10;
 
 export function ProductsListClient() {
   const adminFetch = useAdminFetch();
-  const [products, setProducts] = useState<Row[]>([]);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [loading, setLoading] = useState(true);
-  const [message, setMessage] = useState("");
 
-  const load = useCallback(async (targetPage: number) => {
-    setLoading(true);
-    setMessage("");
-    try {
-      const payload = await adminFetch<{ data: Row[]; meta: { totalPages: number } }>(
-        `/api/products?limit=${PAGE_SIZE}&page=${targetPage}&includeUnpublished=true`,
-      );
-      setProducts(payload.data);
-      setTotalPages(Math.max(1, payload.meta.totalPages));
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể tải dữ liệu.");
-    } finally {
-      setLoading(false);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => void load(page), 0);
-    return () => window.clearTimeout(timer);
-  }, [load, page]);
+  const {
+    items: products,
+    total,
+    page,
+    setPage,
+    pageSize,
+    changePageSize,
+    totalPages,
+    loading,
+    message,
+    search,
+    setSearch,
+    debouncedSearch,
+    reload,
+  } = useAdminListQuery<Row>(async ({ page: targetPage, pageSize: targetPageSize, search: targetSearch }) => {
+    const params = new URLSearchParams({
+      limit: String(targetPageSize),
+      page: String(targetPage),
+      includeUnpublished: "true",
+    });
+    if (targetSearch) params.set("q", targetSearch);
+    const payload = await adminFetch<{ data: Row[]; meta: { total: number; totalPages: number } }>(
+      `/api/products?${params}`,
+    );
+    return { items: payload.data, total: payload.meta.total, totalPages: payload.meta.totalPages };
+  });
 
   const patch = async (slug: string, data: object) => {
     await adminFetch(`/api/products/${slug}`, { method: "PATCH", body: JSON.stringify(data) });
-    await load(page);
+    await reload();
   };
 
   const remove = async (slug: string, name: string) => {
     if (!window.confirm(`Xóa sản phẩm "${name}"? Hành động này không thể hoàn tác.`)) return;
     await adminFetch(`/api/products/${slug}`, { method: "DELETE" });
-    await load(page);
+    await reload();
   };
 
   return (
@@ -65,71 +60,123 @@ export function ProductsListClient() {
         <Link className={styles.button} href="/admin/products/new">+ Sản phẩm mới</Link>
       </div>
       {message ? <div className={styles.notice}>{message}</div> : null}
-      {loading ? (
-        <div className={styles.loadingState}>Đang tải…</div>
-      ) : (
-        <section className={styles.panel}>
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Sản phẩm</th>
-                  <th>SKU</th>
-                  <th>Giá</th>
-                  <th>Tồn</th>
-                  <th>Hiển thị</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {products.map((row) => (
-                  <tr key={row.id}>
-                    <td><Link href={`/san-pham/${text(row.slug)}`}>{text(row.name)}</Link></td>
-                    <td>{text(row.sku) || "—"}</td>
-                    <td>{formatMoney(row.price)}</td>
-                    <td>
+      <section className={styles.panel}>
+        <AdminListToolbar
+          total={total}
+          itemLabel="sản phẩm"
+          search={search}
+          onSearchChange={setSearch}
+          searchPlaceholder="Tìm theo tên món…"
+        />
+        {loading ? (
+          <div className={styles.loadingState}>Đang tải…</div>
+        ) : (
+          <>
+            <div className={productStyles.list}>
+              {products.map((row) => {
+                const slug = text(row.slug);
+                const stock = number(row.stock);
+                const trackInventory = bool(row.trackInventory);
+                const isLowStock = trackInventory && stock <= LOW_STOCK_THRESHOLD;
+                const comparePrice = number(row.comparePrice);
+                const category = text(row.category);
+                const imageUrl = text(row.imageUrl);
+
+                return (
+                  <div className={productStyles.row} key={row.id}>
+                    <div className={productStyles.thumb}>
+                      {imageUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={imageUrl} alt="" />
+                      ) : (
+                        <span className={productStyles.thumbFallback}>—</span>
+                      )}
+                    </div>
+
+                    <div className={productStyles.info}>
+                      <Link className={productStyles.name} href={`/san-pham/${slug}`}>
+                        {text(row.name)}
+                      </Link>
+                      <div className={productStyles.meta}>
+                        {category ? <span className={productStyles.tag}>{category}</span> : null}
+                        {bool(row.featured) ? (
+                          <span className={`${productStyles.tag} ${productStyles.tagFeatured}`}>
+                            ★ Nổi bật
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+
+                    <span className={productStyles.sku}>{text(row.sku) || "—"}</span>
+
+                    <div className={productStyles.price}>
+                      <span className={productStyles.priceNow}>{formatMoney(row.price)}</span>
+                      {comparePrice > 0 ? (
+                        <span className={productStyles.priceWas}>{formatMoney(comparePrice)}</span>
+                      ) : null}
+                    </div>
+
+                    <div className={productStyles.stock}>
                       <input
-                        className={styles.control}
+                        className={`${productStyles.stockInput} ${isLowStock ? productStyles.stockLow : ""}`}
                         type="number"
                         min="0"
-                        defaultValue={number(row.stock)}
+                        defaultValue={stock}
                         onBlur={(event) => {
-                          const stock = Number(event.currentTarget.value);
-                          if (stock !== number(row.stock)) {
-                            void patch(text(row.slug), { stock });
-                          }
+                          const nextStock = Number(event.currentTarget.value);
+                          if (nextStock !== stock) void patch(slug, { stock: nextStock });
                         }}
                       />
-                    </td>
-                    <td>
+                      {isLowStock ? <div className={productStyles.stockHint}>Sắp hết</div> : null}
+                    </div>
+
+                    <div className={productStyles.status}>
                       <ToggleBadge
                         active={bool(row.published)}
                         onLabel="Đang bán"
                         offLabel="Đã ẩn"
-                        onClick={() => void patch(text(row.slug), { published: !bool(row.published) })}
+                        onClick={() => void patch(slug, { published: !bool(row.published) })}
                       />
-                    </td>
-                    <td>
-                      <div className={styles.rowActions}>
-                        <Link href={`/admin/products/${text(row.slug)}`}>Sửa</Link>
-                        <button
-                          type="button"
-                          className={styles.deleteAction}
-                          onClick={() => void remove(text(row.slug), text(row.name))}
-                        >
-                          Xóa
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {!products.length ? <p className={styles.empty}>Chưa có sản phẩm nào.</p> : null}
-          <PageControls page={page} totalPages={totalPages} onChange={setPage} />
-        </section>
-      )}
+                    </div>
+
+                    <div className={productStyles.actions}>
+                      <Link className={productStyles.iconButton} href={`/admin/products/${slug}`}>
+                        Sửa
+                      </Link>
+                      <button
+                        type="button"
+                        className={`${productStyles.iconButton} ${productStyles.iconButtonDanger}`}
+                        onClick={() => void remove(slug, text(row.name))}
+                      >
+                        Xóa
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            {!products.length ? (
+              <p className={styles.empty}>
+                {debouncedSearch
+                  ? `Không tìm thấy sản phẩm nào khớp với "${debouncedSearch}".`
+                  : "Chưa có sản phẩm nào."}
+              </p>
+            ) : null}
+            {products.length ? (
+              <AdminPagination
+                page={page}
+                pageSize={pageSize}
+                pageSizeOptions={PAGE_SIZE_OPTIONS}
+                total={total}
+                totalPages={totalPages}
+                itemLabel="sản phẩm"
+                onPageChange={setPage}
+                onPageSizeChange={changePageSize}
+              />
+            ) : null}
+          </>
+        )}
+      </section>
     </>
   );
 }

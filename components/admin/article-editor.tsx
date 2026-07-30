@@ -10,7 +10,9 @@ import { TextStyleKit } from "@tiptap/extension-text-style";
 import TextAlign from "@tiptap/extension-text-align";
 import Image from "@tiptap/extension-image";
 import FileHandler from "@tiptap/extension-file-handler";
-import styles from "./article-editor.module.css";
+import styles from "./admin-shell.module.css";
+import commonStyles from "./admin-editor-controls.module.css";
+import editorStyles from "./article-editor.module.css";
 
 type ArticleForm = {
   title: string;
@@ -72,7 +74,7 @@ function ToolbarButton({
       type="button"
       title={title}
       aria-label={title}
-      className={active ? styles.activeTool : undefined}
+      className={active ? editorStyles.activeTool : undefined}
       onClick={onClick}
     >
       {children}
@@ -265,47 +267,54 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
     }
   }
 
+  if (loading) {
+    return <div className={styles.loadingState}>Đang tải…</div>;
+  }
+
   return (
-    <main className={styles.adminPage}>
-      <form className={styles.editorShell} onSubmit={saveArticle}>
-        <header className={styles.adminHeader}>
-          <div>
-            <span className={styles.eyebrow}>Bún Quê Cô Nga CMS</span>
-            <h1>{articleSlug ? "Chỉnh sửa bài viết" : "Tạo bài viết mới"}</h1>
-          </div>
-          <div className={styles.headerActions}>
-            <Link href="/admin/articles">← Danh sách bài viết</Link>
-            {articleSlug && (
-              <a href={`/${form.slug || articleSlug}`} target="_blank" rel="noreferrer">
-                Xem bài
-              </a>
-            )}
-            <button type="submit" disabled={saving || loading || !editor}>
-              {saving ? "Đang lưu…" : "Lưu bài viết"}
-            </button>
-          </div>
-        </header>
+    <form onSubmit={saveArticle}>
+      <div className={styles.sectionTitle}>
+        <h2>{articleSlug ? "Chỉnh sửa bài viết" : "Tạo bài viết mới"}</h2>
+        <div className={styles.rowActions}>
+          <Link className={styles.buttonGhost} href="/admin/articles">
+            ← Danh sách bài viết
+          </Link>
+          {articleSlug ? (
+            <a className={styles.buttonGhost} href={`/${form.slug || articleSlug}`} target="_blank" rel="noreferrer">
+              Xem bài
+            </a>
+          ) : null}
+          <button className={styles.button} type="submit" disabled={saving || !editor}>
+            {saving ? "Đang lưu…" : "Lưu bài viết"}
+          </button>
+        </div>
+      </div>
 
-        {message && <div className={styles.notice}>{message}</div>}
+      {message ? <div className={styles.notice}>{message}</div> : null}
 
-        <div className={styles.workspace}>
-          <section className={styles.mainColumn}>
+      <div className={commonStyles.workspace}>
+        <div className={commonStyles.mainColumn}>
+          <section className={styles.panel}>
+            <h2>Thông tin cơ bản</h2>
             <input
-              className={styles.titleInput}
+              className={commonStyles.titleInput}
               value={form.title}
               onChange={(event) => updateField("title", event.target.value)}
               placeholder="Thêm tiêu đề"
               required
             />
             <input
-              className={styles.slugInput}
+              className={commonStyles.slugInput}
               value={form.slug}
               onChange={(event) => updateField("slug", event.target.value)}
               placeholder="duong-dan-bai-viet"
             />
+          </section>
 
-            <div className={styles.editorCard}>
-              <div className={styles.toolbar}>
+          <section className={styles.panel}>
+            <h2>Nội dung</h2>
+            <div className={editorStyles.editorCard}>
+              <div className={editorStyles.toolbar}>
                 <select
                   aria-label="Kiểu đoạn"
                   defaultValue="paragraph"
@@ -360,11 +369,11 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
                 <ToolbarButton title="In nghiêng" active={editor?.isActive("italic")} onClick={() => editor?.chain().focus().toggleItalic().run()}><em>I</em></ToolbarButton>
                 <ToolbarButton title="Gạch chân" active={editor?.isActive("underline")} onClick={() => editor?.chain().focus().toggleUnderline().run()}><u>U</u></ToolbarButton>
                 <ToolbarButton title="Gạch ngang" active={editor?.isActive("strike")} onClick={() => editor?.chain().focus().toggleStrike().run()}><s>S</s></ToolbarButton>
-                <label className={styles.colorTool} title="Màu chữ">
+                <label className={editorStyles.colorTool} title="Màu chữ">
                   A
                   <input type="color" defaultValue="#38260e" onChange={(event) => editor?.chain().focus().setColor(event.target.value).run()} />
                 </label>
-                <label className={styles.colorTool} title="Màu nền chữ">
+                <label className={editorStyles.colorTool} title="Màu nền chữ">
                   ▰
                   <input type="color" defaultValue="#f0c215" onChange={(event) => editor?.chain().focus().setBackgroundColor(event.target.value).run()} />
                 </label>
@@ -387,53 +396,130 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
                   onChange={(event) => void insertSelectedImages(event.target.files)}
                 />
               </div>
-              <EditorContent editor={editor} className={styles.editorContent} />
-              <div className={styles.editorHint}>
+              <EditorContent editor={editor} className={editorStyles.editorContent} />
+              <div className={editorStyles.editorHint}>
                 {uploading
                   ? "Đang upload ảnh…"
                   : "Có thể paste hoặc kéo thả ảnh trực tiếp vào nội dung."}
               </div>
             </div>
-
-            <label className={styles.field}>
-              <span>Mô tả ngắn</span>
-              <textarea
-                value={form.excerpt}
-                onChange={(event) => updateField("excerpt", event.target.value)}
-                rows={4}
-              />
-            </label>
           </section>
 
-          <aside className={styles.sidebar}>
-            <section className={styles.panel}>
-              <h2>Xuất bản</h2>
-              <label><input type="checkbox" checked={form.published} onChange={(event) => updateField("published", event.target.checked)} /> Công khai</label>
-              <label className={styles.field}>
-                <span>Ngày đăng</span>
-                <input type="datetime-local" value={form.publishedAt} onChange={(event) => updateField("publishedAt", event.target.value)} />
-              </label>
-            </section>
-
-            <section className={styles.panel}>
-              <h2>Ảnh đại diện</h2>
-              {form.imageUrl && <img className={styles.featuredPreview} src={form.imageUrl} alt="" />}
-              <button type="button" onClick={() => featuredImageInput.current?.click()}>Chọn ảnh đại diện</button>
-              <input ref={featuredImageInput} hidden type="file" accept="image/*" onChange={(event) => void selectFeaturedImage(event.target.files)} />
-              <input value={form.imageUrl} onChange={(event) => updateField("imageUrl", event.target.value)} placeholder="/uploads/anh.jpg" />
-            </section>
-
-            <section className={styles.panel}>
-              <h2>SEO</h2>
-              <label className={styles.field}><span>SEO title</span><input value={form.seoTitle} onChange={(event) => updateField("seoTitle", event.target.value)} /></label>
-              <label className={styles.field}><span>Meta description</span><textarea rows={4} value={form.seoDescription} onChange={(event) => updateField("seoDescription", event.target.value)} /></label>
-              <label className={styles.field}><span>Canonical URL</span><input value={form.canonicalUrl} onChange={(event) => updateField("canonicalUrl", event.target.value)} /></label>
-              <label className={styles.field}><span>Ảnh Open Graph</span><input value={form.ogImageUrl} onChange={(event) => updateField("ogImageUrl", event.target.value)} /></label>
-              <label><input type="checkbox" checked={form.noIndex} onChange={(event) => updateField("noIndex", event.target.checked)} /> Không index bài viết</label>
-            </section>
-          </aside>
+          <section className={styles.panel}>
+            <h2>Mô tả ngắn</h2>
+            <textarea
+              className={styles.control}
+              style={{ width: "100%" }}
+              value={form.excerpt}
+              onChange={(event) => updateField("excerpt", event.target.value)}
+              rows={4}
+            />
+          </section>
         </div>
-      </form>
-    </main>
+
+        <aside className={commonStyles.sidebar}>
+          <section className={styles.panel}>
+            <h2>Xuất bản</h2>
+            <label className={commonStyles.checkboxRow}>
+              <input
+                type="checkbox"
+                checked={form.published}
+                onChange={(event) => updateField("published", event.target.checked)}
+              />
+              Công khai
+            </label>
+            <div className={styles.form}>
+              <label>
+                Ngày đăng
+                <input
+                  className={styles.control}
+                  type="datetime-local"
+                  value={form.publishedAt}
+                  onChange={(event) => updateField("publishedAt", event.target.value)}
+                />
+              </label>
+            </div>
+          </section>
+
+          <section className={styles.panel}>
+            <h2>Ảnh đại diện</h2>
+            {form.imageUrl ? (
+              <img className={commonStyles.featuredPreview} src={form.imageUrl} alt="" />
+            ) : (
+              <div className={commonStyles.featuredEmpty}>Chưa có ảnh</div>
+            )}
+            <button
+              type="button"
+              className={styles.buttonGhost}
+              style={{ width: "100%", marginBottom: 8 }}
+              onClick={() => featuredImageInput.current?.click()}
+            >
+              Chọn ảnh đại diện
+            </button>
+            <input
+              ref={featuredImageInput}
+              hidden
+              type="file"
+              accept="image/*"
+              onChange={(event) => void selectFeaturedImage(event.target.files)}
+            />
+            <input
+              className={styles.control}
+              style={{ width: "100%" }}
+              value={form.imageUrl}
+              onChange={(event) => updateField("imageUrl", event.target.value)}
+              placeholder="/uploads/anh.jpg"
+            />
+          </section>
+
+          <section className={styles.panel}>
+            <h2>SEO</h2>
+            <div className={styles.form}>
+              <label>
+                SEO title
+                <input
+                  className={styles.control}
+                  value={form.seoTitle}
+                  onChange={(event) => updateField("seoTitle", event.target.value)}
+                />
+              </label>
+              <label>
+                Meta description
+                <textarea
+                  className={styles.control}
+                  rows={4}
+                  value={form.seoDescription}
+                  onChange={(event) => updateField("seoDescription", event.target.value)}
+                />
+              </label>
+              <label>
+                Canonical URL
+                <input
+                  className={styles.control}
+                  value={form.canonicalUrl}
+                  onChange={(event) => updateField("canonicalUrl", event.target.value)}
+                />
+              </label>
+              <label>
+                Ảnh Open Graph
+                <input
+                  className={styles.control}
+                  value={form.ogImageUrl}
+                  onChange={(event) => updateField("ogImageUrl", event.target.value)}
+                />
+              </label>
+            </div>
+            <label className={commonStyles.checkboxRow}>
+              <input
+                type="checkbox"
+                checked={form.noIndex}
+                onChange={(event) => updateField("noIndex", event.target.checked)}
+              />
+              Không index bài viết
+            </label>
+          </section>
+        </aside>
+      </div>
+    </form>
   );
 }

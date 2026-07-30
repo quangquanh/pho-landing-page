@@ -1,4 +1,5 @@
 import { ReservationStatus } from "@/src/generated/prisma/enums";
+import type { Prisma } from "@/src/generated/prisma/client";
 import { ApiError } from "@/src/server/api/errors";
 import { prisma } from "@/src/server/db/prisma";
 import type { z } from "zod";
@@ -136,8 +137,22 @@ export async function getReservationAvailability(
   return { branch, date: reservationDate, slots };
 }
 
-export async function listReservations(limit: number, offset: number, status?: string) {
-  const where = status ? { status: status as ReservationStatus } : undefined;
+export async function listReservations(
+  limit: number,
+  offset: number,
+  status?: string,
+  query?: string,
+) {
+  const where: Prisma.ReservationWhereInput = {
+    status: status ? (status as ReservationStatus) : undefined,
+    OR: query
+      ? [
+          { fullName: { contains: query } },
+          { phone: { contains: query } },
+          { branch: { contains: query } },
+        ]
+      : undefined,
+  };
   const [items, total] = await prisma.$transaction([
     prisma.reservation.findMany({
       where,
