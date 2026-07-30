@@ -257,14 +257,27 @@
 }
 
 .buttonGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 14px;
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--border);
+  border-radius: 7px;
   -webkit-text-fill-color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
 .buttonGhost:hover {
   background: var(--bg);
+  border-color: var(--faint);
   opacity: 1;
 }
 
@@ -288,36 +301,6 @@
 .form textarea:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
-}
-
-/* ---------- Cards / stats ---------- */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.card {
-  padding: 16px 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-.card span {
-  display: block;
-  color: var(--muted);
-  font-size: 12.5px;
-}
-
-.card strong {
-  display: block;
-  margin-top: 8px;
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 26px;
-  letter-spacing: -0.02em;
 }
 
 /* ---------- Panels ---------- */
@@ -490,7 +473,8 @@
 .formRow {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  column-gap: 20px;
+  row-gap: 12px;
 }
 
 .mediaGrid {
@@ -608,7 +592,6 @@
 }
 
 @media (max-width: 1050px) {
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mediaGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
@@ -628,6 +611,6 @@
   .nav button, .nav a { white-space: nowrap; }
   .navFooter { display: none; }
   .content { padding: 20px 16px 48px; }
-  .cards, .grid2, .formRow { grid-template-columns: 1fr; }
+  .grid2, .formRow { grid-template-columns: 1fr; }
   .mediaGrid { grid-template-columns: repeat(3, 1fr); }
 }
