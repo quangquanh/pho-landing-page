@@ -7,7 +7,7 @@ const STATIC_ROUTES = [
   "menu",
   "cua-hang",
   "tin-tuc",
-  "nhuong-quyen-dau-homemade",
+  "nhuong-quyen-bun-que-co-nga",
   "chinh-sach-bao-ve-khach-hang",
 ];
 
@@ -15,7 +15,7 @@ const ENGLISH_ROUTES = [
   "",
   "menu",
   "cua-hang",
-  "nhuong-quyen-dau-homemade",
+  "nhuong-quyen-bun-que-co-nga",
   "chinh-sach-bao-ve-khach-hang",
 ];
 

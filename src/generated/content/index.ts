@@ -3,7 +3,7 @@ import HomeContent from "./home";
 import MenuContent from "./page-menu";
 import CuaHangContent from "./page-cua-hang";
 import TinTucContent from "./page-tin-tuc";
-import NhuongQuyenDauHomemadeContent from "./page-nhuong-quyen-dau-homemade";
+import NhuongQuyenBunQueConNgaContent from "./page-nhuong-quyen-bun-que-co-nga";
 import ChinhSachBaoVeKhachHangContent from "./page-chinh-sach-bao-ve-khach-hang";
 import ChinhSachDoiTraContent from "./page-chinh-sach-doi-tra";
 import TaiKhoanContent from "./page-tai-khoan";
@@ -16,7 +16,7 @@ export const pageComponents = {
   "menu": MenuContent,
   "cua-hang": CuaHangContent,
   "tin-tuc": TinTucContent,
-  "nhuong-quyen-dau-homemade": NhuongQuyenDauHomemadeContent,
+  "nhuong-quyen-bun-que-co-nga": NhuongQuyenBunQueConNgaContent,
   "chinh-sach-bao-ve-khach-hang": ChinhSachBaoVeKhachHangContent,
   "chinh-sach-doi-tra": ChinhSachDoiTraContent,
   "tai-khoan": TaiKhoanContent,

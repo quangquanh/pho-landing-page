@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import styles from "./admin-shell.module.css";
 import commonStyles from "./admin-editor-controls.module.css";
 import editorStyles from "./product-editor.module.css";
+import { AdminMessage, useAdminMessage } from "./admin-helpers";
 
 type ProductForm = {
   name: string;
@@ -69,7 +70,7 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
   const [loading, setLoading] = useState(Boolean(productSlug));
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [message, setMessage] = useState("");
+  const { message, isError, setSuccess, setError, clear } = useAdminMessage();
 
   useEffect(() => {
     fetch("/api/product-categories?includeUnpublished=true", { credentials: "include" })
@@ -110,10 +111,11 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
         });
       })
       .catch((error: Error) => {
-        if (error.name !== "AbortError") setMessage(error.message);
+        if (error.name !== "AbortError") setError(error.message);
       })
       .finally(() => setLoading(false));
     return () => controller.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productSlug]);
 
   function updateField<K extends keyof ProductForm>(key: K, value: ProductForm[K]) {
@@ -127,9 +129,9 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
     try {
       const image = await uploadImage(file);
       updateField("imageUrl", image.url);
-      setMessage("Đã upload ảnh đại diện.");
+      setSuccess("Đã upload ảnh đại diện.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể upload ảnh.");
+      setError(error instanceof Error ? error.message : "Không thể upload ảnh.");
     } finally {
       setUploading(false);
       if (featuredImageInput.current) featuredImageInput.current.value = "";
@@ -143,9 +145,9 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
       const images = await Promise.all(Array.from(files).map((file) => uploadImage(file)));
       const existing = form.images.split("\n").map((line) => line.trim()).filter(Boolean);
       updateField("images", [...existing, ...images.map((image) => image.url)].join("\n"));
-      setMessage(`Đã thêm ${images.length} ảnh vào album.`);
+      setSuccess(`Đã thêm ${images.length} ảnh vào album.`);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể upload ảnh.");
+      setError(error instanceof Error ? error.message : "Không thể upload ảnh.");
     } finally {
       setUploading(false);
       if (albumImageInput.current) albumImageInput.current.value = "";
@@ -155,7 +157,7 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
   async function saveProduct(event: React.FormEvent) {
     event.preventDefault();
     setSaving(true);
-    setMessage("");
+    clear();
     try {
       const payload = {
         name: form.name,
@@ -188,13 +190,13 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
       if (!response.ok) {
         throw new Error(result?.error?.message || "Không thể lưu sản phẩm.");
       }
-      setMessage("Đã lưu sản phẩm thành công.");
+      setSuccess("Đã lưu sản phẩm thành công.");
       if (!productSlug) {
         router.replace(`/admin/products/${result.data.slug}`);
       }
       router.refresh();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể lưu sản phẩm.");
+      setError(error instanceof Error ? error.message : "Không thể lưu sản phẩm.");
     } finally {
       setSaving(false);
     }
@@ -230,7 +232,7 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
         </div>
       </div>
 
-      {message ? <div className={styles.notice}>{message}</div> : null}
+      <AdminMessage message={message} isError={isError} />
 
       <div className={commonStyles.workspace}>
         <div className={commonStyles.mainColumn}>

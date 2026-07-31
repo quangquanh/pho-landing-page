@@ -13,6 +13,7 @@ import FileHandler from "@tiptap/extension-file-handler";
 import styles from "./admin-shell.module.css";
 import commonStyles from "./admin-editor-controls.module.css";
 import editorStyles from "./article-editor.module.css";
+import { AdminMessage, useAdminMessage } from "./admin-helpers";
 
 type ArticleForm = {
   title: string;
@@ -90,7 +91,7 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
   const [loading, setLoading] = useState(Boolean(articleSlug));
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [message, setMessage] = useState("");
+  const { message, isError, setSuccess, setError, clear } = useAdminMessage();
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -114,9 +115,9 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
                   .setImage({ src: image.url, alt: image.altText })
                   .run();
               }
-              setMessage(`Đã chèn ${images.length} ảnh.`);
+              setSuccess(`Đã chèn ${images.length} ảnh.`);
             })
-            .catch((error: Error) => setMessage(error.message))
+            .catch((error: Error) => setError(error.message))
             .finally(() => setUploading(false));
         },
         onDrop: (currentEditor, files, pos) => {
@@ -133,9 +134,9 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
                   })),
                 )
                 .run();
-              setMessage(`Đã chèn ${images.length} ảnh.`);
+              setSuccess(`Đã chèn ${images.length} ảnh.`);
             })
-            .catch((error: Error) => setMessage(error.message))
+            .catch((error: Error) => setError(error.message))
             .finally(() => setUploading(false));
         },
       }),
@@ -173,10 +174,11 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
         editor.commands.setContent(article.content || "<p></p>");
       })
       .catch((error: Error) => {
-        if (error.name !== "AbortError") setMessage(error.message);
+        if (error.name !== "AbortError") setError(error.message);
       })
       .finally(() => setLoading(false));
     return () => controller.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [articleSlug, editor]);
 
   function updateField<K extends keyof ArticleForm>(key: K, value: ArticleForm[K]) {
@@ -191,9 +193,9 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
       for (const image of images) {
         editor.chain().focus().setImage({ src: image.url, alt: image.altText }).run();
       }
-      setMessage(`Đã chèn ${images.length} ảnh.`);
+      setSuccess(`Đã chèn ${images.length} ảnh.`);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể upload ảnh.");
+      setError(error instanceof Error ? error.message : "Không thể upload ảnh.");
     } finally {
       setUploading(false);
       if (inlineImageInput.current) inlineImageInput.current.value = "";
@@ -208,9 +210,9 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
       const image = await uploadImage(file);
       updateField("imageUrl", image.url);
       if (!form.ogImageUrl) updateField("ogImageUrl", image.url);
-      setMessage("Đã upload ảnh đại diện.");
+      setSuccess("Đã upload ảnh đại diện.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể upload ảnh.");
+      setError(error instanceof Error ? error.message : "Không thể upload ảnh.");
     } finally {
       setUploading(false);
       if (featuredImageInput.current) featuredImageInput.current.value = "";
@@ -233,7 +235,7 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
     event.preventDefault();
     if (!editor) return;
     setSaving(true);
-    setMessage("");
+    clear();
     try {
       const payload = {
         ...form,
@@ -255,13 +257,13 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
       if (!response.ok) {
         throw new Error(result?.error?.message || "Không thể lưu bài viết.");
       }
-      setMessage("Đã lưu bài viết thành công.");
+      setSuccess("Đã lưu bài viết thành công.");
       if (!articleSlug) {
         router.replace(`/admin/articles/${result.data.slug}`);
       }
       router.refresh();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể lưu bài viết.");
+      setError(error instanceof Error ? error.message : "Không thể lưu bài viết.");
     } finally {
       setSaving(false);
     }
@@ -290,7 +292,7 @@ export function ArticleEditor({ articleSlug }: { articleSlug?: string }) {
         </div>
       </div>
 
-      {message ? <div className={styles.notice}>{message}</div> : null}
+      <AdminMessage message={message} isError={isError} />
 
       <div className={commonStyles.workspace}>
         <div className={commonStyles.mainColumn}>

@@ -201,6 +201,15 @@
   font-size: 13px;
 }
 
+.noticeSuccess {
+  margin-bottom: 18px;
+  padding: 11px 14px;
+  color: var(--success);
+  background: var(--success-bg);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
 .loadingState {
   padding: 40px;
   color: var(--muted);

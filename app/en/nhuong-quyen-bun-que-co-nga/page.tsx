@@ -6,18 +6,18 @@ export const metadata: Metadata = {
   title: "Franchise Bún Quê Cô Nga | Bún Quê Cô Nga",
   description: t("en", "franchiseDescription"),
   alternates: {
-    canonical: "/en/nhuong-quyen-dau-homemade",
-    languages: { vi: "/nhuong-quyen-dau-homemade", en: "/en/nhuong-quyen-dau-homemade" },
+    canonical: "/en/nhuong-quyen-bun-que-co-nga",
+    languages: { vi: "/nhuong-quyen-bun-que-co-nga", en: "/en/nhuong-quyen-bun-que-co-nga" },
   },
   openGraph: {
     type: "website",
     title: "Franchise Bún Quê Cô Nga | Bún Quê Cô Nga",
     description: t("en", "franchiseDescription"),
-    url: "/en/nhuong-quyen-dau-homemade",
+    url: "/en/nhuong-quyen-bun-que-co-nga",
     images: [{ url: "/og-default.jpg", alt: "Bún Quê Cô Nga" }],
   },
 };
 
 export default function FranchisePageEn() {
-  return <StaticContentPage slug="nhuong-quyen-dau-homemade" locale="en" />;
+  return <StaticContentPage slug="nhuong-quyen-bun-que-co-nga" locale="en" />;
 }

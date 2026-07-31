@@ -23,7 +23,7 @@ export default function NhuongQuyenDauHomemadeContent() {
         {"className":"container"},
         h(
           "div",
-          {"className":"row"},
+          {"className":"row justify-content-center"},
           h(
             "div",
             {"className":"col-sm-8"},
@@ -36,7 +36,7 @@ export default function NhuongQuyenDauHomemadeContent() {
               ),
               h(
                 "article",
-                {"id":"post-67763","className":"post-67763 page type-page status-publish has-post-thumbnail hentry"},
+                {"id":"post-67763","className":"post-67763 page type-page status-publish hentry"},
                 h(
                   "div",
                   {"className":"wrap_title"},
@@ -65,15 +65,6 @@ export default function NhuongQuyenDauHomemadeContent() {
                       null,
                       "NHƯỢNG QUYỀN BÚN QUÊ CÔ NGA"
                     )
-                  )
-                ),
-                h(
-                  "div",
-                  {"className":"post-thumbnail"},
-                  " ",
-                  h(
-                    "img",
-                    {"width":"1800","height":"975","src":"/apps/uploads/2021/03/viber_image_2021-03-03_15-59-01.jpg","className":"attachment-post-thumbnail size-post-thumbnail wp-post-image","alt":"","decoding":"async","fetchPriority":"high","srcSet":"/apps/uploads/2021/03/viber_image_2021-03-03_15-59-01.jpg 1800w, /apps/uploads/2021/03/viber_image_2021-03-03_15-59-01-300x163.jpg 300w, /apps/uploads/2021/03/viber_image_2021-03-03_15-59-01-768x416.jpg 768w, /apps/uploads/2021/03/viber_image_2021-03-03_15-59-01-1024x555.jpg 1024w","sizes":"(max-width: 1800px) 100vw, 1800px"}
                   )
                 ),
                 h(
@@ -225,12 +216,12 @@ export default function NhuongQuyenDauHomemadeContent() {
                     h(
                       "div",
                       {"dir":"auto"},
-                      "info@dauhomemade.com"
+                      "info@bunqueconga.com"
                     ),
                     h(
                       "div",
                       {"dir":"auto"},
-                      "Hoian@dauhomemade.com"
+                      "Hoian@bunqueconga.com"
                     )
                   )
                 )
@@ -258,7 +249,7 @@ export default function NhuongQuyenDauHomemadeContent() {
                     {"className":"list-inline-item"},
                     h(
                       "a",
-                      {"className":"share-social","href":"http://www.facebook.com/sharer.php?u=/nhuong-quyen-dau-homemade/","target":"_blank"},
+                      {"className":"share-social","href":"http://www.facebook.com/sharer.php?u=/nhuong-quyen-bun-que-co-nga/","target":"_blank"},
                       h(
                         "i",
                         {"className":"fa fa-facebook","aria-hidden":"true"}
@@ -270,7 +261,7 @@ export default function NhuongQuyenDauHomemadeContent() {
                     {"className":"list-inline-item"},
                     h(
                       "a",
-                      {"className":"share-social","href":"https://twitter.com/share?url=/nhuong-quyen-dau-homemade/"},
+                      {"className":"share-social","href":"https://twitter.com/share?url=/nhuong-quyen-bun-que-co-nga/"},
                       h(
                         "i",
                         {"className":"fa fa-twitter","aria-hidden":"true"}
@@ -282,150 +273,12 @@ export default function NhuongQuyenDauHomemadeContent() {
                     {"className":"list-inline-item"},
                     h(
                       "a",
-                      {"className":"share-social","href":"https://plus.google.com/share?&hl=en&url=/nhuong-quyen-dau-homemade/"},
+                      {"className":"share-social","href":"https://plus.google.com/share?&hl=en&url=/nhuong-quyen-bun-que-co-nga/"},
                       h(
                         "i",
                         {"className":"fa fa-google-plus","aria-hidden":"true"}
                       )
                     )
-                  )
-                )
-              )
-            )
-          ),
-          h(
-            "div",
-            {"className":"col-sm-4"},
-            h(
-              "div",
-              {"className":"list_post"},
-              h(
-                "div",
-                {"className":"border_gray"},
-                h(
-                  "div",
-                  {"className":"border_line"}
-                ),
-                h(
-                  "h2",
-                  {"className":"title_red"},
-                  "Tin mới nhất"
-                ),
-                h(
-                  "div",
-                  {"className":"post_item"},
-                  h(
-                    "figure",
-                    {"className":"mark_img"},
-                    " ",
-                    h(
-                      "img",
-                      {"width":"400","height":"270","src":"/apps/uploads/2026/07/IMG_9941-400x270.jpg","className":"img-fluid zoom wp-post-image","alt":"","decoding":"async","loading":"lazy"}
-                    )
-                  ),
-                  h(
-                    "div",
-                    {"className":"date_info"},
-                    " 17 Giờ 07 Phút - 13 tháng 07 2026"
-                  ),
-                  h(
-                    "h3",
-                    {"className":"title_post title_gray"},
-                    " ",
-                    h(
-                      "a",
-                      {"href":"/dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/"},
-                      "CÔ NGA 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN"
-                    )
-                  ),
-                  h(
-                    "p",
-                    null,
-                    "NGÔI NHÀ MỚI CỦA CÔ NGA Ngôi nhà mới của Cô Nga tọa lạc trên con đường Nguyễn Trường tộ, phường Xóm…"
-                  ),
-                  " ",
-                  h(
-                    "a",
-                    {"href":"/dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon/","className":"read_more"},
-                    "ĐỌC TIẾP"
-                  )
-                ),
-                h(
-                  "div",
-                  {"className":"post_item"},
-                  h(
-                    "figure",
-                    {"className":"mark_img"},
-                    " ",
-                    h(
-                      "img",
-                      {"width":"400","height":"270","src":"/apps/uploads/2026/07/DSC03158-400x270.jpg","className":"img-fluid zoom wp-post-image","alt":"","decoding":"async","loading":"lazy"}
-                    )
-                  ),
-                  h(
-                    "div",
-                    {"className":"date_info"},
-                    " 10 Giờ 07 Phút - 11 tháng 07 2026"
-                  ),
-                  h(
-                    "h3",
-                    {"className":"title_post title_gray"},
-                    " ",
-                    h(
-                      "a",
-                      {"href":"/nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi/"},
-                      "NHÀ MỚI 42 NGUYỄN TRƯỜNG TỘ MỜI CẢ NHÀ GHÉ CHƠI"
-                    )
-                  ),
-                  h(
-                    "p",
-                    null,
-                    "​Thưa cả nhà, Sau những ngày tất bật chuẩn bị, hôm nay căn nhà mới của Cô Nga đã chính thức…"
-                  ),
-                  " ",
-                  h(
-                    "a",
-                    {"href":"/nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi/","className":"read_more"},
-                    "ĐỌC TIẾP"
-                  )
-                ),
-                h(
-                  "div",
-                  {"className":"post_item"},
-                  h(
-                    "figure",
-                    {"className":"mark_img"},
-                    " ",
-                    h(
-                      "img",
-                      {"width":"400","height":"270","src":"/apps/uploads/2026/07/Untitled-3-01-400x270.png","className":"img-fluid zoom wp-post-image","alt":"","decoding":"async","loading":"lazy"}
-                    )
-                  ),
-                  h(
-                    "div",
-                    {"className":"date_info"},
-                    " 12 Giờ 07 Phút - 01 tháng 07 2026"
-                  ),
-                  h(
-                    "h3",
-                    {"className":"title_post title_gray"},
-                    " ",
-                    h(
-                      "a",
-                      {"href":"/quay-nong-ha-noi-mon-ngon-moi-nha-dau/"},
-                      "QUẨY NÓNG HÀ NỘI – MÓN NGON MỚI NHÀ CÔ NGA"
-                    )
-                  ),
-                  h(
-                    "p",
-                    null,
-                    "Có những món ăn không chỉ để no, mà còn để nhớ. Giống như hình ảnh đôi quẩy vàng ruộm,…"
-                  ),
-                  " ",
-                  h(
-                    "a",
-                    {"href":"/quay-nong-ha-noi-mon-ngon-moi-nha-dau/","className":"read_more"},
-                    "ĐỌC TIẾP"
                   )
                 )
               )

@@ -485,7 +485,7 @@
 
 .tb-kitchen-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
@@ -494,6 +494,12 @@
   aspect-ratio: 1;
   object-fit: cover;
   border: 3px solid #7a5a36;
+  border-radius: 4px;
+}
+
+.tb-kitchen-grid img.tb-kitchen-hero {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 10;
 }
 
 @media (min-width: 768px) {

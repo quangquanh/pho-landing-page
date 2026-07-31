@@ -116,10 +116,10 @@ const trustBadges = [
 ] as const;
 
 const kitchenGallery = [
-  "/apps/uploads/2026/07/IMG_9905-300x450.jpg",
-  "/apps/uploads/2026/07/IMG_9911-300x450.jpg",
-  "/apps/uploads/2026/07/IMG_9917-300x450.jpg",
-  "/apps/uploads/2026/07/IMG_9907-300x200.jpg",
+  "/apps/uploads/2026/07/khong-gian-quan-1.jpg",
+  "/apps/uploads/2026/07/mat-tien-quan.jpg",
+  "/apps/uploads/2026/07/khai-truong-quan.jpg",
+  "/apps/uploads/2026/07/khong-gian-quan-2.jpg",
 ];
 
 const testimonials = [
@@ -229,7 +229,7 @@ export default function HomeContent({
           <div className="col-md-5 padding-5">
             <div className="tb-story-figure">
               <img
-                src="/apps/uploads/2026/07/DSC03089-768x512.jpg"
+                src="/apps/uploads/2026/07/bun-tuoi-cuoc-phieu-luu.jpg"
                 alt={t(locale, "storyTitle")}
               />
             </div>
@@ -291,8 +291,13 @@ export default function HomeContent({
           <div className="tb-kitchen">
             <div className="tb-kitchen-label">{t(locale, "kitchenLabel")}</div>
             <div className="tb-kitchen-grid">
-              {kitchenGallery.map((src) => (
-                <img key={src} src={src} alt={t(locale, "kitchenLabel")} />
+              {kitchenGallery.map((src, index) => (
+                <img
+                  key={src}
+                  className={index === 0 ? "tb-kitchen-hero" : undefined}
+                  src={src}
+                  alt={t(locale, "kitchenLabel")}
+                />
               ))}
             </div>
           </div>

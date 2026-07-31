@@ -160,7 +160,7 @@ export function ProductDetail({
   const inStock = !product.trackInventory || product.stock > 0;
   const categorySlug = product.categoryRecord?.slug;
   const categoryName =
-    product.categoryRecord?.name || product.category || "Món ngon nhà Đậu";
+    product.categoryRecord?.name || product.category || "Món ngon Bún Quê Cô Nga";
 
   return (
     <div className="page_cate_shop">

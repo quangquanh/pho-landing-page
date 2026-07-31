@@ -604,6 +604,7 @@ export function SiteFooter({ locale = "vi" }: { locale?: Locale }) {
                   },
                   h("img", {
                     src: "/apps/uploads/2019/04/dathongbao.png",
+                    alt: "Đã thông báo Bộ Công Thương",
                     className: "img-fluid",
                     style: { borderRadius: "10px", maxHeight: "60px" },
                   }),

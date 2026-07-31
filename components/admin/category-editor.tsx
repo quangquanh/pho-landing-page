@@ -4,17 +4,17 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import styles from "./admin-shell.module.css";
-import { text, useAdminFetch } from "./admin-helpers";
+import { AdminMessage, text, useAdminFetch, useAdminMessage } from "./admin-helpers";
 
 export function CategoryEditor() {
   const router = useRouter();
   const adminFetch = useAdminFetch();
-  const [message, setMessage] = useState("");
+  const { message, isError, setError, clear } = useAdminMessage();
   const [saving, setSaving] = useState(false);
 
   const create = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setMessage("");
+    clear();
     setSaving(true);
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -28,7 +28,7 @@ export function CategoryEditor() {
       });
       router.push("/admin/categories");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể tạo danh mục.");
+      setError(error instanceof Error ? error.message : "Không thể tạo danh mục.");
     } finally {
       setSaving(false);
     }
@@ -40,7 +40,7 @@ export function CategoryEditor() {
         <h2>Thêm danh mục</h2>
         <Link className={styles.buttonGhost} href="/admin/categories">← Danh sách danh mục</Link>
       </div>
-      {message ? <div className={styles.notice}>{message}</div> : null}
+      <AdminMessage message={message} isError={isError} />
       <section className={styles.panel}>
         <form className={styles.formRow} onSubmit={(event) => void create(event)}>
           <input className={styles.control} name="name" placeholder="Tên danh mục" required />

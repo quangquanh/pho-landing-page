@@ -1,6 +1,37 @@
 "use client";
 
+import { useState } from "react";
 import styles from "./admin-shell.module.css";
+
+/**
+ * Thông báo dùng chung cho các form/list trong admin — tách rõ thành công
+ * (xanh) và lỗi (đỏ) thay vì luôn hiển thị cùng một màu.
+ */
+export function useAdminMessage() {
+  const [message, setMessageText] = useState("");
+  const [isError, setIsError] = useState(false);
+
+  return {
+    message,
+    isError,
+    setSuccess(text: string) {
+      setMessageText(text);
+      setIsError(false);
+    },
+    setError(text: string) {
+      setMessageText(text);
+      setIsError(true);
+    },
+    clear() {
+      setMessageText("");
+    },
+  };
+}
+
+export function AdminMessage({ message, isError }: { message: string; isError: boolean }) {
+  if (!message) return null;
+  return <div className={isError ? styles.notice : styles.noticeSuccess}>{message}</div>;
+}
 
 export function text(value: unknown) {
   return typeof value === "string" ? value : "";

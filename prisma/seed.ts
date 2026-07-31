@@ -78,7 +78,7 @@ const primaryNavigation = [
   ["Menu", "/menu/"],
   ["Tin tức – sự kiện", "/tin-tuc/"],
   ["Hệ thống cửa hàng", "/cua-hang/"],
-  ["NHƯỢNG QUYỀN BÚN QUÊ CÔ NGA", "/nhuong-quyen-dau-homemade/"],
+  ["NHƯỢNG QUYỀN BÚN QUÊ CÔ NGA", "/nhuong-quyen-bun-que-co-nga/"],
 ] as const;
 
 const footerNavigation = [
@@ -93,7 +93,7 @@ const siteSettings = {
   company_name: "CÔNG TY TRÁCH NHIỆM HỮU HẠN BÚN QUÊ CÔ NGA",
   company_address: "Lô 006, Chung cư Bàu Cát 1, đường Bàu Cát 6, phường Tân Bình, TP.HCM",
   company_phone: "0945753168",
-  company_email: "info@dauhomemade.com",
+  company_email: "info@bunqueconga.com",
   company_tax_code: "0314520024",
   facebook_url: "https://www.facebook.com/BunDauMamTomDauHomemade",
   youtube_url: "https://www.youtube.com/channel/UCkWJsDes9HksyaD65sKZbOw/featured",
@@ -293,22 +293,35 @@ async function main() {
     },
   });
 
-  const adminEmail = process.env.ADMIN_SEED_EMAIL ?? "admin@dauhomemade.local";
+  const adminEmail = process.env.ADMIN_SEED_EMAIL ?? "admin@bunqueconga.com";
+  const legacyAdminEmail = "admin@dauhomemade.local";
   const adminPasswordHash = await hashPassword(
-    process.env.ADMIN_SEED_PASSWORD ?? "DauAdmin123!",
+    process.env.ADMIN_SEED_PASSWORD ?? "Admin123!",
   );
-  await prisma.user.upsert({
-    where: { email: adminEmail },
-    update: { role: "admin", active: true },
-    create: {
-      email: adminEmail,
-      passwordHash: adminPasswordHash,
-      fullName: "Quản trị viên",
-      phone: "",
-      role: "admin",
-      active: true,
-    },
-  });
+  const [legacyAdmin, existingNewAdmin] = await Promise.all([
+    prisma.user.findUnique({ where: { email: legacyAdminEmail } }),
+    prisma.user.findUnique({ where: { email: adminEmail } }),
+  ]);
+  if (legacyAdmin && !existingNewAdmin && legacyAdmin.email !== adminEmail) {
+    // Đổi tên tài khoản admin cũ sang email mới, giữ nguyên mật khẩu hiện có.
+    await prisma.user.update({
+      where: { id: legacyAdmin.id },
+      data: { email: adminEmail, role: "admin", active: true },
+    });
+  } else {
+    await prisma.user.upsert({
+      where: { email: adminEmail },
+      update: { role: "admin", active: true, passwordHash: adminPasswordHash },
+      create: {
+        email: adminEmail,
+        passwordHash: adminPasswordHash,
+        fullName: "Quản trị viên",
+        phone: "",
+        role: "admin",
+        active: true,
+      },
+    });
+  }
 
   // Dọn thực đơn "bún đậu" cũ trước khi nạp thực đơn thật ở trên.
   await prisma.cartItem.deleteMany({
