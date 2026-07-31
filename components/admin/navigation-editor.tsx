@@ -4,17 +4,17 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import styles from "./admin-shell.module.css";
-import { text, useAdminFetch } from "./admin-helpers";
+import { AdminMessage, text, useAdminFetch, useAdminMessage } from "./admin-helpers";
 
 export function NavigationEditor() {
   const router = useRouter();
   const adminFetch = useAdminFetch();
-  const [message, setMessage] = useState("");
+  const { message, isError, setError, clear } = useAdminMessage();
   const [saving, setSaving] = useState(false);
 
   const create = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setMessage("");
+    clear();
     setSaving(true);
     const data = new FormData(event.currentTarget);
     try {
@@ -28,7 +28,7 @@ export function NavigationEditor() {
       });
       router.push("/admin/navigation");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể thêm mục menu.");
+      setError(error instanceof Error ? error.message : "Không thể thêm mục menu.");
     } finally {
       setSaving(false);
     }
@@ -40,7 +40,7 @@ export function NavigationEditor() {
         <h2>Thêm mục menu</h2>
         <Link className={styles.buttonGhost} href="/admin/navigation">← Danh sách menu</Link>
       </div>
-      {message ? <div className={styles.notice}>{message}</div> : null}
+      <AdminMessage message={message} isError={isError} />
       <section className={styles.panel}>
         <form className={styles.formRow} onSubmit={(event) => void create(event)}>
           <input className={styles.control} name="label" placeholder="Nhãn menu" required />

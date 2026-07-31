@@ -56,12 +56,10 @@ export const ModelName = {
   Article: 'Article',
   Media: 'Media',
   Reservation: 'Reservation',
-  PuppetBooking: 'PuppetBooking',
   Cart: 'Cart',
   CartItem: 'CartItem',
   Order: 'Order',
   OrderItem: 'OrderItem',
-  JobPosting: 'JobPosting',
   User: 'User',
   CustomerSession: 'CustomerSession',
   PasswordResetToken: 'PasswordResetToken',
@@ -180,21 +178,6 @@ export const ReservationScalarFieldEnum = {
 export type ReservationScalarFieldEnum = (typeof ReservationScalarFieldEnum)[keyof typeof ReservationScalarFieldEnum]
 
 
-export const PuppetBookingScalarFieldEnum = {
-  id: 'id',
-  fullName: 'fullName',
-  phone: 'phone',
-  branch: 'branch',
-  guestCount: 'guestCount',
-  visitDate: 'visitDate',
-  status: 'status',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PuppetBookingScalarFieldEnum = (typeof PuppetBookingScalarFieldEnum)[keyof typeof PuppetBookingScalarFieldEnum]
-
-
 export const CartScalarFieldEnum = {
   id: 'id',
   token: 'token',
@@ -253,25 +236,6 @@ export const OrderItemScalarFieldEnum = {
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
-
-
-export const JobPostingScalarFieldEnum = {
-  id: 'id',
-  slug: 'slug',
-  title: 'title',
-  description: 'description',
-  content: 'content',
-  location: 'location',
-  department: 'department',
-  employmentType: 'employmentType',
-  imageUrl: 'imageUrl',
-  published: 'published',
-  closesAt: 'closesAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type JobPostingScalarFieldEnum = (typeof JobPostingScalarFieldEnum)[keyof typeof JobPostingScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {

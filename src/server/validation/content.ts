@@ -64,23 +64,6 @@ export const articleInputSchema = z
 
 export const articlePatchSchema = articleInputSchema.partial().strict();
 
-export const jobInputSchema = z
-  .object({
-    slug: z.string().trim().min(1).max(160).optional(),
-    title: z.string().trim().min(1).max(300),
-    description: z.string().trim().max(4000).default(""),
-    content: z.string().max(200_000).default(""),
-    location: z.string().trim().max(240).default(""),
-    department: z.string().trim().max(160).default(""),
-    employmentType: z.string().trim().max(80).default("full-time"),
-    imageUrl: localOrRemoteUrl.default(""),
-    published: z.boolean().default(true),
-    closesAt: z.string().datetime({ offset: true }).nullable().default(null),
-  })
-  .strict();
-
-export const jobPatchSchema = jobInputSchema.partial().strict();
-
 export const reservationInputSchema = z
   .object({
     fullName: z.string().trim().min(2).max(160),
@@ -104,34 +87,6 @@ export const reservationStatusSchema = z
   .object({
     status: reservationStatusValueSchema,
   })
-  .strict();
-
-export const puppetBookingInputSchema = z
-  .object({
-    fullName: z.string().trim().min(2).max(160),
-    phone: z.string().trim().min(8).max(30),
-    branch: z.string().trim().min(2).max(240),
-    guestCount: z.number().int().min(1).max(100),
-    visitDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  })
-  .strict()
-  .refine(
-    (input) => new Date(`${input.visitDate}T00:00:00`).getDay() === 6,
-    {
-      message: "Múa rối nước chỉ biểu diễn vào tối thứ Bảy hàng tuần.",
-      path: ["visitDate"],
-    },
-  );
-
-export const bookingStatusValueSchema = z.enum([
-  "pending",
-  "confirmed",
-  "cancelled",
-  "completed",
-]);
-
-export const bookingStatusSchema = z
-  .object({ status: bookingStatusValueSchema })
   .strict();
 
 export const cartItemInputSchema = z

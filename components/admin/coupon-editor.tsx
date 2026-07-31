@@ -4,17 +4,17 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import styles from "./admin-shell.module.css";
-import { text, useAdminFetch } from "./admin-helpers";
+import { AdminMessage, text, useAdminFetch, useAdminMessage } from "./admin-helpers";
 
 export function CouponEditor() {
   const router = useRouter();
   const adminFetch = useAdminFetch();
-  const [message, setMessage] = useState("");
+  const { message, isError, setError, clear } = useAdminMessage();
   const [saving, setSaving] = useState(false);
 
   const create = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setMessage("");
+    clear();
     setSaving(true);
     const data = new FormData(event.currentTarget);
     try {
@@ -35,7 +35,7 @@ export function CouponEditor() {
       });
       router.push("/admin/coupons");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể tạo mã giảm giá.");
+      setError(error instanceof Error ? error.message : "Không thể tạo mã giảm giá.");
     } finally {
       setSaving(false);
     }
@@ -47,7 +47,7 @@ export function CouponEditor() {
         <h2>Tạo mã giảm giá</h2>
         <Link className={styles.buttonGhost} href="/admin/coupons">← Danh sách mã giảm giá</Link>
       </div>
-      {message ? <div className={styles.notice}>{message}</div> : null}
+      <AdminMessage message={message} isError={isError} />
       <section className={styles.panel}>
         <form className={styles.form} onSubmit={(event) => void create(event)}>
           <div className={styles.formRow}>

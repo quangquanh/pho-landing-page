@@ -402,12 +402,10 @@ export const ModelName = {
   Article: 'Article',
   Media: 'Media',
   Reservation: 'Reservation',
-  PuppetBooking: 'PuppetBooking',
   Cart: 'Cart',
   CartItem: 'CartItem',
   Order: 'Order',
   OrderItem: 'OrderItem',
-  JobPosting: 'JobPosting',
   User: 'User',
   CustomerSession: 'CustomerSession',
   PasswordResetToken: 'PasswordResetToken',
@@ -430,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "product" | "productCategory" | "article" | "media" | "reservation" | "puppetBooking" | "cart" | "cartItem" | "order" | "orderItem" | "jobPosting" | "user" | "customerSession" | "passwordResetToken" | "branch" | "coupon" | "navigationItem" | "siteSetting"
+    modelProps: "product" | "productCategory" | "article" | "media" | "reservation" | "cart" | "cartItem" | "order" | "orderItem" | "user" | "customerSession" | "passwordResetToken" | "branch" | "coupon" | "navigationItem" | "siteSetting"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -804,80 +802,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    PuppetBooking: {
-      payload: Prisma.$PuppetBookingPayload<ExtArgs>
-      fields: Prisma.PuppetBookingFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.PuppetBookingFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuppetBookingPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.PuppetBookingFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuppetBookingPayload>
-        }
-        findFirst: {
-          args: Prisma.PuppetBookingFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuppetBookingPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.PuppetBookingFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuppetBookingPayload>
-        }
-        findMany: {
-          args: Prisma.PuppetBookingFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuppetBookingPayload>[]
-        }
-        create: {
-          args: Prisma.PuppetBookingCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuppetBookingPayload>
-        }
-        createMany: {
-          args: Prisma.PuppetBookingCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.PuppetBookingCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuppetBookingPayload>[]
-        }
-        delete: {
-          args: Prisma.PuppetBookingDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuppetBookingPayload>
-        }
-        update: {
-          args: Prisma.PuppetBookingUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuppetBookingPayload>
-        }
-        deleteMany: {
-          args: Prisma.PuppetBookingDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.PuppetBookingUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.PuppetBookingUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuppetBookingPayload>[]
-        }
-        upsert: {
-          args: Prisma.PuppetBookingUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PuppetBookingPayload>
-        }
-        aggregate: {
-          args: Prisma.PuppetBookingAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregatePuppetBooking>
-        }
-        groupBy: {
-          args: Prisma.PuppetBookingGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PuppetBookingGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.PuppetBookingCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PuppetBookingCountAggregateOutputType> | number
-        }
-      }
-    }
     Cart: {
       payload: Prisma.$CartPayload<ExtArgs>
       fields: Prisma.CartFieldRefs
@@ -1171,80 +1095,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.OrderItemCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.OrderItemCountAggregateOutputType> | number
-        }
-      }
-    }
-    JobPosting: {
-      payload: Prisma.$JobPostingPayload<ExtArgs>
-      fields: Prisma.JobPostingFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.JobPostingFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostingPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.JobPostingFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostingPayload>
-        }
-        findFirst: {
-          args: Prisma.JobPostingFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostingPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.JobPostingFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostingPayload>
-        }
-        findMany: {
-          args: Prisma.JobPostingFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostingPayload>[]
-        }
-        create: {
-          args: Prisma.JobPostingCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostingPayload>
-        }
-        createMany: {
-          args: Prisma.JobPostingCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.JobPostingCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostingPayload>[]
-        }
-        delete: {
-          args: Prisma.JobPostingDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostingPayload>
-        }
-        update: {
-          args: Prisma.JobPostingUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostingPayload>
-        }
-        deleteMany: {
-          args: Prisma.JobPostingDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.JobPostingUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.JobPostingUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostingPayload>[]
-        }
-        upsert: {
-          args: Prisma.JobPostingUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPostingPayload>
-        }
-        aggregate: {
-          args: Prisma.JobPostingAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateJobPosting>
-        }
-        groupBy: {
-          args: Prisma.JobPostingGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.JobPostingGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.JobPostingCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.JobPostingCountAggregateOutputType> | number
         }
       }
     }
@@ -1898,21 +1748,6 @@ export const ReservationScalarFieldEnum = {
 export type ReservationScalarFieldEnum = (typeof ReservationScalarFieldEnum)[keyof typeof ReservationScalarFieldEnum]
 
 
-export const PuppetBookingScalarFieldEnum = {
-  id: 'id',
-  fullName: 'fullName',
-  phone: 'phone',
-  branch: 'branch',
-  guestCount: 'guestCount',
-  visitDate: 'visitDate',
-  status: 'status',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PuppetBookingScalarFieldEnum = (typeof PuppetBookingScalarFieldEnum)[keyof typeof PuppetBookingScalarFieldEnum]
-
-
 export const CartScalarFieldEnum = {
   id: 'id',
   token: 'token',
@@ -1971,25 +1806,6 @@ export const OrderItemScalarFieldEnum = {
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
-
-
-export const JobPostingScalarFieldEnum = {
-  id: 'id',
-  slug: 'slug',
-  title: 'title',
-  description: 'description',
-  content: 'content',
-  location: 'location',
-  department: 'department',
-  employmentType: 'employmentType',
-  imageUrl: 'imageUrl',
-  published: 'published',
-  closesAt: 'closesAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type JobPostingScalarFieldEnum = (typeof JobPostingScalarFieldEnum)[keyof typeof JobPostingScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -2224,20 +2040,6 @@ export type ListEnumReservationStatusFieldRefInput<$PrismaModel> = FieldRefInput
 
 
 /**
- * Reference to a field of type 'BookingStatus'
- */
-export type EnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingStatus'>
-    
-
-
-/**
- * Reference to a field of type 'BookingStatus[]'
- */
-export type ListEnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingStatus[]'>
-    
-
-
-/**
  * Reference to a field of type 'OrderStatus'
  */
 export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
@@ -2434,12 +2236,10 @@ export type GlobalOmitConfig = {
   article?: Prisma.ArticleOmit
   media?: Prisma.MediaOmit
   reservation?: Prisma.ReservationOmit
-  puppetBooking?: Prisma.PuppetBookingOmit
   cart?: Prisma.CartOmit
   cartItem?: Prisma.CartItemOmit
   order?: Prisma.OrderOmit
   orderItem?: Prisma.OrderItemOmit
-  jobPosting?: Prisma.JobPostingOmit
   user?: Prisma.UserOmit
   customerSession?: Prisma.CustomerSessionOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit

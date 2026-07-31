@@ -101,20 +101,6 @@ model Reservation {
   @@index([branchId, reservationDate, reservationTime])
 }
 
-model PuppetBooking {
-  id         Int           @id @default(autoincrement())
-  fullName   String
-  phone      String
-  branch     String
-  guestCount Int
-  visitDate  String
-  status     BookingStatus @default(pending)
-  createdAt  DateTime      @default(now())
-  updatedAt  DateTime      @updatedAt
-
-  @@index([visitDate, status])
-}
-
 model Cart {
   id        Int        @id @default(autoincrement())
   token     String     @unique
@@ -178,24 +164,6 @@ model OrderItem {
   product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
 
   @@index([orderId])
-}
-
-model JobPosting {
-  id             Int       @id @default(autoincrement())
-  slug           String    @unique
-  title          String
-  description    String    @default("")
-  content        String    @default("")
-  location       String    @default("")
-  department     String    @default("")
-  employmentType String    @default("full-time")
-  imageUrl       String    @default("")
-  published      Boolean   @default(true)
-  closesAt       DateTime?
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
-
-  @@index([published, createdAt])
 }
 
 model User {
@@ -309,13 +277,6 @@ model SiteSetting {
 }
 
 enum ReservationStatus {
-  pending
-  confirmed
-  cancelled
-  completed
-}
-
-enum BookingStatus {
   pending
   confirmed
   cancelled

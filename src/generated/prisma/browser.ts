@@ -43,11 +43,6 @@ export type Media = Prisma.MediaModel
  */
 export type Reservation = Prisma.ReservationModel
 /**
- * Model PuppetBooking
- * 
- */
-export type PuppetBooking = Prisma.PuppetBookingModel
-/**
  * Model Cart
  * 
  */
@@ -67,11 +62,6 @@ export type Order = Prisma.OrderModel
  * 
  */
 export type OrderItem = Prisma.OrderItemModel
-/**
- * Model JobPosting
- * 
- */
-export type JobPosting = Prisma.JobPostingModel
 /**
  * Model User
  * 

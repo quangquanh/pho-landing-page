@@ -21,7 +21,8 @@ export async function GET(request: Request) {
     const pagination = parsePagination(url.searchParams);
     const rawStatus = url.searchParams.get("status")?.trim() || undefined;
     const status = rawStatus ? orderStatusValueSchema.parse(rawStatus) : undefined;
-    const result = await listOrders(pagination.limit, pagination.offset, status);
+    const query = url.searchParams.get("q")?.trim() || undefined;
+    const result = await listOrders(pagination.limit, pagination.offset, status, query);
     return Response.json({
       data: result.items,
       meta: {

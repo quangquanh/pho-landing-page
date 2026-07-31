@@ -3,42 +3,35 @@ import SitePage from "@/components/site/site-page";
 import { HomeContent } from "@/src/generated/content";
 import { listArticles } from "@/src/server/repositories/articles";
 import { listProducts } from "@/src/server/repositories/products";
+import { t } from "@/src/i18n/dictionary";
 
 export const metadata: Metadata = {
-  alternates: { languages: { vi: "/", en: "/en" } },
+  description: t("vi", "homeDescription"),
+  alternates: { canonical: "/", languages: { vi: "/", en: "/en" } },
+  openGraph: {
+    type: "website",
+    title: "Bún Quê Cô Nga",
+    description: t("vi", "homeDescription"),
+    url: "/",
+    images: [{ url: "/og-default.jpg", alt: "Bún Quê Cô Nga" }],
+  },
 };
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const [
-    { items: configuredFeaturedProducts },
-    { items: latestProducts },
-    { items: latestArticles },
-  ] =
+  const [{ items: allProducts }, { items: hotProducts }, { items: latestArticles }] =
     await Promise.all([
-      listProducts({
-        limit: 3,
-        offset: 0,
-        published: true,
-        featured: true,
-      }),
-      listProducts({ limit: 3, offset: 0, published: true }),
-      listArticles({ limit: 3, offset: 0, published: true }),
+      // "Đặc sản miền Trung" hiển thị nguyên thực đơn, theo đúng thứ tự menu.
+      listProducts({ limit: 50, offset: 0, published: true }),
+      listProducts({ limit: 3, offset: 0, published: true, featured: true }),
+      listArticles({ limit: 4, offset: 0, published: true }),
     ]);
-  const featuredProducts = [
-    ...configuredFeaturedProducts,
-    ...latestProducts.filter(
-      (product) =>
-        !configuredFeaturedProducts.some(
-          (featured) => featured.id === product.id,
-        ),
-    ),
-  ].slice(0, 3);
 
   return (
     <SitePage>
       <HomeContent
-        featuredProducts={featuredProducts}
+        featuredProducts={allProducts}
+        hotProducts={hotProducts}
         latestArticles={latestArticles}
       />
     </SitePage>

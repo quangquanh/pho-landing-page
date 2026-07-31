@@ -3,10 +3,8 @@
 import { useEffect } from "react";
 import {
   ClientApiError,
-  createPuppetBooking,
   createReservation,
   getReservationAvailability,
-  type PuppetBookingInput,
   type ReservationInput,
 } from "@/src/client/api";
 import { showToast } from "./toast";
@@ -62,26 +60,6 @@ function reservationFromForm(form: HTMLFormElement): ReservationInput {
     reservationTime,
     note: formValue(form, "note"),
   };
-}
-
-function puppetBookingFromForm(form: HTMLFormElement): PuppetBookingInput {
-  const fullName = formValue(form, "name_customer");
-  const phone = formValue(form, "phone_number");
-  const branch = formValue(form, "branch");
-  const guestCount = Number.parseInt(formValue(form, "person_num"), 10);
-  const visitDate = formValue(form, "date_info");
-
-  if (fullName.length < 2) throw new Error("Vui lòng nhập họ và tên.");
-  if (phone.length < 8) throw new Error("Vui lòng nhập số điện thoại hợp lệ.");
-  if (!branch) throw new Error("Vui lòng chọn chi nhánh.");
-  if (!Number.isInteger(guestCount) || guestCount < 1) {
-    throw new Error("Vui lòng chọn số lượng khách.");
-  }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(visitDate)) {
-    throw new Error("Vui lòng chọn ngày xem múa rối.");
-  }
-
-  return { fullName, phone, branch, guestCount, visitDate };
 }
 
 function setFormState(form: HTMLFormElement, state: FormState, message = "") {
@@ -170,20 +148,14 @@ export function useReservationForms() {
 
         try {
           setFormState(form, "submitting");
-          const result = isTableReservation
-            ? await createReservation(reservationFromForm(form))
-            : await createPuppetBooking(puppetBookingFromForm(form));
+          const result = await createReservation(reservationFromForm(form));
           setFormState(
             form,
             "sent",
-            `${isTableReservation ? "Đặt bàn" : "Đăng ký múa rối"} thành công. Mã yêu cầu của bạn là #${result.data.id}.`,
+            `Đặt bàn thành công. Mã yêu cầu của bạn là #${result.data.id}.`,
           );
           form.reset();
-          showToast(
-            isTableReservation
-              ? "Đã gửi yêu cầu đặt bàn thành công."
-              : "Đã gửi đăng ký xem múa rối thành công.",
-          );
+          showToast("Đã gửi yêu cầu đặt bàn thành công.");
         } catch (error) {
           const isValidationError =
             error instanceof Error && !(error instanceof ClientApiError);

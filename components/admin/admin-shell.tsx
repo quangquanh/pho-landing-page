@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import styles from "./admin-shell.module.css";
+import { useAdminOverflowFix } from "./use-admin-overflow-fix";
 
 type NavItem = { href: string; label: string };
 type NavGroup = { title: string; items: NavItem[] };
@@ -15,7 +16,6 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/admin/orders", label: "Đơn hàng" },
       { href: "/admin/reservations", label: "Đặt bàn" },
-      { href: "/admin/puppet-bookings", label: "Đăng ký múa rối" },
     ],
   },
   {
@@ -30,7 +30,6 @@ const NAV_GROUPS: NavGroup[] = [
     title: "Nội dung",
     items: [
       { href: "/admin/articles", label: "Bài viết" },
-      { href: "/admin/jobs", label: "Tuyển dụng" },
       { href: "/admin/media", label: "Thư viện ảnh" },
     ],
   },
@@ -58,6 +57,7 @@ export function AdminShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  useAdminOverflowFix();
 
   const logout = async () => {
     await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
@@ -69,7 +69,8 @@ export function AdminShell({
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
         <div className={styles.brand}>
-          <span className={styles.seal}>Đ</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={styles.seal} src="/apps/uploads/2018/09/logo.png" alt="Bún Quê Cô Nga" />
           <div>
             <h1>Bún Quê Cô Nga</h1>
             <p>Bảng quản trị</p>

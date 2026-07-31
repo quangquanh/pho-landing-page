@@ -1,10 +1,26 @@
 // File được tạo tự động từ snapshot bằng npm run generate:tsx.
+// SiteHeader đã được viết lại tay theo bản thiết kế "Thời báo Bún Quê Cô Nga"
+// (mẫu Design11) nên không còn khớp 1-1 với snapshot gốc; generate:tsx sẽ
+// ghi đè phần này nếu chạy lại — xem README trước khi chạy lại script đó.
 import {
   createElement,
   Fragment,
   type ElementType,
   type ReactNode,
 } from "react";
+import Link from "next/link";
+import LanguageSwitcher from "@/components/site/language-switcher";
+import {
+  IconCalendar,
+  IconClock,
+  IconHat,
+  IconNote,
+  IconPhone,
+  IconPin,
+  IconUser,
+  IconUsers,
+} from "@/components/site/thoi-bao-icons";
+import { t, type Locale } from "@/src/i18n/dictionary";
 
 const h = (
   type: ElementType,
@@ -12,223 +28,96 @@ const h = (
   ...children: ReactNode[]
 ) => createElement(type, props, ...children);
 
-export function SiteHeader() {
-  return h(
-    "header",
-    { id: "header_site" },
-    h(
-      "div",
-      { className: "container" },
-      h(
-        "div",
-        { className: "row" },
-        h(
-          "div",
-          { className: "col-md-2 col-4" },
-          " ",
-          h(
-            "a",
-            { href: "/" },
-            h(
-              "figure",
-              null,
-              " ",
-              h("img", {
-                src: "/apps/uploads/2018/09/logo.png",
-                className: "img-fluid",
-                alt: "",
-              }),
-            ),
-            " ",
-          ),
-          h(
-            "div",
-            { className: "menu_site" },
-            " ",
-            h("img", {
-              src: "/apps/themes/bundau/img/icon_menu.png",
-              className: "img-fluid",
-              alt: "",
-            }),
-            " ",
-            h("span", null, "Menu"),
-            h(
-              "div",
-              { className: "nav_primary" },
-              h(
-                "ul",
-                { id: "menu-menu-chinh", className: "list-unstyled" },
-                h(
-                  "li",
-                  {
-                    id: "menu-item-267",
-                    className:
-                      "menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-6 current_page_item menu-item-267",
-                  },
-                  h("a", { href: "/", "aria-current": "page" }, "Trang chủ"),
-                ),
-                h(
-                  "li",
-                  {
-                    id: "menu-item-262",
-                    className:
-                      "menu-item menu-item-type-post_type menu-item-object-page menu-item-262",
-                  },
-                  h("a", { href: "/menu/" }, "Menu"),
-                ),
-                h(
-                  "li",
-                  {
-                    id: "menu-item-263",
-                    className:
-                      "menu-item menu-item-type-post_type menu-item-object-page menu-item-263",
-                  },
-                  h("a", { href: "/mua-roi-nuoc/" }, "Múa rối nước"),
-                ),
-                h(
-                  "li",
-                  {
-                    id: "menu-item-266",
-                    className:
-                      "menu-item menu-item-type-post_type menu-item-object-page menu-item-266",
-                  },
-                  h("a", { href: "/tin-tuc/" }, "Tin tức – sự kiện"),
-                ),
-                h(
-                  "li",
-                  {
-                    id: "menu-item-264",
-                    className:
-                      "menu-item menu-item-type-post_type menu-item-object-page menu-item-264",
-                  },
-                  h("a", { href: "/tuyen-dung/" }, "Tuyển dụng"),
-                ),
-                h(
-                  "li",
-                  {
-                    id: "menu-item-265",
-                    className:
-                      "menu-item menu-item-type-post_type menu-item-object-page menu-item-265",
-                  },
-                  h("a", { href: "/cua-hang/" }, "Hệ thống cửa hàng"),
-                ),
-                h(
-                  "li",
-                  {
-                    id: "menu-item-67765",
-                    className:
-                      "menu-item menu-item-type-post_type menu-item-object-page menu-item-67765",
-                  },
-                  h(
-                    "a",
-                    { href: "/nhuong-quyen-dau-homemade/" },
-                    "NHƯỢNG QUYỀN BÚN QUÊ CÔ NGA",
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-        h(
-          "div",
-          { className: "col-md-7 col-8" },
-          h(
-            "div",
-            { className: "pull-right header_time d-none d-md-block" },
-            " NGÀY ",
-            h("span", null, "BÚN"),
-            " THÁNG ",
-            h("span", null, "ĐẬU"),
-            " NĂM ",
-            h("span", null, "MẮM TÔM"),
-          ),
-          h("div", { className: "title_line_top" }, " THỜI BÁO"),
-          h("div", { className: "text-center title_site_head" }, " BÚN  ĐẬU"),
-          h(
-            "div",
-            { className: "slogan_site text-center" },
-            " TÂN THỜI - MÁT MẺ - TIỆN NGHI",
-          ),
-          h(
-            "div",
-            { className: "special text-center d-block d-md-none" },
-            " SỐ ĐẶC - BIỆT, DUY NHẤT CHỈ CÓ TẠI CÔ NGA",
-          ),
-        ),
-        h(
-          "div",
-          { className: "col-md-3 d-none d-md-block" },
-          h(
-            "div",
-            { className: "site_info text-center" },
-            h("div", { className: "title_gray" }, " Trụ sở"),
-            h(
-              "div",
-              { className: "sub_title" },
-              " BÚN QUÊ CÔ NGA ",
-              h("br", null),
-              " BÚN ĐẬU MẮM TÔM & MORE",
-            ),
-            " ",
-            h("span", { "data-aos": "fade-righr" }, "******"),
-            h(
-              "div",
-              { className: "address_head_site" },
-              " ",
-              h("span", null, "Địa chỉ:"),
-              " 91 Xuân Thuỷ, phường Thảo Điền, quận 2, TP. Hồ Chí Minh",
-            ),
-            " ",
-            h("span", null, "******"),
-            h(
-              "div",
-              { className: "phone_head_site" },
-              " ",
-              h("span", null, "Điện thoại:"),
-              " 0938088284",
-            ),
-            " ",
-            h("span", null, "******"),
-            h(
-              "div",
-              { className: "email_head_site" },
-              " ",
-              h("span", null, "Email:"),
-              " info@dauhomemade.com",
-            ),
-          ),
-        ),
-        h("div", { className: "col-md-2" }),
-        h(
-          "div",
-          { className: "col-md-7" },
-          h(
-            "div",
-            { className: "special text-center d-none d-md-block" },
-            " SỐ ĐẶC - BIỆT, DUY NHẤT CHỈ CÓ TẠI CÔ NGA",
-          ),
-        ),
-        h(
-          "div",
-          { className: "col-md-3 text-center" },
-          h(
-            "ul",
-            { className: "language_box" },
-            h(
-              "li",
-              { className: "current-lang" },
-              h("a", { href: "/" }, "Tiếng Việt"),
-            ),
-            h("li", { className: "" }, h("a", { href: "/en" }, "English")),
-          ),
-        ),
-      ),
-    ),
-    "   ",
+function withLocale(locale: Locale, path: string) {
+  if (locale === "vi") return path;
+  return path === "/" ? "/en" : `/en${path}`;
+}
+
+function primaryNavLinks(locale: Locale) {
+  return [
+    ["/", t(locale, "navHome")],
+    ["/menu/", t(locale, "navMenu")],
+    ["/tin-tuc/", t(locale, "navNews")],
+    ["/cua-hang/", t(locale, "navContact")],
+  ] as const;
+}
+
+export function SiteHeader({ locale = "vi" }: { locale?: Locale }) {
+  return (
+    <header id="header_site">
+      <div className="container">
+        <div className="tb-topbar">
+          <div className="tb-topbar-issue">SỐ 001/2026</div>
+          <div className="tb-topbar-date">{t(locale, "issueDate")}</div>
+          <LanguageSwitcher locale={locale} />
+        </div>
+
+        <div className="row align-items-center">
+          <div className="col-md-8">
+            <div className="tb-logo-row">
+              <Link href={withLocale(locale, "/")}>
+                <img src="/apps/uploads/2018/09/logo.png" alt="Bún Quê Cô Nga" />
+              </Link>
+              <div>
+                <div className="title_line_top" style={{ fontSize: 18 }}>
+                  {" "}
+                  {t(locale, "thoiBao")}
+                </div>
+                <div className="tb-logo-title">BÚN QUÊ CÔ NGA</div>
+              </div>
+            </div>
+          </div>
+          <div className="col-md-4">
+            <div className="tb-office">
+              <div className="tb-office-label">{t(locale, "officeLabel")}</div>
+              <div>
+                <span>{t(locale, "addressLabel")}</span> {t(locale, "officeAddress")}
+              </div>
+              <div>
+                <span>{t(locale, "phoneLabel")}</span> 0945.753.168
+              </div>
+              <div>
+                <span>{t(locale, "hoursLabel")}</span> {t(locale, "hoursValue")}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav className="tb-navbar">
+          <ul>
+            {primaryNavLinks(locale).map(([href, label]) => (
+              <li key={href}>
+                <Link href={withLocale(locale, href)}>{label}</Link>
+              </li>
+            ))}
+          </ul>
+          <div className="tb-navbar-actions">
+            <Link className="tb-cart-link" href={withLocale(locale, "/gio-hang")}>
+              <span aria-hidden="true">🧺</span>
+              <span className="number_item">0</span>
+              {t(locale, "cartLabel")}
+            </Link>
+            <button
+              type="button"
+              className="tb-book-btn"
+              data-toggle="modal"
+              data-target="#order_form"
+            >
+              {t(locale, "bookBtn")}
+            </button>
+          </div>
+        </nav>
+
+        <div className="slogan_site text-center">
+          {" "}
+          {t(locale, "tagline")}
+        </div>
+      </div>
+    </header>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ locale = "vi" }: { locale?: Locale }) {
   return h(
     "footer",
     { id: "footer_site" },
@@ -240,8 +129,13 @@ export function SiteFooter() {
         { className: "box_follow" },
         h(
           "div",
+          { className: "tb-follow-kicker" },
+          h(IconHat, { size: 26 }),
+        ),
+        h(
+          "div",
           { className: "title_red text-center" },
-          h("span", null, "ĐẶT BÀN NGAY"),
+          h("span", null, t(locale, "reserveKicker")),
         ),
         h(
           "div",
@@ -306,8 +200,7 @@ export function SiteFooter() {
                 defaultValue: "",
               }),
             ),
-            h("p", null, "Đặt bàn ngay để nhận được sự phục vụ tốt nhất"),
-            h("p", null, "đến từ Bún Quê Cô Nga"),
+            h("p", null, t(locale, "reserveSubtitle")),
             h(
               "div",
               { className: "row justify-content-center" },
@@ -320,9 +213,10 @@ export function SiteFooter() {
                   h(
                     "span",
                     {
-                      className: "wpcf7-form-control-wrap",
+                      className: "wpcf7-form-control-wrap tb-field-icon",
                       "data-name": "full_name",
                     },
+                    h(IconUser, { size: 16 }),
                     h("input", {
                       size: "40",
                       maxLength: "400",
@@ -330,7 +224,7 @@ export function SiteFooter() {
                         "wpcf7-form-control wpcf7-text wpcf7-validates-as-required form-control my-3 input_style",
                       "aria-required": "true",
                       "aria-invalid": "false",
-                      placeholder: "Họ và tên",
+                      placeholder: t(locale, "fieldFullName"),
                       defaultValue: "",
                       type: "text",
                       name: "full_name",
@@ -347,9 +241,10 @@ export function SiteFooter() {
                   h(
                     "span",
                     {
-                      className: "wpcf7-form-control-wrap",
+                      className: "wpcf7-form-control-wrap tb-field-icon",
                       "data-name": "phone_number",
                     },
+                    h(IconPhone, { size: 16 }),
                     h("input", {
                       size: "40",
                       maxLength: "400",
@@ -357,7 +252,7 @@ export function SiteFooter() {
                         "wpcf7-form-control wpcf7-text wpcf7-validates-as-required form-control my-3 input_style",
                       "aria-required": "true",
                       "aria-invalid": "false",
-                      placeholder: "Số điện thoại",
+                      placeholder: t(locale, "fieldPhone"),
                       defaultValue: "",
                       type: "text",
                       name: "phone_number",
@@ -374,9 +269,10 @@ export function SiteFooter() {
                   h(
                     "span",
                     {
-                      className: "wpcf7-form-control-wrap",
+                      className: "wpcf7-form-control-wrap tb-field-icon",
                       "data-name": "branch",
                     },
+                    h(IconPin, { size: 16 }),
                     h(
                       "select",
                       {
@@ -388,43 +284,8 @@ export function SiteFooter() {
                       },
                       h(
                         "option",
-                        { value: "CHI NHÁNH NGUYỄN TRƯỜNG TỘ" },
-                        "CHI NHÁNH NGUYỄN TRƯỜNG TỘ",
-                      ),
-                      h(
-                        "option",
-                        { value: "CHI NHÁNH PHẠM VĂN NGHỊ" },
-                        "CHI NHÁNH PHẠM VĂN NGHỊ",
-                      ),
-                      h(
-                        "option",
-                        { value: "CHI NHÁNH QUỐC HƯƠNG" },
-                        "CHI NHÁNH QUỐC HƯƠNG",
-                      ),
-                      h(
-                        "option",
-                        { value: "CHI NHÁNH NGUYỄN VĂN TRÁNG" },
-                        "CHI NHÁNH NGUYỄN VĂN TRÁNG",
-                      ),
-                      h(
-                        "option",
-                        { value: "CHI NHÁNH PHAN XÍCH LONG" },
-                        "CHI NHÁNH PHAN XÍCH LONG",
-                      ),
-                      h(
-                        "option",
-                        { value: "CHI NHÁNH HỒNG HÀ" },
-                        "CHI NHÁNH HỒNG HÀ",
-                      ),
-                      h(
-                        "option",
-                        { value: "CHI NHÁNH NGUYỄN GIA TRÍ, BÌNH THẠNH" },
-                        "CHI NHÁNH NGUYỄN GIA TRÍ, BÌNH THẠNH",
-                      ),
-                      h(
-                        "option",
-                        { value: "CHI NHÁNH ĐỒNG ĐEN, TÂN BÌNH" },
-                        "CHI NHÁNH ĐỒNG ĐEN, TÂN BÌNH",
+                        { value: "BÚN QUÊ CÔ NGA - BÀU CÁT 6" },
+                        "BÚN QUÊ CÔ NGA - BÀU CÁT 6",
                       ),
                     ),
                   ),
@@ -439,9 +300,10 @@ export function SiteFooter() {
                   h(
                     "span",
                     {
-                      className: "wpcf7-form-control-wrap",
+                      className: "wpcf7-form-control-wrap tb-field-icon",
                       "data-name": "person_num",
                     },
+                    h(IconUsers, { size: 16 }),
                     h(
                       "select",
                       {
@@ -450,20 +312,20 @@ export function SiteFooter() {
                         "aria-invalid": "false",
                         name: "person_num",
                       },
-                      h("option", { value: "1 NGƯỜI" }, "1 NGƯỜI"),
-                      h("option", { value: "2 NGƯỜI" }, "2 NGƯỜI"),
-                      h("option", { value: "3 NGƯỜI" }, "3 NGƯỜI"),
-                      h("option", { value: "4 NGƯỜI" }, "4 NGƯỜI"),
-                      h("option", { value: "5 NGƯỜI" }, "5 NGƯỜI"),
-                      h("option", { value: "6 NGƯỜI" }, "6 NGƯỜI"),
-                      h("option", { value: "7 NGƯỜI" }, "7 NGƯỜI"),
-                      h("option", { value: "8 NGƯỜI" }, "8 NGƯỜI"),
-                      h("option", { value: "9 NGƯỜI" }, "9 NGƯỜI"),
-                      h("option", { value: "10 NGƯỜI" }, "10 NGƯỜI"),
+                      h("option", { value: `1 ${t(locale, "personCountSingular")}` }, `1 ${t(locale, "personCountSingular")}`),
+                      h("option", { value: `2 ${t(locale, "personCount")}` }, `2 ${t(locale, "personCount")}`),
+                      h("option", { value: `3 ${t(locale, "personCount")}` }, `3 ${t(locale, "personCount")}`),
+                      h("option", { value: `4 ${t(locale, "personCount")}` }, `4 ${t(locale, "personCount")}`),
+                      h("option", { value: `5 ${t(locale, "personCount")}` }, `5 ${t(locale, "personCount")}`),
+                      h("option", { value: `6 ${t(locale, "personCount")}` }, `6 ${t(locale, "personCount")}`),
+                      h("option", { value: `7 ${t(locale, "personCount")}` }, `7 ${t(locale, "personCount")}`),
+                      h("option", { value: `8 ${t(locale, "personCount")}` }, `8 ${t(locale, "personCount")}`),
+                      h("option", { value: `9 ${t(locale, "personCount")}` }, `9 ${t(locale, "personCount")}`),
+                      h("option", { value: `10 ${t(locale, "personCount")}` }, `10 ${t(locale, "personCount")}`),
                       h(
                         "option",
-                        { value: "10 NGƯỜI TRỞ LÊN" },
-                        "10 NGƯỜI TRỞ LÊN",
+                        { value: `${t(locale, "personCountPlus")}` },
+                        `${t(locale, "personCountPlus")}`,
                       ),
                     ),
                   ),
@@ -478,15 +340,16 @@ export function SiteFooter() {
                   h(
                     "span",
                     {
-                      className: "wpcf7-form-control-wrap",
+                      className: "wpcf7-form-control-wrap tb-field-icon",
                       "data-name": "date_info",
                     },
+                    h(IconCalendar, { size: 16 }),
                     h("input", {
                       className:
                         "wpcf7-form-control wpcf7-date wpcf7-validates-as-required wpcf7-validates-as-date form-control my-3 input_style",
                       "aria-required": "true",
                       "aria-invalid": "false",
-                      placeholder: "NGÀY / THÁNG / NĂM",
+                      placeholder: t(locale, "fieldDate"),
                       defaultValue: "",
                       type: "date",
                       name: "date_info",
@@ -503,9 +366,10 @@ export function SiteFooter() {
                   h(
                     "span",
                     {
-                      className: "wpcf7-form-control-wrap",
+                      className: "wpcf7-form-control-wrap tb-field-icon",
                       "data-name": "time_info",
                     },
+                    h(IconClock, { size: 16 }),
                     h("input", {
                       size: "40",
                       maxLength: "400",
@@ -513,10 +377,34 @@ export function SiteFooter() {
                         "wpcf7-form-control wpcf7-text wpcf7-validates-as-required form-control my-3 input_style",
                       "aria-required": "true",
                       "aria-invalid": "false",
-                      placeholder: "THỜI GIAN",
+                      placeholder: t(locale, "fieldTime"),
                       defaultValue: "",
                       type: "text",
                       name: "time_info",
+                    }),
+                  ),
+                ),
+              ),
+              h(
+                "div",
+                { className: "col-sm-10" },
+                h(
+                  "p",
+                  null,
+                  h(
+                    "span",
+                    {
+                      className: "wpcf7-form-control-wrap tb-field-icon",
+                      "data-name": "note",
+                    },
+                    h(IconNote, { size: 16 }),
+                    h("textarea", {
+                      className:
+                        "wpcf7-form-control wpcf7-textarea form-control my-3 input_style",
+                      "aria-invalid": "false",
+                      placeholder: t(locale, "fieldNote"),
+                      style: { height: 70, paddingTop: 10 },
+                      name: "note",
                     }),
                   ),
                 ),
@@ -532,7 +420,7 @@ export function SiteFooter() {
                   className:
                     "wpcf7-form-control wpcf7-submit has-spinner btn btn-style-site",
                   type: "submit",
-                  defaultValue: "Đặt bàn",
+                  defaultValue: t(locale, "submitBook"),
                 }),
               ),
             ),
@@ -555,7 +443,7 @@ export function SiteFooter() {
             " ",
             h(
               "a",
-              { href: "/" },
+              { href: withLocale(locale, "/") },
               h(
                 "figure",
                 { className: "logo_footer" },
@@ -576,36 +464,24 @@ export function SiteFooter() {
             h(
               "div",
               { className: "title_gray" },
-              " CÔNG TY TRÁCH NHIỆM HỮU HẠN BÚN QUÊ CÔ NGA",
+              " ",
+              t(locale, "companyName"),
             ),
             " ",
             h("span", null, "*****"),
             h(
               "p",
               null,
-              h("span", null, "Địa chỉ:"),
-              " 91 Xuân Thuỷ, phường Thảo Điền, quận 2, TP. Hồ Chí Minh",
+              h("span", null, t(locale, "addressLabel")),
+              " ",
+              t(locale, "officeAddress"),
             ),
-            h("p", null, h("span", null, "Điện thoại:"), " 0938088284"),
-            h("p", null, h("span", null, "Email:"), " info@dauhomemade.com"),
-            h(
-              "p",
-              null,
-              h("span", null, "Số chứng nhận đăng ký kinh doanh:"),
-              " 0314520024",
-            ),
-            h("p", null, h("span", null, "Ngày cấp:"), " 17/07/2017"),
-            h(
-              "p",
-              null,
-              h("span", null, "Nơi cấp:"),
-              " Sở kế hoạch & đầu tư TP.Hồ Chí Minh",
-            ),
+            h("p", null, h("span", null, t(locale, "phoneLabel")), " 0945.753.168"),
           ),
           h(
             "div",
             { className: "col-12 col-md padding-0 order-3" },
-            h("div", { className: "title_gray" }, " site map"),
+            h("div", { className: "title_gray" }, " ", t(locale, "siteMapLabel")),
             " ",
             h("span", null, "*****"),
             h(
@@ -618,7 +494,11 @@ export function SiteFooter() {
                   className:
                     "menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-6 current_page_item menu-item-273",
                 },
-                h("a", { href: "/", "aria-current": "page" }, "Trang chủ"),
+                h(
+                  "a",
+                  { href: withLocale(locale, "/"), "aria-current": "page" },
+                  t(locale, "navHome"),
+                ),
               ),
               h(
                 "li",
@@ -627,16 +507,7 @@ export function SiteFooter() {
                   className:
                     "menu-item menu-item-type-post_type menu-item-object-page menu-item-274",
                 },
-                h("a", { href: "/cua-hang/" }, "Cửa hàng"),
-              ),
-              h(
-                "li",
-                {
-                  id: "menu-item-269",
-                  className:
-                    "menu-item menu-item-type-post_type menu-item-object-page menu-item-269",
-                },
-                h("a", { href: "/mua-roi-nuoc/" }, "Múa rối nước"),
+                h("a", { href: withLocale(locale, "/cua-hang/") }, t(locale, "footerStores")),
               ),
               h(
                 "li",
@@ -645,16 +516,7 @@ export function SiteFooter() {
                   className:
                     "menu-item menu-item-type-post_type menu-item-object-page menu-item-268",
                 },
-                h("a", { href: "/menu/" }, "Menu"),
-              ),
-              h(
-                "li",
-                {
-                  id: "menu-item-275",
-                  className:
-                    "menu-item menu-item-type-post_type menu-item-object-page menu-item-275",
-                },
-                h("a", { href: "/tuyen-dung/" }, "Tuyển dụng"),
+                h("a", { href: withLocale(locale, "/menu/") }, t(locale, "navMenu")),
               ),
               h(
                 "li",
@@ -663,7 +525,7 @@ export function SiteFooter() {
                   className:
                     "menu-item menu-item-type-post_type menu-item-object-page menu-item-272",
                 },
-                h("a", { href: "/tin-tuc/" }, "Tin tức – sự kiện"),
+                h("a", { href: withLocale(locale, "/tin-tuc/") }, t(locale, "footerNews")),
               ),
               h(
                 "li",
@@ -674,18 +536,9 @@ export function SiteFooter() {
                 },
                 h(
                   "a",
-                  { href: "/chinh-sach-bao-ve-khach-hang/" },
-                  "Chính sách bảo vệ khách hàng",
+                  { href: withLocale(locale, "/chinh-sach-bao-ve-khach-hang/") },
+                  t(locale, "footerCustomerPolicy"),
                 ),
-              ),
-              h(
-                "li",
-                {
-                  id: "menu-item-960",
-                  className:
-                    "menu-item menu-item-type-post_type menu-item-object-page menu-item-960",
-                },
-                h("a", { href: "/chinh-sach-doi-tra/" }, "Chính sách đổi trả"),
               ),
             ),
             h(
@@ -694,7 +547,7 @@ export function SiteFooter() {
               h(
                 "div",
                 { className: "col-md-6 padding-0" },
-                h("div", { className: "title_gray" }, " Liên kết với"),
+                h("div", { className: "title_gray" }, " ", t(locale, "connectWith")),
               ),
               h(
                 "div",
@@ -707,9 +560,7 @@ export function SiteFooter() {
                     { className: "list-inline-item" },
                     h(
                       "a",
-                      {
-                        href: "https://www.facebook.com/BunDauMamTomDauHomemade",
-                      },
+                      { href: "#", "aria-label": "Facebook" },
                       h("i", {
                         className: "fa fa-facebook",
                         "aria-hidden": "true",
@@ -721,9 +572,7 @@ export function SiteFooter() {
                     { className: "list-inline-item" },
                     h(
                       "a",
-                      {
-                        href: "https://www.youtube.com/channel/UCkWJsDes9HksyaD65sKZbOw/featured",
-                      },
+                      { href: "#", "aria-label": "YouTube" },
                       h("i", {
                         className: "fa fa-youtube-play",
                         "aria-hidden": "true",
@@ -735,7 +584,7 @@ export function SiteFooter() {
                     { className: "list-inline-item" },
                     h(
                       "a",
-                      { href: "http://twitter.com/" },
+                      { href: "#", "aria-label": "Twitter" },
                       h("i", {
                         className: "fa fa-twitter",
                         "aria-hidden": "true",
@@ -755,6 +604,7 @@ export function SiteFooter() {
                   },
                   h("img", {
                     src: "/apps/uploads/2019/04/dathongbao.png",
+                    alt: "Đã thông báo Bộ Công Thương",
                     className: "img-fluid",
                     style: { borderRadius: "10px", maxHeight: "60px" },
                   }),
@@ -777,7 +627,8 @@ export function SiteFooter() {
           h(
             "div",
             { className: "col-md-6" },
-            " Copyright © 2018 Dauhomemade.com. All right reserved",
+            " ",
+            t(locale, "copyright"),
           ),
           h(
             "div",
@@ -785,8 +636,12 @@ export function SiteFooter() {
             " Website by ",
             h(
               "a",
-              { target: "_blank", href: "https://commacreative.vn" },
-              "Comma",
+              {
+                target: "_blank",
+                rel: "noopener noreferrer",
+                href: "https://www.facebook.com/share/1CBYRQoyWp/?mibextid=wwXIfr",
+              },
+              "Cấn Tuấn Anh",
             ),
           ),
         ),
@@ -795,7 +650,7 @@ export function SiteFooter() {
   );
 }
 
-export function SiteOverlays() {
+export function SiteOverlays({ locale = "vi" }: { locale?: Locale }) {
   return h(
     Fragment,
     null,
@@ -811,7 +666,7 @@ export function SiteOverlays() {
           h(
             "a",
             {
-              href: "javascript:;",
+              href: "#",
               "data-toggle": "modal",
               "data-target": "#order_form",
             },
@@ -823,7 +678,7 @@ export function SiteOverlays() {
           { className: "cart_mini" },
           h(
             "a",
-            { href: "javascript:;" },
+            { href: "#" },
             h("img", { src: "/apps/themes/bundau/img/bag.png", alt: "" }),
           ),
           h("div", { className: "number_item" }, " 0"),
@@ -835,8 +690,9 @@ export function SiteOverlays() {
         h(
           "h3",
           { className: "title_red" },
-          "Giỏ hàng ",
-          h("span", { className: "pull-right" }, "(0 món)"),
+          t(locale, "cartLabel"),
+          " ",
+          h("span", { className: "pull-right" }, locale === "vi" ? "(0 món)" : "(0 items)"),
         ),
         h(
           "p",
@@ -886,7 +742,9 @@ export function SiteOverlays() {
               h(
                 "div",
                 { className: "title_light text-center" },
-                " ĐẶT BÀN NGAY!",
+                " ",
+                t(locale, "reserveKicker"),
+                "!",
               ),
               h(
                 "div",
@@ -973,7 +831,7 @@ export function SiteOverlays() {
                               "wpcf7-form-control wpcf7-text wpcf7-validates-as-required form-control input_style",
                             "aria-required": "true",
                             "aria-invalid": "false",
-                            placeholder: "Họ và tên",
+                            placeholder: t(locale, "fieldFullName"),
                             defaultValue: "",
                             type: "text",
                             name: "full_name",
@@ -1000,7 +858,7 @@ export function SiteOverlays() {
                               "wpcf7-form-control wpcf7-text wpcf7-validates-as-required form-control input_style",
                             "aria-required": "true",
                             "aria-invalid": "false",
-                            placeholder: "Số điện thoại",
+                            placeholder: t(locale, "fieldPhone"),
                             defaultValue: "",
                             type: "text",
                             name: "phone_number",
@@ -1031,43 +889,8 @@ export function SiteOverlays() {
                             },
                             h(
                               "option",
-                              { value: "CHI NHÁNH NGUYỄN TRƯỜNG TỘ" },
-                              "CHI NHÁNH NGUYỄN TRƯỜNG TỘ",
-                            ),
-                            h(
-                              "option",
-                              { value: "CHI NHÁNH QUỐC HƯƠNG" },
-                              "CHI NHÁNH QUỐC HƯƠNG",
-                            ),
-                            h(
-                              "option",
-                              { value: "CHI NHÁNH NGUYỄN VĂN TRÁNG" },
-                              "CHI NHÁNH NGUYỄN VĂN TRÁNG",
-                            ),
-                            h(
-                              "option",
-                              { value: "CHI NHÁNH PHAN XÍCH LONG" },
-                              "CHI NHÁNH PHAN XÍCH LONG",
-                            ),
-                            h(
-                              "option",
-                              { value: "CHI NHÁNH HỒNG HÀ" },
-                              "CHI NHÁNH HỒNG HÀ",
-                            ),
-                            h(
-                              "option",
-                              { value: "CHI NHÁNH NGUYỄN GIA TRÍ" },
-                              "CHI NHÁNH NGUYỄN GIA TRÍ",
-                            ),
-                            h(
-                              "option",
-                              { value: "CHI NHÁNH ĐỒNG ĐEN" },
-                              "CHI NHÁNH ĐỒNG ĐEN",
-                            ),
-                            h(
-                              "option",
-                              { value: "CHI NHÁNH PHÚ MỸ HƯNG" },
-                              "CHI NHÁNH PHÚ MỸ HƯNG",
+                              { value: "BÚN QUÊ CÔ NGA - BÀU CÁT 6" },
+                              "BÚN QUÊ CÔ NGA - BÀU CÁT 6",
                             ),
                           ),
                         ),
@@ -1093,20 +916,20 @@ export function SiteOverlays() {
                               "aria-invalid": "false",
                               name: "person_num",
                             },
-                            h("option", { value: "1 NGƯỜI" }, "1 NGƯỜI"),
-                            h("option", { value: "2 NGƯỜI" }, "2 NGƯỜI"),
-                            h("option", { value: "3 NGƯỜI" }, "3 NGƯỜI"),
-                            h("option", { value: "4 NGƯỜI" }, "4 NGƯỜI"),
-                            h("option", { value: "5 NGƯỜI" }, "5 NGƯỜI"),
-                            h("option", { value: "6 NGƯỜI" }, "6 NGƯỜI"),
-                            h("option", { value: "7 NGƯỜI" }, "7 NGƯỜI"),
-                            h("option", { value: "8 NGƯỜI" }, "8 NGƯỜI"),
-                            h("option", { value: "9 NGƯỜI" }, "9 NGƯỜI"),
-                            h("option", { value: "10 NGƯỜI" }, "10 NGƯỜI"),
+                            h("option", { value: `1 ${t(locale, "personCountSingular")}` }, `1 ${t(locale, "personCountSingular")}`),
+                            h("option", { value: `2 ${t(locale, "personCount")}` }, `2 ${t(locale, "personCount")}`),
+                            h("option", { value: `3 ${t(locale, "personCount")}` }, `3 ${t(locale, "personCount")}`),
+                            h("option", { value: `4 ${t(locale, "personCount")}` }, `4 ${t(locale, "personCount")}`),
+                            h("option", { value: `5 ${t(locale, "personCount")}` }, `5 ${t(locale, "personCount")}`),
+                            h("option", { value: `6 ${t(locale, "personCount")}` }, `6 ${t(locale, "personCount")}`),
+                            h("option", { value: `7 ${t(locale, "personCount")}` }, `7 ${t(locale, "personCount")}`),
+                            h("option", { value: `8 ${t(locale, "personCount")}` }, `8 ${t(locale, "personCount")}`),
+                            h("option", { value: `9 ${t(locale, "personCount")}` }, `9 ${t(locale, "personCount")}`),
+                            h("option", { value: `10 ${t(locale, "personCount")}` }, `10 ${t(locale, "personCount")}`),
                             h(
                               "option",
-                              { value: "10 NGƯỜI TRỞ LÊN" },
-                              "10 NGƯỜI TRỞ LÊN",
+                              { value: `${t(locale, "personCountPlus")}` },
+                              `${t(locale, "personCountPlus")}`,
                             ),
                           ),
                         ),
@@ -1129,7 +952,7 @@ export function SiteOverlays() {
                               "wpcf7-form-control wpcf7-date wpcf7-validates-as-required wpcf7-validates-as-date form-control input_style",
                             "aria-required": "true",
                             "aria-invalid": "false",
-                            placeholder: "NGÀY / THÁNG / NĂM",
+                            placeholder: t(locale, "fieldDate"),
                             defaultValue: "",
                             type: "date",
                             name: "date_info",
@@ -1156,7 +979,7 @@ export function SiteOverlays() {
                               "wpcf7-form-control wpcf7-text wpcf7-validates-as-required form-control input_style",
                             "aria-required": "true",
                             "aria-invalid": "false",
-                            placeholder: "THỜI GIAN",
+                            placeholder: t(locale, "fieldTime"),
                             defaultValue: "",
                             type: "text",
                             name: "time_info",
@@ -1175,289 +998,7 @@ export function SiteOverlays() {
                         className:
                           "wpcf7-form-control wpcf7-submit has-spinner btn btn-style-site",
                         type: "submit",
-                        defaultValue: "Đặt bàn",
-                      }),
-                    ),
-                  ),
-                  h("div", {
-                    className: "wpcf7-response-output",
-                    "aria-hidden": "true",
-                  }),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    ),
-    h(
-      "div",
-      {
-        className: "modal fade",
-        id: "book_now",
-        tabIndex: "-1",
-        role: "dialog",
-        "aria-labelledby": "exampleModalLabel",
-        "aria-hidden": "true",
-      },
-      h(
-        "div",
-        { className: "modal-dialog", role: "document" },
-        h(
-          "div",
-          { className: "modal-content" },
-          h(
-            "div",
-            { className: "modal-body" },
-            " ",
-            h(
-              "button",
-              {
-                type: "button",
-                className: "close",
-                "data-dismiss": "modal",
-                "aria-label": "Close",
-              },
-              " ",
-              h("span", { "aria-hidden": "true" }, "×"),
-              " ",
-            ),
-            h(
-              "div",
-              { className: "order_form" },
-              h(
-                "div",
-                { className: "title_light text-center" },
-                " CÙNG TRẢI NGHIỆM ",
-                h("span", null, "NGHỆ THUẬT DÂN GIAN"),
-              ),
-              h(
-                "div",
-                {
-                  className: "wpcf7 no-js",
-                  id: "wpcf7-f413-o3",
-                  lang: "vi",
-                  dir: "ltr",
-                  "data-wpcf7-id": "413",
-                },
-                h(
-                  "div",
-                  { className: "screen-reader-response" },
-                  h("p", {
-                    role: "status",
-                    "aria-live": "polite",
-                    "aria-atomic": "true",
-                  }),
-                  h("ul", null),
-                ),
-                h(
-                  "form",
-                  {
-                    action: "/#wpcf7-f413-o3",
-                    method: "post",
-                    className: "wpcf7-form init",
-                    "aria-label": "Contact form",
-                    noValidate: true,
-                    "data-status": "init",
-                  },
-                  h(
-                    "fieldset",
-                    { className: "hidden-fields-container" },
-                    h("input", {
-                      type: "hidden",
-                      name: "_wpcf7",
-                      defaultValue: "413",
-                    }),
-                    h("input", {
-                      type: "hidden",
-                      name: "_wpcf7_version",
-                      defaultValue: "6.1.2",
-                    }),
-                    h("input", {
-                      type: "hidden",
-                      name: "_wpcf7_locale",
-                      defaultValue: "vi",
-                    }),
-                    h("input", {
-                      type: "hidden",
-                      name: "_wpcf7_unit_tag",
-                      defaultValue: "wpcf7-f413-o3",
-                    }),
-                    h("input", {
-                      type: "hidden",
-                      name: "_wpcf7_container_post",
-                      defaultValue: "0",
-                    }),
-                    h("input", {
-                      type: "hidden",
-                      name: "_wpcf7_posted_data_hash",
-                      defaultValue: "",
-                    }),
-                  ),
-                  h(
-                    "div",
-                    { className: "row" },
-                    h(
-                      "div",
-                      { className: "col-sm-6" },
-                      h(
-                        "p",
-                        null,
-                        h(
-                          "span",
-                          {
-                            className: "wpcf7-form-control-wrap",
-                            "data-name": "name_customer",
-                          },
-                          h("input", {
-                            size: "40",
-                            maxLength: "400",
-                            className:
-                              "wpcf7-form-control wpcf7-text wpcf7-validates-as-required form-control input_style",
-                            "aria-required": "true",
-                            "aria-invalid": "false",
-                            placeholder: "Họ và tên",
-                            defaultValue: "",
-                            type: "text",
-                            name: "name_customer",
-                          }),
-                        ),
-                      ),
-                    ),
-                    h(
-                      "div",
-                      { className: "col-sm-6" },
-                      h(
-                        "p",
-                        null,
-                        h(
-                          "span",
-                          {
-                            className: "wpcf7-form-control-wrap",
-                            "data-name": "phone_number",
-                          },
-                          h("input", {
-                            size: "40",
-                            maxLength: "400",
-                            className:
-                              "wpcf7-form-control wpcf7-text wpcf7-validates-as-required form-control input_style",
-                            "aria-required": "true",
-                            "aria-invalid": "false",
-                            placeholder: "Số điện thoại",
-                            defaultValue: "",
-                            type: "text",
-                            name: "phone_number",
-                          }),
-                        ),
-                      ),
-                    ),
-                    h("div", { className: "w-100" }),
-                    h(
-                      "div",
-                      { className: "col-sm-4" },
-                      h(
-                        "p",
-                        null,
-                        h(
-                          "span",
-                          {
-                            className: "wpcf7-form-control-wrap",
-                            "data-name": "person_num",
-                          },
-                          h(
-                            "select",
-                            {
-                              className:
-                                "wpcf7-form-control wpcf7-select form-control input_style",
-                              "aria-invalid": "false",
-                              name: "person_num",
-                            },
-                            h("option", { value: "1 NGƯỜI" }, "1 NGƯỜI"),
-                            h("option", { value: "2 NGƯỜI" }, "2 NGƯỜI"),
-                            h("option", { value: "3 NGƯỜI" }, "3 NGƯỜI"),
-                            h("option", { value: "4 NGƯỜI" }, "4 NGƯỜI"),
-                            h("option", { value: "5 NGƯỜI" }, "5 NGƯỜI"),
-                            h("option", { value: "6 NGƯỜI" }, "6 NGƯỜI"),
-                            h("option", { value: "7 NGƯỜI" }, "7 NGƯỜI"),
-                            h("option", { value: "8 NGƯỜI" }, "8 NGƯỜI"),
-                            h("option", { value: "9 NGƯỜI" }, "9 NGƯỜI"),
-                            h("option", { value: "10 NGƯỜI" }, "10 NGƯỜI"),
-                            h(
-                              "option",
-                              { value: "10 NGƯỜI TRỞ LÊN" },
-                              "10 NGƯỜI TRỞ LÊN",
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    h(
-                      "div",
-                      { className: "col-sm-4" },
-                      h(
-                        "p",
-                        null,
-                        h(
-                          "span",
-                          {
-                            className: "wpcf7-form-control-wrap",
-                            "data-name": "date_info",
-                          },
-                          h("input", {
-                            className:
-                              "wpcf7-form-control wpcf7-date wpcf7-validates-as-required wpcf7-validates-as-date form-control input_style",
-                            "aria-required": "true",
-                            "aria-invalid": "false",
-                            placeholder: "NGÀY / THÁNG / NĂM",
-                            defaultValue: "",
-                            type: "date",
-                            name: "date_info",
-                          }),
-                        ),
-                      ),
-                    ),
-                    h(
-                      "div",
-                      { className: "col-sm-4" },
-                      h(
-                        "p",
-                        null,
-                        h(
-                          "span",
-                          {
-                            className: "wpcf7-form-control-wrap",
-                            "data-name": "branch",
-                          },
-                          h(
-                            "select",
-                            {
-                              className:
-                                "wpcf7-form-control wpcf7-select wpcf7-validates-as-required form-control input_style",
-                              "aria-required": "true",
-                              "aria-invalid": "false",
-                              name: "branch",
-                            },
-                            h(
-                              "option",
-                              { value: "CHI NHÁNH NGUYỄN VĂN TRÁNG" },
-                              "CHI NHÁNH NGUYỄN VĂN TRÁNG",
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  h(
-                    "div",
-                    { className: "text-center" },
-                    h(
-                      "p",
-                      null,
-                      h("input", {
-                        className:
-                          "wpcf7-form-control wpcf7-submit has-spinner btn btn-style-site",
-                        type: "submit",
-                        defaultValue: "Gửi ngay",
+                        defaultValue: t(locale, "submitBook"),
                       }),
                     ),
                   ),

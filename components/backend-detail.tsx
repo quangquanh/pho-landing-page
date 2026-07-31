@@ -2,7 +2,6 @@
 import Link from "next/link";
 import type {
   Article,
-  JobPosting,
   Product,
   ProductCategory,
 } from "@/src/generated/prisma/client";
@@ -161,7 +160,7 @@ export function ProductDetail({
   const inStock = !product.trackInventory || product.stock > 0;
   const categorySlug = product.categoryRecord?.slug;
   const categoryName =
-    product.categoryRecord?.name || product.category || "Món ngon nhà Đậu";
+    product.categoryRecord?.name || product.category || "Món ngon Bún Quê Cô Nga";
 
   return (
     <div className="page_cate_shop">
@@ -246,53 +245,5 @@ export function ProductDetail({
         </main>
       </div>
     </div>
-  );
-}
-
-export function JobDetail({ job }: { job: JobPosting }) {
-  const richContent = sanitizeRichHtml(job.content);
-  return (
-    <>
-      <div className="space-top" />
-      <div className="single_content clone-detail">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-sm-8">
-              <article className="border_gray">
-                <div className="border_line" />
-                <div className="wrap_title">
-                  <div className="title_red">
-                    <span>Tuyển dụng</span>
-                    <h1>{job.title}</h1>
-                  </div>
-                </div>
-                <div className="content_post">
-                  {job.imageUrl && (
-                    <p>
-                      <img src={job.imageUrl} alt={job.title} className="img-fluid" />
-                    </p>
-                  )}
-                  {job.location && <p><strong>Địa điểm:</strong> {job.location}</p>}
-                  {job.department && <p><strong>Bộ phận:</strong> {job.department}</p>}
-                  {richContent ? (
-                    <div
-                      className="article_rich_content"
-                      dangerouslySetInnerHTML={{ __html: richContent }}
-                    />
-                  ) : (
-                    textParagraphs(job.description, "")
-                  )}
-                  <p>
-                    <Link href="/tuyen-dung" className="btn btn-style-site">
-                      Xem các vị trí khác
-                    </Link>
-                  </p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
   );
 }

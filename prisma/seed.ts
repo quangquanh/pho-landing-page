@@ -2,71 +2,98 @@ import "dotenv/config";
 import { prisma } from "../src/server/db/prisma";
 import { hashPassword } from "../src/server/security/password";
 
+// Thực đơn thật lấy từ bảng menu in tại quán (chụp ngày 2026-07-28).
+// Ảnh món ăn dùng ảnh chụp thật trên menu (cắt theo từng nhóm món), lưu tại
+// public/uploads/menu — mỗi nhóm chỉ có một ảnh đại diện vì menu gốc không
+// có ảnh riêng cho từng món.
+const IMG_BUN_MAM = "/uploads/menu/bun-mam.jpg";
+const IMG_BUN_NUOC_LEO = "/uploads/menu/bun-nuoc-leo.jpg";
+const IMG_BANH_TRANG_CUON = "/uploads/menu/banh-trang-cuon-goi.jpg";
+
 const products = [
-  ["bao-tu-om-sau", "Bao tử om sấu", 189000, "/apps/uploads/2024/03/BAO-TU-OM-SAU-400x270.png", "Món ngon có nước dùng ngọt thanh với thành sấu dịu nhẹ."],
-  ["cha-muc", "Chả Mực", 119000, "/apps/uploads/2025/09/DauHomemade-13-05-20250406-400x400.jpg", "Chả mực thơm dai, đậm vị biển và được chiên vàng theo phong cách nhà Cô Nga."],
-  ["bun-dau-homemade-1", "Bún đậu Homemade", 119000, "/apps/uploads/2021/10/DSC5806-1-400x400.jpg", "Mẹt bún đậu Homemade gồm bún lá, đậu mơ rán, thịt chân giò, chả cốm và rau thơm."],
-  ["bun-dau-homemade-2", "Bún đậu Homemade đặc biệt", 289000, "/apps/uploads/2021/10/dặc-biệt-1-scaled-e1672555436164-400x270.jpg", "Phiên bản đầy đủ topping gồm bún lá, đậu mơ rán, chả cốm, chả mực, thịt chân giò và dồi sụn."],
-  ["ca-chep-gion-them", "Cá Chép Giòn Thêm", 439000, "/apps/uploads/2025/10/Dau-13-09-20240024-400x270.jpg", "Phần cá chép giòn gọi thêm."],
-  ["cha-ca-thac-lac-them", "Chả Cá Thác Lác Thêm", 89000, "/apps/uploads/2025/10/Dau-13-09-20240026-400x270.jpg", "Phần chả cá thác lác gọi thêm."],
-  ["cha-muc-dai-duong", "Chả mực đại dương", 119000, "/apps/uploads/2023/01/chả-mực-scaled-e1672554780194-400x270.jpg", "Mực đại dương tươi giã cùng thì là và gia vị nhà Cô Nga."],
-  ["cha-muc-hut-chan-khong", "Chả mực hút chân không", 275000, "/apps/uploads/2023/06/CHA-MUC-DAI-DUONG-400x270.png", "Chả mực đóng gói hút chân không tiện bảo quản."],
-  ["chan-ga-sa-tac", "Chân gà sả tắc", 215000, "/apps/uploads/2023/06/1nhygcuy-400x270.jpg", "Chân gà giòn thơm vị sả tắc."],
-  ["che-com", "Chè Cốm", 45000, "/apps/uploads/2025/09/Capture-One-Catalog1538-400x270.jpg", "Chè cốm với hạt cốm non dẻo thơm và củ năng giòn."],
-  ["che-khoai-deo", "Chè Khoai Dẻo", 45000, "/apps/uploads/2026/04/IMG_2285-400x270.jpg", "Chè khoai lang dẻo với nhân củ năng."],
-  ["combo-gap-go", "Combo Gặp Gỡ", 427000, "/apps/uploads/2025/09/Artboard-1-copy-400x270.png", "Combo dành cho nhóm 2–3 người."],
-  ["combo-lien-hoan", "Combo Liên Hoan", 1098000, "/apps/uploads/2025/09/Artboard-1-400x270.png", "Combo liên hoan dành cho nhóm 4–5 người."],
-  ["dau-hu-hap-muoi-tieu-rau-ram", "Đậu hũ hấp muối tiêu rau răm", 58000, "/apps/uploads/2024/03/DAU-HU-HAP-MUOI-TIEU-RAU-RAM-400x270.png", "Vị béo của đậu hũ nóng hòa cùng muối tiêu và rau răm."],
+  // Bún mắm (tô)
+  ["bun-nuoc-mam-nuoc-tuong", "Bún nước mắm/ nước tương", 15000, IMG_BUN_MAM, "Bún trắng ăn kèm nước mắm hoặc nước tương pha chua ngọt."],
+  ["bun-mam-nem-thit-luoc", "Bún mắm nêm thịt luộc", 45000, IMG_BUN_MAM, "Bún mắm nêm đậm đà ăn kèm thịt luộc thái mỏng."],
+  ["bun-mam-nem-tai-chua", "Bún mắm nêm tai chua", 45000, IMG_BUN_MAM, "Bún mắm nêm ăn kèm tai heo chua giòn."],
+  ["bun-mam-nem-thap-cam", "Bún mắm nêm thập cẩm", 50000, IMG_BUN_MAM, "Bún mắm nêm đầy đủ topping thập cẩm."],
+  // Bún nước lèo (tô)
+  ["bun-gio-heo", "Bún giò heo", 60000, IMG_BUN_NUOC_LEO, "Bún nước lèo với giò heo hầm mềm, nước dùng đậm đà."],
+  ["bun-xuong", "Bún xương", 40000, IMG_BUN_NUOC_LEO, "Bún nước lèo nấu cùng xương heo ngọt thanh."],
+  ["bun-suon-heo", "Bún sườn heo", 45000, IMG_BUN_NUOC_LEO, "Bún nước lèo ăn kèm sườn heo mềm."],
+  ["bun-tai", "Bún tái", 50000, IMG_BUN_NUOC_LEO, "Bún nước lèo với thịt bò tái mềm."],
+  ["bun-tai-nam", "Bún tái nạm", 60000, IMG_BUN_NUOC_LEO, "Bún nước lèo với thịt bò tái và nạm bò."],
+  ["bun-bap-bo", "Bún bắp bò", 60000, IMG_BUN_NUOC_LEO, "Bún nước lèo với bắp bò thái lát."],
+  ["bun-dac-biet", "Bún đặc biệt", 80000, IMG_BUN_NUOC_LEO, "Bún nước lèo đầy đủ topping, phần đặc biệt của quán."],
+  ["bun-tai-bap-hoa", "Bún tái bắp hoa", 90000, IMG_BUN_NUOC_LEO, "Bún nước lèo với tái và bắp hoa bò cao cấp."],
+  // Bánh tráng cuốn - Gỏi (phần)
+  ["banh-trang-cuon-thit-heo-luoc", "Bánh tráng cuốn thịt heo luộc", 70000, IMG_BANH_TRANG_CUON, "Bánh tráng cuốn rau sống và thịt heo luộc."],
+  ["banh-trang-cuon-thit-dam-chua", "Bánh tráng cuốn thịt dằm chua", 80000, IMG_BANH_TRANG_CUON, "Bánh tráng cuốn rau sống và thịt dằm chua."],
+  ["goi-tai-heo", "Gỏi tai heo", 80000, IMG_BANH_TRANG_CUON, "Gỏi tai heo giòn trộn chua ngọt."],
 ] as const;
 
 const productCategories = [
-  ["combo-nha-dau", "Combo nhà Cô Nga"],
-  ["ngoi-sao-nha-dau", "Ngôi Sao Nhà Cô Nga"],
-  ["mon-ngon-ha-noi", "Món Ngon Hà Nội"],
-  ["bun-dau-mam-tom", "Bún đậu mắm tôm"],
-  ["mon-chinh-nha-dau", "Món chính nhà Cô Nga"],
-  ["la-set-trang-mieng", "La-sét tráng miệng"],
-  ["ai-roi-cung-khat", "Ai rồi cũng khát"],
-  ["luong-thuc-nha-dau", "Lương thực nhà Cô Nga"],
+  ["bun-mam", "Bún mắm"],
+  ["bun-nuoc-leo", "Bún nước lèo"],
+  ["banh-trang-cuon-goi", "Bánh tráng cuốn - Gỏi"],
 ] as const;
 
+// Danh mục/món của thực đơn "bún đậu" cũ — xoá khỏi CSDL khi seed lại vì đã
+// được thay hoàn toàn bằng thực đơn thật ở trên.
+const legacyProductSlugs = [
+  "bao-tu-om-sau",
+  "cha-muc",
+  "bun-dau-homemade-1",
+  "bun-dau-homemade-2",
+  "ca-chep-gion-them",
+  "cha-ca-thac-lac-them",
+  "cha-muc-dai-duong",
+  "cha-muc-hut-chan-khong",
+  "chan-ga-sa-tac",
+  "che-com",
+  "che-khoai-deo",
+  "combo-gap-go",
+  "combo-lien-hoan",
+  "dau-hu-hap-muoi-tieu-rau-ram",
+] as const;
+
+const legacyCategorySlugs = [
+  "combo-nha-dau",
+  "ngoi-sao-nha-dau",
+  "mon-ngon-ha-noi",
+  "bun-dau-mam-tom",
+  "mon-chinh-nha-dau",
+  "la-set-trang-mieng",
+  "ai-roi-cung-khat",
+  "luong-thuc-nha-dau",
+] as const;
+
+// Bún Quê Cô Nga chỉ có đúng một địa điểm (theo bảng hiệu quán) — toạ độ lấy
+// từ OpenStreetMap Nominatim cho "Bàu Cát 6, phường Tân Bình, TP.HCM".
 const branches = [
-  ["nguyen-gia-tri", "CHI NHÁNH NGUYỄN GIA TRÍ", "213 Nguyễn Gia Trí, phường Thạnh Mỹ Tây, TP.HCM", "0901.088.284", 10.80161, 106.71479],
-  ["phu-my-hung", "CHI NHÁNH PHÚ MỸ HƯNG", "Shop S75-1 Sky Garden 3 - R1-3, 24 Phạm Văn Nghị, phường Tân Hưng, TP.HCM", "0939.708.486", 10.72974, 106.70429],
-  ["quoc-huong", "CHI NHÁNH QUỐC HƯƠNG", "14R Quốc Hương, phường An Khánh, TP.HCM", "0937.888.284", 10.80388, 106.73527],
-  ["dong-den", "CHI NHÁNH ĐỒNG ĐEN", "241 Đồng Đen, phường Bảy Hiền, TP.HCM", "0932.488.284", 10.786847, 106.643531],
-  ["nguyen-truong-to", "CHI NHÁNH NGUYỄN TRƯỜNG TỘ", "42 Nguyễn Trường Tộ, phường Xóm Chiếu, TP.HCM", "0931.088.284", 10.7640249, 106.7043575],
-  ["nguyen-van-trang", "CHI NHÁNH NGUYỄN VĂN TRÁNG", "01 Nguyễn Văn Tráng, phường Bến Thành, TP.HCM", "0939.888.284", 10.76973, 106.69265],
-  ["phan-xich-long", "CHI NHÁNH PHAN XÍCH LONG", "25 Phan Xích Long, phường Gia Định, TP.HCM", "0938.888.284", 10.7967425, 106.6908972],
-  ["hong-ha", "CHI NHÁNH HỒNG HÀ", "06 Hồng Hà, phường Tân Sơn Hòa, TP.HCM", "0938.088.284", 10.8132619, 106.6665338],
+  ["bau-cat-6", "BÚN QUÊ CÔ NGA - BÀU CÁT 6", "Lô 006, Chung cư Bàu Cát 1, đường Bàu Cát 6, phường Tân Bình, TP.HCM", "0945.753.168", 10.7905528, 106.6422688],
 ] as const;
 
 const primaryNavigation = [
   ["Trang chủ", "/"],
   ["Menu", "/menu/"],
-  ["Múa rối nước", "/mua-roi-nuoc/"],
   ["Tin tức – sự kiện", "/tin-tuc/"],
-  ["Tuyển dụng", "/tuyen-dung/"],
   ["Hệ thống cửa hàng", "/cua-hang/"],
-  ["NHƯỢNG QUYỀN BÚN QUÊ CÔ NGA", "/nhuong-quyen-dau-homemade/"],
+  ["NHƯỢNG QUYỀN BÚN QUÊ CÔ NGA", "/nhuong-quyen-bun-que-co-nga/"],
 ] as const;
 
 const footerNavigation = [
   ["Trang chủ", "/"],
   ["Cửa hàng", "/cua-hang/"],
-  ["Múa rối nước", "/mua-roi-nuoc/"],
   ["Menu", "/menu/"],
-  ["Tuyển dụng", "/tuyen-dung/"],
   ["Tin tức – sự kiện", "/tin-tuc/"],
   ["Chính sách bảo vệ khách hàng", "/chinh-sach-bao-ve-khach-hang/"],
-  ["Chính sách đổi trả", "/chinh-sach-doi-tra/"],
 ] as const;
 
 const siteSettings = {
   company_name: "CÔNG TY TRÁCH NHIỆM HỮU HẠN BÚN QUÊ CÔ NGA",
-  company_address: "91 Xuân Thuỷ, phường Thảo Điền, TP. Hồ Chí Minh",
-  company_phone: "0938088284",
-  company_email: "info@dauhomemade.com",
+  company_address: "Lô 006, Chung cư Bàu Cát 1, đường Bàu Cát 6, phường Tân Bình, TP.HCM",
+  company_phone: "0945753168",
+  company_email: "info@bunqueconga.com",
   company_tax_code: "0314520024",
   facebook_url: "https://www.facebook.com/BunDauMamTomDauHomemade",
   youtube_url: "https://www.youtube.com/channel/UCkWJsDes9HksyaD65sKZbOw/featured",
@@ -75,165 +102,126 @@ const siteSettings = {
 } as const;
 
 const productCategoryBySlug: Record<string, string> = {
-  "bao-tu-om-sau": "mon-chinh-nha-dau",
-  "cha-muc": "ngoi-sao-nha-dau",
-  "bun-dau-homemade-1": "bun-dau-mam-tom",
-  "bun-dau-homemade-2": "bun-dau-mam-tom",
-  "ca-chep-gion-them": "mon-chinh-nha-dau",
-  "cha-ca-thac-lac-them": "mon-chinh-nha-dau",
-  "cha-muc-dai-duong": "mon-ngon-ha-noi",
-  "cha-muc-hut-chan-khong": "luong-thuc-nha-dau",
-  "chan-ga-sa-tac": "mon-ngon-ha-noi",
-  "che-com": "ai-roi-cung-khat",
-  "che-khoai-deo": "la-set-trang-mieng",
-  "combo-gap-go": "combo-nha-dau",
-  "combo-lien-hoan": "combo-nha-dau",
-  "dau-hu-hap-muoi-tieu-rau-ram": "mon-ngon-ha-noi",
+  "bun-nuoc-mam-nuoc-tuong": "bun-mam",
+  "bun-mam-nem-thit-luoc": "bun-mam",
+  "bun-mam-nem-tai-chua": "bun-mam",
+  "bun-mam-nem-thap-cam": "bun-mam",
+  "bun-gio-heo": "bun-nuoc-leo",
+  "bun-xuong": "bun-nuoc-leo",
+  "bun-suon-heo": "bun-nuoc-leo",
+  "bun-tai": "bun-nuoc-leo",
+  "bun-tai-nam": "bun-nuoc-leo",
+  "bun-bap-bo": "bun-nuoc-leo",
+  "bun-dac-biet": "bun-nuoc-leo",
+  "bun-tai-bap-hoa": "bun-nuoc-leo",
+  "banh-trang-cuon-thit-heo-luoc": "banh-trang-cuon-goi",
+  "banh-trang-cuon-thit-dam-chua": "banh-trang-cuon-goi",
+  "goi-tai-heo": "banh-trang-cuon-goi",
 };
 
+// Bài viết thật xoay quanh bún (thay toàn bộ nội dung "bún đậu" cũ).
+// Ảnh dùng ảnh món thật (public/uploads/menu) và ảnh nội thất không dính logo
+// "đậu homemade" cũ (một số ảnh gốc trong 2026/07 còn lộ bảng hiệu cũ nên
+// tránh dùng: IMG_9935, IMG_9941, DSC03132, DSC03158).
 const articles = [
   {
-    slug: "dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon",
-    title: "CÔ NGA 42 NGUYỄN TRƯỜNG TỘ – KHÔNG GIAN HÀ NỘI HERITAGE GIỮA LÒNG SÀI GÒN",
-    excerpt: "Ngôi nhà mới của Cô Nga mang một dáng vẻ rất riêng và gần Hà Nội hơn.",
-    content: "Bún Quê Cô Nga 42 Nguyễn Trường Tộ giữ nguyên hầu hết kiến trúc của ngôi nhà cũ, tạo nên một không gian ấm cúng mang tinh thần Hà Nội.",
-    imageUrl: "/apps/uploads/2026/07/IMG_9941-scaled.jpg",
-    publishedAt: new Date("2026-07-13T07:00:00+07:00"),
+    slug: "khai-truong-bun-que-co-nga-bau-cat-6",
+    title: "KHAI TRƯƠNG BÚN QUÊ CÔ NGA TẠI BÀU CÁT 6, TÂN BÌNH",
+    excerpt: "Quán chính thức mở cửa đón khách tại Lô 006, Chung cư Bàu Cát 1, đường Bàu Cát 6, Tân Bình.",
+    content: "Bún Quê Cô Nga cam kết \"mỗi ngày ăn sạch, là một ngày an\" — không phụ gia, không chất bảo quản, phục vụ từ 06:00 đến 19:00 mỗi ngày.",
+    imageUrl: "/apps/uploads/2026/07/IMG_9911-scaled.jpg",
+    publishedAt: new Date("2026-07-27T08:00:00+07:00"),
   },
   {
-    slug: "nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi",
-    title: "NHÀ MỚI 42 NGUYỄN TRƯỜNG TỘ MỜI CẢ NHÀ GHÉ CHƠI",
-    excerpt: "Sau những ngày tất bật chuẩn bị, căn nhà mới của Cô Nga đã chính thức mở cửa.",
-    content: "Mời cả nhà ghé thăm không gian mới của Bún Quê Cô Nga tại 42 Nguyễn Trường Tộ.",
-    imageUrl: "/apps/uploads/2026/07/DSC03158-400x270.jpg",
-    publishedAt: new Date("2026-07-11T07:10:00+07:00"),
+    slug: "bi-quyet-chon-gao-lam-bun-ngon",
+    title: "BÍ QUYẾT CHỌN GẠO LÀM SỢI BÚN NGON",
+    excerpt: "Không phải loại gạo nào cũng cho ra sợi bún trắng, dai và thơm như ý.",
+    content: "Gạo tẻ cũ, đãi kỹ và ngâm đủ thời gian là bước đầu tiên quyết định chất lượng sợi bún tại Bún Quê Cô Nga.",
+    imageUrl: "/apps/uploads/2026/07/IMG_9907-scaled.jpg",
+    publishedAt: new Date("2026-07-24T08:00:00+07:00"),
   },
   {
-    slug: "quay-nong-ha-noi-mon-ngon-moi-nha-dau",
-    title: "QUẨY NÓNG HÀ NỘI – MÓN NGON MỚI NHÀ CÔ NGA",
-    excerpt: "Có những món ăn không chỉ để no mà còn để nhớ.",
-    content: "Quẩy nóng vàng ruộm là món ngon mới mang hương vị Hà Nội tại nhà Cô Nga.",
-    imageUrl: "/apps/uploads/2026/07/Untitled-3-01-400x270.png",
-    publishedAt: new Date("2026-07-01T07:12:00+07:00"),
+    slug: "banh-trang-cuon-mon-an-kem-khong-the-thieu",
+    title: "BÁNH TRÁNG CUỐN – MÓN ĂN KÈM KHÔNG THỂ THIẾU",
+    excerpt: "Rau sống tươi, thịt luộc mềm và bánh tráng dẻo dai tạo nên món cuốn thanh mát.",
+    content: "Bánh tráng cuốn thịt heo luộc hoặc thịt dằm chua là lựa chọn nhẹ nhàng, ăn kèm hoặc dùng riêng đều hợp.",
+    imageUrl: "/uploads/menu/banh-trang-cuon-goi.jpg",
+    publishedAt: new Date("2026-07-20T08:00:00+07:00"),
   },
   {
-    slug: "dau-homemade-phan-xich-long-khong-gian-ha-noi-dam-chat-tho",
-    title: "BÚN QUÊ CÔ NGA PHAN XÍCH LONG – KHÔNG GIAN HÀ NỘI ĐẬM CHẤT THƠ",
-    excerpt: "Giữa con phố ẩm thực hiện đại, Bún Quê Cô Nga vẫn mang nét Hà Nội bình yên và đậm chất thơ.",
-    content: "Không gian Bún Quê Cô Nga Phan Xích Long mang tinh thần Hà Nội giữa lòng Sài Gòn.",
-    imageUrl: "/apps/uploads/2025/08/TAN_0161-400x270.jpg",
-    publishedAt: new Date("2026-06-19T06:17:00+07:00"),
+    slug: "bun-nuoc-leo-to-bun-day-vi",
+    title: "BÚN NƯỚC LÈO – TÔ BÚN ĐẦY VỊ CHO NGÀY MỚI",
+    excerpt: "Nước lèo ngọt thanh ninh từ xương, ăn kèm giò heo, sườn hoặc bắp bò tuỳ chọn.",
+    content: "Từ bún xương bình dân đến bún đặc biệt đầy đủ topping, thực khách có thể chọn khẩu phần phù hợp với mình.",
+    imageUrl: "/uploads/menu/bun-nuoc-leo.jpg",
+    publishedAt: new Date("2026-07-15T08:00:00+07:00"),
   },
   {
-    slug: "mua-roi-nuoc-nha-dau-toi-thu-7-hang-tuan",
-    title: "MÚA RỐI NƯỚC NHÀ CÔ NGA – TỐI THỨ 7 HÀNG TUẦN",
-    excerpt: "Mời các ông bà, cô chú và các em nhỏ thưởng thức nghệ thuật múa rối nước tại nhà Cô Nga.",
-    content: "Chương trình múa rối nước diễn ra vào tối thứ Bảy hàng tuần.",
-    imageUrl: "/apps/uploads/2026/06/Untitled-1_Zalo-OA-copy-4_Zalo-OA-copy-2-400x270.png",
-    publishedAt: new Date("2026-06-18T06:10:00+07:00"),
+    slug: "bun-mam-huong-vi-mien-trung-giua-sai-gon",
+    title: "BÚN MẮM MIỀN TRUNG – HƯƠNG VỊ QUÊ NHÀ GIỮA SÀI GÒN",
+    excerpt: "Tô bún mắm nêm đậm đà mang trọn hương vị miền Trung ra Sài Gòn.",
+    content: "Bún mắm nêm tại Bún Quê Cô Nga được pha theo công thức riêng, ăn kèm thịt luộc, tai chua hoặc thập cẩm tuỳ khẩu vị.",
+    imageUrl: "/uploads/menu/bun-mam.jpg",
+    publishedAt: new Date("2026-07-10T08:00:00+07:00"),
   },
   {
-    slug: "nha-hang-mon-bac-khong-the-bo-lo-tai-tphcm",
-    title: "NHÀ HÀNG MÓN BẮC MÀ BẠN KHÔNG THỂ BỎ LỠ KHI ĐẾN THÀNH PHỐ HỒ CHÍ MINH",
-    excerpt: "Bún Quê Cô Nga là chuỗi nhà hàng món ăn Hà Nội nổi tiếng với bún đậu mắm tôm.",
-    content: "Khám phá hương vị Bắc Bộ tại các chi nhánh Bún Quê Cô Nga ở Thành phố Hồ Chí Minh.",
-    imageUrl: "/apps/uploads/2025/08/6-Hong-Ha.2-400x270.jpg",
-    publishedAt: new Date("2026-06-17T06:10:00+07:00"),
+    slug: "quy-trinh-lam-bun-tuoi-moi-ngay",
+    title: "QUY TRÌNH LÀM BÚN TƯƠI MỖI NGÀY TẠI BÚN QUÊ CÔ NGA",
+    excerpt: "Từ hạt gạo tẻ đến sợi bún trắng dẻo dai, mỗi mẻ bún đều được làm mới mỗi sáng.",
+    content: "Bún được làm mới mỗi ngày qua các công đoạn chọn gạo, xay bột, nhào bột, tạo sợi và luộc chín, giữ trọn vị thơm tự nhiên và độ dai vừa phải.",
+    imageUrl: "/apps/uploads/2026/07/IMG_9920-scaled.jpg",
+    publishedAt: new Date("2026-07-02T08:00:00+07:00"),
   },
-  {
-    slug: "thang-6-nha-dau-ron-rang-uu-dai",
-    title: "THÁNG 6 NHÀ CÔ NGA RỘN RÀNG ƯU ĐÃI",
-    excerpt: "Tháng 6 nhà Cô Nga có nhiều món quà tinh thần dành tặng thực khách.",
-    content: "Tổng hợp chương trình ưu đãi tháng 6 tại Bún Quê Cô Nga.",
-    imageUrl: "/apps/uploads/2026/06/Thang-6-400x270.png",
-    publishedAt: new Date("2026-06-02T06:14:00+07:00"),
-  },
-  {
-    slug: "vui-tet-thieu-nhi-nha-dau-co-gi",
-    title: "VUI TẾT THIẾU NHI, NHÀ CÔ NGA CÓ GÌ",
-    excerpt: "Quốc tế Thiếu nhi năm nay, nhà Cô Nga có nhiều hoạt động và chương trình vui cho cả gia đình.",
-    content: "Các hoạt động dành cho gia đình và em nhỏ tại nhà Cô Nga dịp Quốc tế Thiếu nhi.",
-    imageUrl: "/apps/uploads/2026/05/Zalo-OA-copy-400x270.png",
-    publishedAt: new Date("2026-05-29T05:17:00+07:00"),
-  },
-  {
-    slug: "tiec-dong-vui-goi-ngay-party-box-dau",
-    title: "TIỆC ĐÔNG VUI, GỌI NGAY PARTY BOX CÔ NGA",
-    excerpt: "Party Box Cô Nga phù hợp liên hoan văn phòng, tụ tập sân vườn hoặc ăn uống tại nhà.",
-    content: "Giải pháp món ngon nhà Cô Nga dành cho những buổi tiệc đông người.",
-    imageUrl: "/apps/uploads/2026/05/DES-Zalo-OA-T04-400x270.png",
-    publishedAt: new Date("2026-05-13T05:16:00+07:00"),
-  },
-  {
-    slug: "doi-voucher-hoa-trung-qua-cuc-da",
-    title: "ĐỔI VOUCHER HOA – TRÚNG QUÀ CỰC ĐÃ",
-    excerpt: "Tháng 3 này, Cô Nga dành trọn yêu thương đến những bóng hồng xinh đẹp.",
-    content: "Chương trình đổi voucher và nhận quà trong tháng 3 tại Bún Quê Cô Nga.",
-    imageUrl: "/apps/uploads/2026/03/1-400x270.png",
-    publishedAt: new Date("2026-03-13T03:10:00+07:00"),
-  },
-  {
-    slug: "lau-ca-chep-gion-nhung-me-mon-signature-nha-dau",
-    title: "LẨU CÁ CHÉP GIÒN NHÚNG MẺ – MÓN ĂN SIGNATURE NHẤT ĐỊNH BẠN PHẢI THỬ KHI ĐẾN CÔ NGA",
-    excerpt: "Lẩu cá chép giòn nhúng mẻ là món ăn mang đậm tinh thần Bắc Bộ tại nhà Cô Nga.",
-    content: "Món lẩu signature với cá chép giòn và vị mẻ chua dịu đặc trưng.",
-    imageUrl: "/apps/uploads/2026/03/Untitled-2-01-400x270.png",
-    publishedAt: new Date("2026-03-10T03:17:00+07:00"),
-  },
-  {
-    slug: "mung-ngay-8-3-nhan-voucher-xinh-boc-tham-rinh-qua-xin",
-    title: "MỪNG NGÀY 8.3: NHẬN VOUCHER XINH – BỐC THĂM RINH QUÀ XỊN",
-    excerpt: "Thay lời tri ân, nhà Cô Nga gửi tặng nhiều voucher và quà xinh trong ngày 8.3.",
-    content: "Chương trình ưu đãi dành tặng thực khách nữ nhân ngày Quốc tế Phụ nữ.",
-    imageUrl: "/apps/uploads/2026/03/Web-768x512-1-400x270.png",
-    publishedAt: new Date("2026-03-06T03:10:00+07:00"),
-  },
-  {
-    slug: "thang-3-ngap-tran-uu-dai-tai-dau",
-    title: "THÁNG 3 NGẬP TRÀN ƯU ĐÃI TẠI CÔ NGA",
-    excerpt: "Đến Cô Nga thưởng thức món ngon cùng nhiều ưu đãi hấp dẫn trong tháng 3.",
-    content: "Tổng hợp các chương trình ưu đãi tháng 3 tại Bún Quê Cô Nga.",
-    imageUrl: "/apps/uploads/2026/03/image-400x270.png",
-    publishedAt: new Date("2026-03-01T03:17:00+07:00"),
-  },
+] as const;
+
+const legacyArticleSlugs = [
+  "dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon",
+  "nha-moi-42-nguyen-truong-to-moi-ca-nha-ghe-choi",
+  "quay-nong-ha-noi-mon-ngon-moi-nha-dau",
+  "dau-homemade-phan-xich-long-khong-gian-ha-noi-dam-chat-tho",
+  "mua-roi-nuoc-nha-dau-toi-thu-7-hang-tuan",
+  "nha-hang-mon-bac-khong-the-bo-lo-tai-tphcm",
+  "thang-6-nha-dau-ron-rang-uu-dai",
+  "vui-tet-thieu-nhi-nha-dau-co-gi",
+  "tiec-dong-vui-goi-ngay-party-box-dau",
+  "doi-voucher-hoa-trung-qua-cuc-da",
+  "lau-ca-chep-gion-nhung-me-mon-signature-nha-dau",
+  "mung-ngay-8-3-nhan-voucher-xinh-boc-tham-rinh-qua-xin",
+  "thang-3-ngap-tran-uu-dai-tai-dau",
 ] as const;
 
 const featuredArticleHtml = `
-  <h2>NGÔI NHÀ MỚI CỦA CÔ NGA</h2>
-  <p>Ngôi nhà mới của Cô Nga tọa lạc trên con đường Nguyễn Trường Tộ, phường Xóm Chiếu, TP. Hồ Chí Minh mang một dáng vẻ rất riêng. Không còn là những ngôi nhà bề thế 3, 4 tầng lầu với 2 mặt tiền giữa các ngã tư sầm uất, không còn bức tường vàng, mái ngói đen quen thuộc; mà thay vào đó là một không gian ấm cúng hơn, gần Hà Nội hơn.</p>
-  <figure><img src="/apps/uploads/2026/07/IMG_9941-scaled.jpg" alt="Mặt tiền Bún Quê Cô Nga 42 Nguyễn Trường Tộ"><figcaption>Ngôi nhà mới của Cô Nga tại 42 Nguyễn Trường Tộ.</figcaption></figure>
-  <h2>KHÔNG GIAN HÀ NỘI HERITAGE</h2>
-  <p>Bún Quê Cô Nga 42 Nguyễn Trường Tộ giữ nguyên hầu hết kiến trúc của ngôi nhà cũ, không gian một trệt xuyên suốt, mái tôn đen với khung cửa gỗ và bức tường ngả vàng đúng kiểu Cô Nga yêu. Buổi chiều nắng chiếu qua hàng cây, tạo nên một không gian nên thơ, xanh mướt.</p>
-  <figure><img src="/apps/uploads/2026/07/IMG_9935-scaled.jpg" alt="Không gian Hà Nội heritage tại Bún Quê Cô Nga"></figure>
-  <p>Không gian bên trong là những dãy bàn gỗ nâu mà Cô Nga phải đi tìm tận nơi, đặt tận xưởng mới làm ra được cái vibe đúng chất Hà Nội. Những nét trang trí được nhấn nhá khéo léo, thả hồn vào họa tiết vân mây truyền thống và không thể thiếu những con rối nước quen thuộc của nhà Cô Nga.</p>
-  <p><img src="/apps/uploads/2026/07/IMG_9911-scaled.jpg" alt="Dãy bàn gỗ nâu bên trong nhà hàng Bún Quê Cô Nga"></p>
-  <p><img src="/apps/uploads/2026/07/IMG_9920-scaled.jpg" alt="Bàn ăn và khung cửa gỗ tại Bún Quê Cô Nga"></p>
-  <p><img src="/apps/uploads/2026/07/IMG_9917-scaled.jpg" alt="Họa tiết trang trí mang tinh thần Hà Nội"></p>
-  <p><img src="/apps/uploads/2026/07/IMG_9907-scaled.jpg" alt="Không gian nội thất Bún Quê Cô Nga Nguyễn Trường Tộ"></p>
-  <p><img src="/apps/uploads/2026/07/IMG_9905-scaled.jpg" alt="Con rối nước trang trí trong nhà hàng Bún Quê Cô Nga"></p>
-  <h2>THOẢI MÁI VÀ TIỆN NGHI</h2>
-  <p>Không gian nhỏ nhưng thoáng mát nhờ được trang bị máy lạnh, vẫn giữ được sự thoải mái, tiện nghi cho thực khách ghé ăn. Bún Quê Cô Nga 42 Nguyễn Trường Tộ cách không quá xa nhà cũ 104 Hoàng Diệu, chỉ 2 phút đi bộ.</p>
-  <p><img src="/apps/uploads/2026/07/DSC03132-scaled.jpg" alt="Không gian ăn uống thoáng mát tại Bún Quê Cô Nga"></p>
-  <p><img src="/apps/uploads/2026/07/DSC03089-scaled.jpg" alt="Thực khách dùng bữa tại Bún Quê Cô Nga Nguyễn Trường Tộ"></p>
-  <h2>HƯƠNG VỊ QUEN KHÔNG ĐỔI</h2>
-  <p>Nhà mới, nhưng vẫn là những món Cô Nga khách hàng thương mến suốt bao năm: mẹt bún đậu với bát mắm tôm đánh bông, nồi lẩu riêu cua bắp bò sườn sụn nghi ngút khói, bánh gối, bánh tôm, nem chua rán hay ly chè Cô Nga nhâm nhi mỗi chiều.</p>
-  <p><img src="/apps/uploads/2026/07/Untitled-3-03-scaled.png" alt="Mẹt bún đậu và các món ngon quen thuộc của Bún Quê Cô Nga"></p>
-  <p><img src="/apps/uploads/2026/06/IMG_2101-scaled.jpg" alt="Món ngon nhà Bún Quê Cô Nga"></p>
-  <p style="color:#b34b29"><strong>Mời bạn ghé căn nhà mới của Cô Nga tại 42 Nguyễn Trường Tộ, phường Xóm Chiếu, TP. Hồ Chí Minh nhé!</strong></p>
+  <h2>KHAI TRƯƠNG BÚN QUÊ CÔ NGA TẠI BÀU CÁT 6</h2>
+  <p>Bún Quê Cô Nga chính thức mở cửa tại Lô 006, Chung cư Bàu Cát 1, đường Bàu Cát 6, phường Tân Bình, TP.HCM. Quán phục vụ các món bún mắm, bún nước lèo và bánh tráng cuốn - gỏi theo phong cách miền Trung.</p>
+  <figure><img src="/apps/uploads/2026/07/IMG_9911-scaled.jpg" alt="Không gian Bún Quê Cô Nga"><figcaption>Không gian ấm cúng tại Bún Quê Cô Nga.</figcaption></figure>
+  <h2>KHÔNG PHỤ GIA, KHÔNG CHẤT BẢO QUẢN</h2>
+  <p>"Mỗi ngày ăn sạch, là một ngày an" là cam kết xuyên suốt của Bún Quê Cô Nga: bún tươi làm mới mỗi ngày, nguyên liệu chọn lọc, không phụ gia và không chất bảo quản.</p>
+  <p><img src="/uploads/menu/bun-mam.jpg" alt="Bún mắm tại Bún Quê Cô Nga"></p>
+  <p><img src="/uploads/menu/bun-nuoc-leo.jpg" alt="Bún nước lèo tại Bún Quê Cô Nga"></p>
+  <p><img src="/uploads/menu/banh-trang-cuon-goi.jpg" alt="Bánh tráng cuốn - gỏi tại Bún Quê Cô Nga"></p>
+  <h2>GIỜ MỞ CỬA</h2>
+  <p>Quán phục vụ từ 06:00 đến 19:00 mỗi ngày. Liên hệ đặt bàn qua số điện thoại 0945.753.168.</p>
+  <p><img src="/apps/uploads/2026/07/IMG_9920-scaled.jpg" alt="Không gian dùng bữa tại Bún Quê Cô Nga"></p>
+  <p style="color:#b34b29"><strong>Mời bạn ghé Bún Quê Cô Nga tại Bàu Cát 6, phường Tân Bình, TP.HCM nhé!</strong></p>
 `;
 
-const jobs = [
-  ["ke-toan-quan-2", "[QUẬN 2] BÚN QUÊ CÔ NGA TUYỂN DỤNG KẾ TOÁN", "/apps/uploads/2023/02/ktwweb-400x270.png", "Đã có kinh nghiệm trong lĩnh vực sản xuất, nhà hàng; biết tính giá thành và quản lý chứng từ."],
-  ["content-team-leader", "TUYỂN DỤNG CONTENT TEAM LEADER", "/apps/uploads/2023/02/tuyển-dụng-website-400x270.png", "Lập kế hoạch nội dung trên các kênh truyền thông và phối hợp sản xuất ấn phẩm nhận diện."],
-  ["nhan-vien-bao-tri", "[NGƯNG TUYỂN DỤNG] – NHÂN VIÊN BẢO TRÌ", "/apps/uploads/2022/06/2-400x270.png", "Trực tiếp xử lý các vấn đề kỹ thuật, bảo hành và bảo trì chuỗi nhà hàng."],
-  ["media-executive", "BÚN QUÊ CÔ NGA ĐANG CHIÊU MỘ NHÂN TÀI – VỊ TRÍ MEDIA EXECUTIVE", "/apps/uploads/2022/04/web-media-400x270.jpg", "Chịu trách nhiệm sản xuất hình ảnh món ăn và hoạt động của chuỗi nhà hàng."],
-  ["graphic-designer", "CÔ NGA TUYỂN ĐÌ – ZAI, ẠP – LAI NGAY KẺO LỠ", "/apps/uploads/2022/04/wb-400x270.jpg", "Lên kế hoạch và thiết kế các ấn phẩm nhận diện thương hiệu nhà Cô Nga."],
-  ["phuc-vu-da-nang", "CÔ NGA TÌM NGƯỜI NHÀ – VỊ TRÍ PHỤC VỤ ĐA NĂNG", "/apps/uploads/2021/10/6-400x270.png", "Tìm đồng đội phục vụ đa năng cho các chi nhánh Bún Quê Cô Nga."],
-  ["bep-trung-tam-phu-bep", "CÔ NGA TÌM NGƯỜI NHÀ – VỊ TRÍ BẾP TRUNG TÂM & PHỤ BẾP", "/apps/uploads/2021/10/4-400x270.png", "Tìm đồng đội cho bếp trung tâm và vị trí phụ bếp."],
-  ["gia-dinh-dau-homemade-tim-nguoi-nha", "GIA ĐÌNH BÚN QUÊ CÔ NGA TÌM NGƯỜI NHÀ", "/apps/uploads/2020/07/tuyendungWEB-02-400x270.jpg", "Chúng tôi tìm kiếm những người đồng nghiệp cùng chia sẻ đam mê văn hóa ẩm thực Việt Nam."],
+const legacyBranchSlugs = [
+  "nguyen-gia-tri",
+  "phu-my-hung",
+  "quoc-huong",
+  "dong-den",
+  "nguyen-truong-to",
+  "nguyen-van-trang",
+  "phan-xich-long",
+  "hong-ha",
 ] as const;
 
 async function main() {
+  // Dọn các chi nhánh giả của thực đơn cũ — quán chỉ có một địa chỉ thật.
+  await prisma.branch.deleteMany({
+    where: { slug: { in: [...legacyBranchSlugs] } },
+  });
+
   for (const [index, [slug, name, address, phone, latitude, longitude]] of branches.entries()) {
     await prisma.branch.upsert({
       where: { slug },
@@ -305,21 +293,45 @@ async function main() {
     },
   });
 
-  const adminEmail = process.env.ADMIN_SEED_EMAIL ?? "admin@dauhomemade.local";
+  const adminEmail = process.env.ADMIN_SEED_EMAIL ?? "admin@bunqueconga.com";
+  const legacyAdminEmail = "admin@dauhomemade.local";
   const adminPasswordHash = await hashPassword(
-    process.env.ADMIN_SEED_PASSWORD ?? "DauAdmin123!",
+    process.env.ADMIN_SEED_PASSWORD ?? "Admin123!",
   );
-  await prisma.user.upsert({
-    where: { email: adminEmail },
-    update: { role: "admin", active: true },
-    create: {
-      email: adminEmail,
-      passwordHash: adminPasswordHash,
-      fullName: "Quản trị viên",
-      phone: "",
-      role: "admin",
-      active: true,
-    },
+  const [legacyAdmin, existingNewAdmin] = await Promise.all([
+    prisma.user.findUnique({ where: { email: legacyAdminEmail } }),
+    prisma.user.findUnique({ where: { email: adminEmail } }),
+  ]);
+  if (legacyAdmin && !existingNewAdmin && legacyAdmin.email !== adminEmail) {
+    // Đổi tên tài khoản admin cũ sang email mới, giữ nguyên mật khẩu hiện có.
+    await prisma.user.update({
+      where: { id: legacyAdmin.id },
+      data: { email: adminEmail, role: "admin", active: true },
+    });
+  } else {
+    await prisma.user.upsert({
+      where: { email: adminEmail },
+      update: { role: "admin", active: true, passwordHash: adminPasswordHash },
+      create: {
+        email: adminEmail,
+        passwordHash: adminPasswordHash,
+        fullName: "Quản trị viên",
+        phone: "",
+        role: "admin",
+        active: true,
+      },
+    });
+  }
+
+  // Dọn thực đơn "bún đậu" cũ trước khi nạp thực đơn thật ở trên.
+  await prisma.cartItem.deleteMany({
+    where: { product: { slug: { in: [...legacyProductSlugs] } } },
+  });
+  await prisma.product.deleteMany({
+    where: { slug: { in: [...legacyProductSlugs] } },
+  });
+  await prisma.productCategory.deleteMany({
+    where: { slug: { in: [...legacyCategorySlugs] } },
   });
 
   for (const [index, [slug, name]] of productCategories.entries()) {
@@ -335,9 +347,9 @@ async function main() {
     const categoryName =
       productCategories.find(([candidate]) => candidate === categorySlug)?.[1] ?? "";
     const featured =
-      slug === "cha-muc" ||
-      slug === "bun-dau-homemade-2" ||
-      slug === "bun-dau-homemade-1";
+      slug === "bun-dac-biet" ||
+      slug === "bun-mam-nem-thap-cam" ||
+      slug === "goi-tai-heo";
     await prisma.product.upsert({
       where: { slug },
       update: {
@@ -369,10 +381,14 @@ async function main() {
     });
   }
 
+  // Dọn bài viết "bún đậu" cũ — quán chỉ đăng bài mới xoay quanh bún.
+  await prisma.article.deleteMany({
+    where: { slug: { in: [...legacyArticleSlugs] } },
+  });
+
   for (const article of articles) {
     const content =
-      article.slug ===
-      "dau-42-nguyen-truong-to-khong-gian-ha-noi-heritage-giua-long-sai-gon"
+      article.slug === "khai-truong-bun-que-co-nga-bau-cat-6"
         ? featuredArticleHtml
         : `<p>${article.content}</p><p><img src="${article.imageUrl}" alt="${article.title}"></p>`;
     const articleData = {
@@ -389,24 +405,6 @@ async function main() {
       update: articleData,
       create: {
         ...articleData,
-        published: true,
-      },
-    });
-  }
-
-  for (const [slug, title, imageUrl, description] of jobs) {
-    await prisma.jobPosting.upsert({
-      where: { slug },
-      update: { title, imageUrl, description, published: true },
-      create: {
-        slug,
-        title,
-        imageUrl,
-        description,
-        content: description,
-        location: "TP. Hồ Chí Minh",
-        department: "Bún Quê Cô Nga",
-        employmentType: "full-time",
         published: true,
       },
     });
@@ -434,7 +432,7 @@ async function main() {
   });
 
   console.log(
-    `Đã seed ${branches.length} chi nhánh, ${productCategories.length} danh mục, ${products.length} sản phẩm, ${articles.length} bài viết, ${jobs.length} tin tuyển dụng và tài khoản demo.`,
+    `Đã seed ${branches.length} chi nhánh, ${productCategories.length} danh mục, ${products.length} sản phẩm, ${articles.length} bài viết và tài khoản demo.`,
   );
 }
 

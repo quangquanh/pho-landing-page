@@ -2,18 +2,17 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import styles from "./admin-shell.module.css";
-import { text, useAdminFetch } from "./admin-helpers";
+import { AdminMessage, text, useAdminFetch, useAdminMessage } from "./admin-helpers";
 
 export function SettingsFormClient() {
   const adminFetch = useAdminFetch();
   const [settings, setSettings] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
+  const { message, isError, setSuccess, setError, clear } = useAdminMessage();
 
   const load = useCallback(async () => {
     setLoading(true);
-    setError("");
+    clear();
     try {
       const payload = await adminFetch<{ data: Record<string, string> }>("/api/site-settings");
       setSettings(payload.data);
@@ -32,8 +31,7 @@ export function SettingsFormClient() {
 
   const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setMessage("");
-    setError("");
+    clear();
     const data = new FormData(event.currentTarget);
     try {
       await adminFetch("/api/site-settings", {
@@ -45,7 +43,7 @@ export function SettingsFormClient() {
         }),
       });
       await load();
-      setMessage("Đã lưu thiết lập.");
+      setSuccess("Đã lưu thiết lập.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không thể lưu thiết lập.");
     }
@@ -56,7 +54,7 @@ export function SettingsFormClient() {
       <div className={styles.sectionTitle}>
         <h2>Thiết lập bán hàng</h2>
       </div>
-      {error ? <div className={styles.notice}>{error}</div> : null}
+      <AdminMessage message={message} isError={isError} />
       {loading ? (
         <div className={styles.loadingState}>Đang tải…</div>
       ) : (
@@ -90,7 +88,6 @@ export function SettingsFormClient() {
             </label>
             <button className={styles.button}>Lưu thiết lập</button>
           </form>
-          {message ? <p className={styles.empty}>{message}</p> : null}
         </section>
       )}
     </>

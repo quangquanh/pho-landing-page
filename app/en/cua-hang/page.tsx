@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
-import CuaHangContentEn from "@/components/site/cua-hang-content-en";
-import SitePageEn from "@/components/site/site-page-en";
-import StoreMapRuntimeEn from "@/components/site/store-map-runtime-en";
+import StaticContentPage from "@/components/site/static-content-page";
+import StoreMapRuntime from "@/components/site/store-map-runtime";
 import { listBranches } from "@/src/server/repositories/site";
+import { translateBranch } from "@/src/i18n/en-content";
+import { t } from "@/src/i18n/dictionary";
 
 export const metadata: Metadata = {
   title: "Our Stores | Bún Quê Cô Nga",
-  alternates: { languages: { vi: "/cua-hang", en: "/en/cua-hang" } },
+  description: t("en", "storeDescription"),
+  alternates: { canonical: "/en/cua-hang", languages: { vi: "/cua-hang", en: "/en/cua-hang" } },
+  openGraph: {
+    type: "website",
+    title: "Our Stores | Bún Quê Cô Nga",
+    description: t("en", "storeDescription"),
+    url: "/en/cua-hang",
+    images: [{ url: "/og-default.jpg", alt: "Bún Quê Cô Nga" }],
+  },
 };
 
-const BODY_CLASS =
-  "wp-singular page-template page-template-page-cua-hang page-template-page-cua-hang-php page page-id-12 wp-custom-logo wp-theme-bundau wp-child-theme-bundau-child theme-bundau woocommerce-no-js woocommerce-active";
-
 export default async function StoresPageEn() {
-  const branches = await listBranches({ published: true });
+  const branchesVi = await listBranches({ published: true });
+  const branches = branchesVi.map((branch) => translateBranch(branch, "en"));
   const jsonLd = branches.map((branch) => ({
     "@context": "https://schema.org",
     "@type": "Restaurant",
@@ -36,10 +43,8 @@ export default async function StoresPageEn() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <SitePageEn bodyClass={BODY_CLASS}>
-        <CuaHangContentEn />
-      </SitePageEn>
-      <StoreMapRuntimeEn branches={branches} />
+      <StaticContentPage slug="cua-hang" locale="en" />
+      <StoreMapRuntime branches={branches} locale="en" />
     </>
   );
 }

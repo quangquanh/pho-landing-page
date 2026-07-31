@@ -4,7 +4,10 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import styles from "./article-editor.module.css";
+import styles from "./admin-shell.module.css";
+import commonStyles from "./admin-editor-controls.module.css";
+import editorStyles from "./product-editor.module.css";
+import { AdminMessage, useAdminMessage } from "./admin-helpers";
 
 type ProductForm = {
   name: string;
@@ -67,7 +70,7 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
   const [loading, setLoading] = useState(Boolean(productSlug));
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [message, setMessage] = useState("");
+  const { message, isError, setSuccess, setError, clear } = useAdminMessage();
 
   useEffect(() => {
     fetch("/api/product-categories?includeUnpublished=true", { credentials: "include" })
@@ -97,7 +100,7 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
           price: String(product.price ?? ""),
           comparePrice: product.comparePrice != null ? String(product.comparePrice) : "",
           sku: product.sku ?? "",
-          categorySlug: product.categorySlug ?? "",
+          categorySlug: product.categoryRecord?.slug ?? "",
           imageUrl: product.imageUrl ?? "",
           images: Array.isArray(product.images) ? product.images.join("\n") : "",
           featured: Boolean(product.featured),
@@ -108,10 +111,11 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
         });
       })
       .catch((error: Error) => {
-        if (error.name !== "AbortError") setMessage(error.message);
+        if (error.name !== "AbortError") setError(error.message);
       })
       .finally(() => setLoading(false));
     return () => controller.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productSlug]);
 
   function updateField<K extends keyof ProductForm>(key: K, value: ProductForm[K]) {
@@ -125,9 +129,9 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
     try {
       const image = await uploadImage(file);
       updateField("imageUrl", image.url);
-      setMessage("Đã upload ảnh đại diện.");
+      setSuccess("Đã upload ảnh đại diện.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể upload ảnh.");
+      setError(error instanceof Error ? error.message : "Không thể upload ảnh.");
     } finally {
       setUploading(false);
       if (featuredImageInput.current) featuredImageInput.current.value = "";
@@ -141,9 +145,9 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
       const images = await Promise.all(Array.from(files).map((file) => uploadImage(file)));
       const existing = form.images.split("\n").map((line) => line.trim()).filter(Boolean);
       updateField("images", [...existing, ...images.map((image) => image.url)].join("\n"));
-      setMessage(`Đã thêm ${images.length} ảnh vào album.`);
+      setSuccess(`Đã thêm ${images.length} ảnh vào album.`);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể upload ảnh.");
+      setError(error instanceof Error ? error.message : "Không thể upload ảnh.");
     } finally {
       setUploading(false);
       if (albumImageInput.current) albumImageInput.current.value = "";
@@ -153,7 +157,7 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
   async function saveProduct(event: React.FormEvent) {
     event.preventDefault();
     setSaving(true);
-    setMessage("");
+    clear();
     try {
       const payload = {
         name: form.name,
@@ -186,13 +190,13 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
       if (!response.ok) {
         throw new Error(result?.error?.message || "Không thể lưu sản phẩm.");
       }
-      setMessage("Đã lưu sản phẩm thành công.");
+      setSuccess("Đã lưu sản phẩm thành công.");
       if (!productSlug) {
         router.replace(`/admin/products/${result.data.slug}`);
       }
       router.refresh();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Không thể lưu sản phẩm.");
+      setError(error instanceof Error ? error.message : "Không thể lưu sản phẩm.");
     } finally {
       setSaving(false);
     }
@@ -200,198 +204,257 @@ export function ProductEditor({ productSlug }: { productSlug?: string }) {
 
   const albumUrls = form.images.split("\n").map((line) => line.trim()).filter(Boolean);
 
+  if (loading) {
+    return <div className={styles.loadingState}>Đang tải…</div>;
+  }
+
   return (
-    <main className={styles.adminPage}>
-      <form className={styles.editorShell} onSubmit={saveProduct}>
-        <header className={styles.adminHeader}>
-          <div>
-            <span className={styles.eyebrow}>Bún Quê Cô Nga CMS</span>
-            <h1>{productSlug ? "Chỉnh sửa sản phẩm" : "Tạo sản phẩm mới"}</h1>
-          </div>
-          <div className={styles.headerActions}>
-            <Link href="/admin/products">← Danh sách sản phẩm</Link>
-            {productSlug && (
-              <a href={`/san-pham/${form.slug || productSlug}`} target="_blank" rel="noreferrer">
-                Xem sản phẩm
-              </a>
-            )}
-            <button type="submit" disabled={saving || loading}>
-              {saving ? "Đang lưu…" : "Lưu sản phẩm"}
-            </button>
-          </div>
-        </header>
+    <form onSubmit={saveProduct}>
+      <div className={styles.sectionTitle}>
+        <h2>{productSlug ? "Chỉnh sửa sản phẩm" : "Tạo sản phẩm mới"}</h2>
+        <div className={styles.rowActions}>
+          <Link className={styles.buttonGhost} href="/admin/products">
+            ← Danh sách sản phẩm
+          </Link>
+          {productSlug ? (
+            <a
+              className={styles.buttonGhost}
+              href={`/san-pham/${form.slug || productSlug}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Xem sản phẩm
+            </a>
+          ) : null}
+          <button className={styles.button} type="submit" disabled={saving}>
+            {saving ? "Đang lưu…" : "Lưu sản phẩm"}
+          </button>
+        </div>
+      </div>
 
-        {message && <div className={styles.notice}>{message}</div>}
+      <AdminMessage message={message} isError={isError} />
 
-        <div className={styles.workspace}>
-          <section className={styles.mainColumn}>
+      <div className={commonStyles.workspace}>
+        <div className={commonStyles.mainColumn}>
+          <section className={styles.panel}>
+            <h2>Thông tin cơ bản</h2>
             <input
-              className={styles.titleInput}
+              className={commonStyles.titleInput}
               value={form.name}
               onChange={(event) => updateField("name", event.target.value)}
               placeholder="Tên món"
               required
             />
             <input
-              className={styles.slugInput}
+              className={commonStyles.slugInput}
               value={form.slug}
               onChange={(event) => updateField("slug", event.target.value)}
               placeholder="duong-dan-san-pham"
             />
-
-            <label className={styles.field}>
-              <span>Mô tả ngắn</span>
-              <textarea
-                value={form.description}
-                onChange={(event) => updateField("description", event.target.value)}
-                rows={4}
-              />
-            </label>
-
-            <label className={styles.field}>
-              <span>Mô tả chi tiết</span>
-              <textarea
-                value={form.content}
-                onChange={(event) => updateField("content", event.target.value)}
-                rows={10}
-              />
-            </label>
-
-            <section className={styles.panel} style={{ marginTop: 17, padding: 14 }}>
-              <h2>Album ảnh</h2>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))", gap: 10, marginBottom: 10 }}>
-                {albumUrls.map((url, index) => (
-                  <div key={`${url}-${index}`} style={{ position: "relative" }}>
-                    <img src={url} alt="" style={{ width: "100%", height: 90, objectFit: "cover" }} />
-                    <button
-                      type="button"
-                      aria-label="Xóa ảnh"
-                      onClick={() =>
-                        updateField(
-                          "images",
-                          albumUrls.filter((_, itemIndex) => itemIndex !== index).join("\n"),
-                        )
-                      }
-                      style={{ position: "absolute", top: 2, right: 2 }}
-                    >
-                      ×
-                    </button>
-                  </div>
-                ))}
-              </div>
-              <button type="button" onClick={() => albumImageInput.current?.click()}>
-                Thêm ảnh vào album
-              </button>
-              <input
-                ref={albumImageInput}
-                hidden
-                type="file"
-                accept="image/*"
-                multiple
-                onChange={(event) => void addAlbumImages(event.target.files)}
-              />
-              {uploading ? <p>Đang upload ảnh…</p> : null}
-            </section>
           </section>
 
-          <aside className={styles.sidebar}>
-            <section className={styles.panel}>
-              <h2>Xuất bản</h2>
+          <section className={styles.panel}>
+            <h2>Mô tả</h2>
+            <div className={styles.form}>
               <label>
-                <input
-                  type="checkbox"
-                  checked={form.published}
-                  onChange={(event) => updateField("published", event.target.checked)}
+                Mô tả ngắn
+                <textarea
+                  className={styles.control}
+                  value={form.description}
+                  onChange={(event) => updateField("description", event.target.value)}
+                  rows={3}
                 />
-                Đang bán
               </label>
               <label>
-                <input
-                  type="checkbox"
-                  checked={form.featured}
-                  onChange={(event) => updateField("featured", event.target.checked)}
+                Mô tả chi tiết
+                <textarea
+                  className={styles.control}
+                  value={form.content}
+                  onChange={(event) => updateField("content", event.target.value)}
+                  rows={8}
                 />
-                Nổi bật
               </label>
-              <label className={styles.field}>
-                <span>Thứ tự hiển thị</span>
+            </div>
+          </section>
+
+          <section className={styles.panel}>
+            <h2>Album ảnh</h2>
+            <div className={editorStyles.albumGrid}>
+              {albumUrls.map((url, index) => (
+                <div className={editorStyles.albumItem} key={`${url}-${index}`}>
+                  <img src={url} alt="" />
+                  <button
+                    type="button"
+                    className={editorStyles.albumRemove}
+                    aria-label="Xóa ảnh"
+                    onClick={() =>
+                      updateField(
+                        "images",
+                        albumUrls.filter((_, itemIndex) => itemIndex !== index).join("\n"),
+                      )
+                    }
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+            <button
+              type="button"
+              className={styles.buttonGhost}
+              onClick={() => albumImageInput.current?.click()}
+            >
+              + Thêm ảnh vào album
+            </button>
+            <input
+              ref={albumImageInput}
+              hidden
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={(event) => void addAlbumImages(event.target.files)}
+            />
+            {uploading ? <p className={editorStyles.uploadHint}>Đang upload ảnh…</p> : null}
+          </section>
+        </div>
+
+        <aside className={commonStyles.sidebar}>
+          <section className={styles.panel}>
+            <h2>Xuất bản</h2>
+            <label className={commonStyles.checkboxRow}>
+              <input
+                type="checkbox"
+                checked={form.published}
+                onChange={(event) => updateField("published", event.target.checked)}
+              />
+              Đang bán
+            </label>
+            <label className={commonStyles.checkboxRow}>
+              <input
+                type="checkbox"
+                checked={form.featured}
+                onChange={(event) => updateField("featured", event.target.checked)}
+              />
+              Nổi bật
+            </label>
+            <div className={styles.form}>
+              <label>
+                Thứ tự hiển thị
                 <input
+                  className={styles.control}
                   type="number"
                   value={form.sortOrder}
                   onChange={(event) => updateField("sortOrder", event.target.value)}
                 />
               </label>
-            </section>
+            </div>
+          </section>
 
-            <section className={styles.panel}>
-              <h2>Danh mục</h2>
-              <select
-                value={form.categorySlug}
-                onChange={(event) => updateField("categorySlug", event.target.value)}
-              >
-                <option value="">Chưa phân loại</option>
-                {categories.map((category) => (
-                  <option key={category.slug} value={category.slug}>
-                    {category.name}
-                  </option>
-                ))}
-              </select>
-            </section>
+          <section className={styles.panel}>
+            <h2>Danh mục</h2>
+            <select
+              className={styles.control}
+              value={form.categorySlug}
+              onChange={(event) => updateField("categorySlug", event.target.value)}
+            >
+              <option value="">Chưa phân loại</option>
+              {categories.map((category) => (
+                <option key={category.slug} value={category.slug}>
+                  {category.name}
+                </option>
+              ))}
+            </select>
+          </section>
 
-            <section className={styles.panel}>
-              <h2>Ảnh đại diện</h2>
-              {form.imageUrl && <img className={styles.featuredPreview} src={form.imageUrl} alt="" />}
-              <button type="button" onClick={() => featuredImageInput.current?.click()}>Chọn ảnh đại diện</button>
-              <input ref={featuredImageInput} hidden type="file" accept="image/*" onChange={(event) => void selectFeaturedImage(event.target.files)} />
-              <input value={form.imageUrl} onChange={(event) => updateField("imageUrl", event.target.value)} placeholder="/uploads/anh.jpg" />
-            </section>
+          <section className={styles.panel}>
+            <h2>Ảnh đại diện</h2>
+            {form.imageUrl ? (
+              <img className={commonStyles.featuredPreview} src={form.imageUrl} alt="" />
+            ) : (
+              <div className={commonStyles.featuredEmpty}>Chưa có ảnh</div>
+            )}
+            <button
+              type="button"
+              className={styles.buttonGhost}
+              style={{ width: "100%", marginBottom: 8 }}
+              onClick={() => featuredImageInput.current?.click()}
+            >
+              Chọn ảnh đại diện
+            </button>
+            <input
+              ref={featuredImageInput}
+              hidden
+              type="file"
+              accept="image/*"
+              onChange={(event) => void selectFeaturedImage(event.target.files)}
+            />
+            <input
+              className={styles.control}
+              style={{ width: "100%" }}
+              value={form.imageUrl}
+              onChange={(event) => updateField("imageUrl", event.target.value)}
+              placeholder="/uploads/anh.jpg"
+            />
+          </section>
 
-            <section className={styles.panel}>
-              <h2>Giá & kho</h2>
-              <label className={styles.field}>
-                <span>Giá bán (₫)</span>
-                <input
-                  type="number"
-                  min="0"
-                  value={form.price}
-                  onChange={(event) => updateField("price", event.target.value)}
-                  required
-                />
-              </label>
-              <label className={styles.field}>
-                <span>Giá so sánh (₫, để trống nếu không có)</span>
-                <input
-                  type="number"
-                  min="0"
-                  value={form.comparePrice}
-                  onChange={(event) => updateField("comparePrice", event.target.value)}
-                />
-              </label>
-              <label className={styles.field}>
-                <span>SKU</span>
-                <input value={form.sku} onChange={(event) => updateField("sku", event.target.value)} />
-              </label>
-              <label className={styles.field}>
-                <span>Tồn kho</span>
-                <input
-                  type="number"
-                  min="0"
-                  value={form.stock}
-                  onChange={(event) => updateField("stock", event.target.value)}
-                />
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={form.trackInventory}
-                  onChange={(event) => updateField("trackInventory", event.target.checked)}
-                />
-                Theo dõi tồn kho
-              </label>
-            </section>
-          </aside>
-        </div>
-      </form>
-    </main>
+          <section className={styles.panel}>
+            <h2>Giá &amp; kho</h2>
+            <div className={styles.form}>
+              <div className={styles.formRow}>
+                <label>
+                  Giá bán (₫)
+                  <input
+                    className={styles.control}
+                    type="number"
+                    min="0"
+                    value={form.price}
+                    onChange={(event) => updateField("price", event.target.value)}
+                    required
+                  />
+                </label>
+                <label>
+                  Giá so sánh (₫)
+                  <input
+                    className={styles.control}
+                    type="number"
+                    min="0"
+                    value={form.comparePrice}
+                    onChange={(event) => updateField("comparePrice", event.target.value)}
+                  />
+                </label>
+              </div>
+              <div className={styles.formRow}>
+                <label>
+                  SKU
+                  <input
+                    className={styles.control}
+                    value={form.sku}
+                    onChange={(event) => updateField("sku", event.target.value)}
+                  />
+                </label>
+                <label>
+                  Tồn kho
+                  <input
+                    className={styles.control}
+                    type="number"
+                    min="0"
+                    value={form.stock}
+                    onChange={(event) => updateField("stock", event.target.value)}
+                  />
+                </label>
+              </div>
+            </div>
+            <label className={commonStyles.checkboxRow}>
+              <input
+                type="checkbox"
+                checked={form.trackInventory}
+                onChange={(event) => updateField("trackInventory", event.target.checked)}
+              />
+              Theo dõi tồn kho
+            </label>
+          </section>
+        </aside>
+      </div>
+    </form>
   );
 }
