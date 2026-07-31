@@ -1,12 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  useEffect,
-  useState,
-  type FormEvent,
-  type ReactNode,
-} from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import {
   createOrder,
   getCart,
@@ -18,10 +13,7 @@ import {
   type CheckoutQuote,
   type CustomerOrder,
 } from "@/src/client/api";
-import {
-  CART_UPDATED_EVENT,
-  publishCart,
-} from "@/components/site/use-cart";
+import { CART_UPDATED_EVENT, publishCart } from "@/components/site/use-cart";
 import { showToast } from "@/components/site/toast";
 
 const emptyCart: Cart = { items: [], itemCount: 0, total: 0 };
@@ -56,7 +48,13 @@ function useCartState() {
   return [cart, setCart] as const;
 }
 
-function PageFrame({ title, children }: { title: string; children: ReactNode }) {
+function PageFrame({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
   return (
     <>
       <div className="space-top" />
@@ -67,9 +65,13 @@ function PageFrame({ title, children }: { title: string; children: ReactNode }) 
               <div className="border_gray">
                 <div className="border_line" />
                 <div className="wrap_title">
-                  <div className="title_red none_meta"><h1>{title}</h1></div>
+                  <div className="title_red none_meta">
+                    <h1>{title}</h1>
+                  </div>
                 </div>
-                <div className="entry-content"><div className="woocommerce">{children}</div></div>
+                <div className="entry-content">
+                  <div className="woocommerce">{children}</div>
+                </div>
               </div>
             </div>
           </div>
@@ -83,12 +85,21 @@ export function CartPageContent() {
   const [cart, setCart] = useCartState();
   const [busyItem, setBusyItem] = useState<number | null>(null);
 
-  if (!cart) return <PageFrame title="Giỏ hàng"><p>Đang tải giỏ hàng...</p></PageFrame>;
+  if (!cart)
+    return (
+      <PageFrame title="Giỏ hàng">
+        <p>Đang tải giỏ hàng...</p>
+      </PageFrame>
+    );
   if (!cart.items.length) {
     return (
       <PageFrame title="Giỏ hàng">
         <div className="cart-empty woocommerce-info">Giỏ hàng đang trống.</div>
-        <p className="return-to-shop"><Link className="button wc-backward" href="/menu">Xem thực đơn</Link></p>
+        <p className="return-to-shop">
+          <Link className="button wc-backward" href="/menu">
+            Xem thực đơn
+          </Link>
+        </p>
       </PageFrame>
     );
   }
@@ -100,7 +111,9 @@ export function CartPageContent() {
       setCart(data);
       publishCart(data);
     } catch (error) {
-      showToast(error instanceof Error ? error.message : "Không thể cập nhật giỏ hàng.");
+      showToast(
+        error instanceof Error ? error.message : "Không thể cập nhật giỏ hàng.",
+      );
     } finally {
       setBusyItem(null);
     }
@@ -122,12 +135,25 @@ export function CartPageContent() {
   return (
     <PageFrame title="Giỏ hàng">
       <table className="shop_table shop_table_responsive cart woocommerce-cart-form__contents">
-        <thead><tr><th>Món</th><th>Giá</th><th>Số lượng</th><th>Tạm tính</th><th /></tr></thead>
+        <thead>
+          <tr>
+            <th>Món</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Tạm tính</th>
+            <th />
+          </tr>
+        </thead>
         <tbody>
           {cart.items.map((item) => (
-            <tr className="woocommerce-cart-form__cart-item cart_item" key={item.id}>
+            <tr
+              className="woocommerce-cart-form__cart-item cart_item"
+              key={item.id}
+            >
               <td className="product-name">
-                <Link href={`/san-pham/${item.product.slug}`}>{item.product.name}</Link>
+                <Link href={`/san-pham/${item.product.slug}`}>
+                  {item.product.name}
+                </Link>
               </td>
               <td>{formatPrice(item.unitPrice)}</td>
               <td>
@@ -142,22 +168,41 @@ export function CartPageContent() {
                   disabled={busyItem === item.id}
                   onBlur={(event) => {
                     const quantity = Number(event.currentTarget.value);
-                    if (Number.isInteger(quantity) && quantity > 0 && quantity !== item.quantity) {
+                    if (
+                      Number.isInteger(quantity) &&
+                      quantity > 0 &&
+                      quantity !== item.quantity
+                    ) {
                       void changeQuantity(item.id, quantity);
                     }
                   }}
                 />
               </td>
               <td>{formatPrice(item.lineTotal)}</td>
-              <td><button className="button" disabled={busyItem === item.id} onClick={() => void remove(item.id)}>×</button></td>
+              <td>
+                <button
+                  className="button"
+                  disabled={busyItem === item.id}
+                  onClick={() => void remove(item.id)}
+                >
+                  ×
+                </button>
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
       <div className="cart_totals">
         <h2>Tổng giỏ hàng</h2>
-        <p className="order-total"><strong>{formatPrice(cart.total)}</strong></p>
-        <Link href="/thanh-toan" className="checkout-button button alt wc-forward">Tiến hành thanh toán</Link>
+        <p className="order-total">
+          <strong>{formatPrice(cart.total)}</strong>
+        </p>
+        <Link
+          href="/thanh-toan"
+          className="checkout-button button alt wc-forward"
+        >
+          Tiến hành thanh toán
+        </Link>
       </div>
     </PageFrame>
   );
@@ -168,7 +213,9 @@ export function CheckoutPageContent() {
   const [submitting, setSubmitting] = useState(false);
   const [orderNumber, setOrderNumber] = useState("");
   const [orderPhone, setOrderPhone] = useState("");
-  const [shippingMethod, setShippingMethod] = useState<"delivery" | "pickup">("delivery");
+  const [shippingMethod, setShippingMethod] = useState<"delivery" | "pickup">(
+    "delivery",
+  );
   const [couponDraft, setCouponDraft] = useState("");
   const [couponCode, setCouponCode] = useState("");
   const [quote, setQuote] = useState<CheckoutQuote | null>(null);
@@ -183,7 +230,9 @@ export function CheckoutPageContent() {
       .catch((error) => {
         if (active) {
           setQuote(null);
-          showToast(error instanceof Error ? error.message : "Không thể tính đơn hàng.");
+          showToast(
+            error instanceof Error ? error.message : "Không thể tính đơn hàng.",
+          );
         }
       });
     return () => {
@@ -195,7 +244,8 @@ export function CheckoutPageContent() {
     return (
       <PageFrame title="Đặt hàng thành công">
         <div className="woocommerce-message" role="status">
-          Mã đơn hàng của bạn là <strong>{orderNumber}</strong>. Nhà Đậu sẽ sớm liên hệ xác nhận.
+          Mã đơn hàng của bạn là <strong>{orderNumber}</strong>. Bún quê cô Nga
+          sẽ sớm liên hệ xác nhận.
         </div>
         <p className="checkout-success-actions">
           <Link
@@ -204,18 +254,29 @@ export function CheckoutPageContent() {
           >
             Theo dõi đơn hàng
           </Link>{" "}
-          <Link href="/menu" className="button">Tiếp tục xem món</Link>
+          <Link href="/menu" className="button">
+            Tiếp tục xem món
+          </Link>
         </p>
       </PageFrame>
     );
   }
 
-  if (!cart) return <PageFrame title="Thanh toán"><p>Đang tải giỏ hàng...</p></PageFrame>;
+  if (!cart)
+    return (
+      <PageFrame title="Thanh toán">
+        <p>Đang tải giỏ hàng...</p>
+      </PageFrame>
+    );
   if (!cart.items.length) {
     return (
       <PageFrame title="Thanh toán">
         <div className="woocommerce-info">Giỏ hàng đang trống.</div>
-        <p><Link href="/menu" className="button">Chọn món</Link></p>
+        <p>
+          <Link href="/menu" className="button">
+            Chọn món
+          </Link>
+        </p>
       </PageFrame>
     );
   }
@@ -242,7 +303,9 @@ export function CheckoutPageContent() {
       publishCart(emptyCart);
       showToast("Đặt hàng thành công.");
     } catch (error) {
-      showToast(error instanceof Error ? error.message : "Không thể tạo đơn hàng.");
+      showToast(
+        error instanceof Error ? error.message : "Không thể tạo đơn hàng.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -250,12 +313,31 @@ export function CheckoutPageContent() {
 
   return (
     <PageFrame title="Thanh toán">
-      <form className="checkout woocommerce-checkout clone-checkout" onSubmit={submit}>
+      <form
+        className="checkout woocommerce-checkout clone-checkout"
+        onSubmit={submit}
+      >
         <div className="row">
           <div className="col-md-7">
             <h3>Thông tin nhận hàng</h3>
-            <p><input className="input-text" name="fullName" placeholder="Họ và tên" required minLength={2} /></p>
-            <p><input className="input-text" name="phone" placeholder="Số điện thoại" required minLength={8} /></p>
+            <p>
+              <input
+                className="input-text"
+                name="fullName"
+                placeholder="Họ và tên"
+                required
+                minLength={2}
+              />
+            </p>
+            <p>
+              <input
+                className="input-text"
+                name="phone"
+                placeholder="Số điện thoại"
+                required
+                minLength={8}
+              />
+            </p>
             <p>
               <label htmlFor="shipping-method">Cách nhận món</label>
               <select
@@ -271,20 +353,43 @@ export function CheckoutPageContent() {
               </select>
             </p>
             {shippingMethod === "delivery" ? (
-              <p><textarea className="input-text" name="address" placeholder="Địa chỉ giao hàng" required minLength={5} /></p>
+              <p>
+                <textarea
+                  className="input-text"
+                  name="address"
+                  placeholder="Địa chỉ giao hàng"
+                  required
+                  minLength={5}
+                />
+              </p>
             ) : (
-              <p className="woocommerce-info">Nhà Đậu sẽ gọi xác nhận chi nhánh nhận món.</p>
+              <p className="woocommerce-info">
+                Nhà Đậu sẽ gọi xác nhận chi nhánh nhận món.
+              </p>
             )}
-            <p><textarea className="input-text" name="note" placeholder="Ghi chú đơn hàng (không bắt buộc)" /></p>
+            <p>
+              <textarea
+                className="input-text"
+                name="note"
+                placeholder="Ghi chú đơn hàng (không bắt buộc)"
+              />
+            </p>
           </div>
           <div className="col-md-5">
             <h3>Đơn hàng</h3>
-            {cart.items.map((item) => <p key={item.id}>{item.product.name} × {item.quantity} <strong>{formatPrice(item.lineTotal)}</strong></p>)}
+            {cart.items.map((item) => (
+              <p key={item.id}>
+                {item.product.name} × {item.quantity}{" "}
+                <strong>{formatPrice(item.lineTotal)}</strong>
+              </p>
+            ))}
             <div className="checkout-coupon">
               <input
                 className="input-text"
                 value={couponDraft}
-                onChange={(event) => setCouponDraft(event.target.value.toUpperCase())}
+                onChange={(event) =>
+                  setCouponDraft(event.target.value.toUpperCase())
+                }
                 placeholder="Mã giảm giá"
               />
               <button
@@ -299,12 +404,32 @@ export function CheckoutPageContent() {
               <p className="checkout-saving">{quote.couponDescription}</p>
             ) : null}
             <dl className="checkout-totals">
-              <div><dt>Tạm tính</dt><dd>{formatPrice(quote?.subtotal ?? cart.total)}</dd></div>
-              <div><dt>Giảm giá</dt><dd>-{formatPrice(quote?.discount ?? 0)}</dd></div>
-              <div><dt>Phí giao hàng</dt><dd>{formatPrice(quote?.shippingFee ?? 0)}</dd></div>
-              <div className="order-total"><dt>Tổng cộng</dt><dd><strong>{formatPrice(quote?.total ?? cart.total)}</strong></dd></div>
+              <div>
+                <dt>Tạm tính</dt>
+                <dd>{formatPrice(quote?.subtotal ?? cart.total)}</dd>
+              </div>
+              <div>
+                <dt>Giảm giá</dt>
+                <dd>-{formatPrice(quote?.discount ?? 0)}</dd>
+              </div>
+              <div>
+                <dt>Phí giao hàng</dt>
+                <dd>{formatPrice(quote?.shippingFee ?? 0)}</dd>
+              </div>
+              <div className="order-total">
+                <dt>Tổng cộng</dt>
+                <dd>
+                  <strong>{formatPrice(quote?.total ?? cart.total)}</strong>
+                </dd>
+              </div>
             </dl>
-            <button className="button alt" type="submit" disabled={submitting || !quote}>{submitting ? "Đang đặt hàng..." : "Đặt hàng (COD)"}</button>
+            <button
+              className="button alt"
+              type="submit"
+              disabled={submitting || !quote}
+            >
+              {submitting ? "Đang đặt hàng..." : "Đặt hàng (COD)"}
+            </button>
           </div>
         </div>
       </form>
@@ -340,7 +465,9 @@ export function OrderTrackingContent({
       setOrder(data);
     } catch (error) {
       setOrder(null);
-      showToast(error instanceof Error ? error.message : "Không tìm thấy đơn hàng.");
+      showToast(
+        error instanceof Error ? error.message : "Không tìm thấy đơn hàng.",
+      );
     } finally {
       setLoading(false);
     }
@@ -383,20 +510,29 @@ export function OrderTrackingContent({
             <strong>{formatPrice(order.total)}</strong>
           </div>
           <ol className="order-status-steps">
-            {["pending", "confirmed", "preparing", "completed"].map((status) => (
-              <li
-                key={status}
-                className={
-                  order.status === "cancelled" ||
-                  ["pending", "confirmed", "preparing", "completed"].indexOf(status) >
-                    ["pending", "confirmed", "preparing", "completed"].indexOf(order.status)
-                    ? ""
-                    : "is-done"
-                }
-              >
-                {orderLabels[status]}
-              </li>
-            ))}
+            {["pending", "confirmed", "preparing", "completed"].map(
+              (status) => (
+                <li
+                  key={status}
+                  className={
+                    order.status === "cancelled" ||
+                    ["pending", "confirmed", "preparing", "completed"].indexOf(
+                      status,
+                    ) >
+                      [
+                        "pending",
+                        "confirmed",
+                        "preparing",
+                        "completed",
+                      ].indexOf(order.status)
+                      ? ""
+                      : "is-done"
+                  }
+                >
+                  {orderLabels[status]}
+                </li>
+              ),
+            )}
           </ol>
           <div className="order-tracking-items">
             {order.items.map((item) => (

@@ -1,0 +1,208 @@
+- generic [active] [ref=f7e1]:
+  - banner [ref=f7e2]:
+    - generic [ref=f7e3]:
+      - generic [ref=f7e4]:
+        - generic [ref=f7e5]: SỐ 001/2026
+        - generic [ref=f7e6]: NGÀY “BÚN” THÁNG “QUÊ” NĂM “CÔ NGA”
+        - button "VI" [ref=f7e8] [cursor=pointer]
+      - generic [ref=f7e16]:
+        - generic [ref=f7e18]:
+          - link [ref=f7e19] [cursor=pointer]:
+            - /url: /
+            - img "Bún Quê Cô Nga" [ref=f7e20]
+          - generic [ref=f7e21]:
+            - generic [ref=f7e22]: THỜI BÁO
+            - generic [ref=f7e23]: BÚN QUÊ CÔ NGA
+        - generic [ref=f7e25]:
+          - generic [ref=f7e26]: TÒA SOẠN
+          - generic [ref=f7e27]: "Địa chỉ: Lô 006, Chung cư Bàu Cát 1, đường Bàu Cát 6, P. Tân Bình, TP.HCM"
+          - generic [ref=f7e28]: "Điện thoại: 0945.753.168"
+          - generic [ref=f7e29]: "Mở cửa: 06:00 – 19:00 (Mỗi ngày)"
+      - navigation [ref=f7e30]:
+        - list [ref=f7e31]:
+          - listitem [ref=f7e32]:
+            - link "Trang chủ" [ref=f7e33] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f7e34]:
+            - link "Thực đơn" [ref=f7e35] [cursor=pointer]:
+              - /url: /menu
+          - listitem [ref=f7e36]:
+            - link "Tin tức" [ref=f7e37] [cursor=pointer]:
+              - /url: /tin-tuc
+          - listitem [ref=f7e38]:
+            - link "Liên hệ" [ref=f7e39] [cursor=pointer]:
+              - /url: /cua-hang
+        - generic [ref=f7e40]:
+          - link "0 Giỏ hàng" [ref=f7e41] [cursor=pointer]:
+            - /url: /gio-hang
+            - generic [ref=f7e42]: 🧺
+            - generic [ref=f7e43]: "0"
+            - text: Giỏ hàng
+          - button "Đặt bàn" [ref=f7e44] [cursor=pointer]
+      - generic [ref=f7e45]: TÂN THỜI - MÁT MẺ - TIỆN NGHI
+  - main [ref=f7e48]:
+    - article [ref=f7e49]:
+      - generic [ref=f7e50]:
+        - figure [ref=f7e53]:
+          - img "Bao tử om sấu" [ref=f7e54]
+        - generic [ref=f7e55]:
+          - heading "Bao tử om sấu" [level=1] [ref=f7e56]
+          - generic [ref=f7e57]: "*****"
+          - paragraph [ref=f7e58]: Món ngon có nước dùng ngọt thanh với thành sấu dịu nhẹ.
+          - generic [ref=f7e59]: "*****"
+          - paragraph [ref=f7e60]:
+            - text: "Giá:"
+            - generic [ref=f7e61]: 189.000 ₫
+          - generic [ref=f7e62]:
+            - generic [ref=f7e63]:
+              - generic [ref=f7e64]: Số lượng
+              - spinbutton "Số lượng" [ref=f7e65]: "1"
+            - button "Đặt món ngay" [ref=f7e66] [cursor=pointer]
+          - paragraph [ref=f7e67]: Còn 100 phần
+          - generic [ref=f7e69]:
+            - text: "Danh mục:"
+            - link "Món chính nhà Cô Nga" [ref=f7e70] [cursor=pointer]:
+              - /url: /menu?category=mon-chinh-nha-dau
+    - generic [ref=f7e71]:
+      - heading "Cũng có thể Bạn cũng thích" [level=2] [ref=f7e72]
+      - generic [ref=f7e73]:
+        - article [ref=f7e75]:
+          - figure [ref=f7e76]:
+            - link [ref=f7e77] [cursor=pointer]:
+              - /url: /san-pham/ca-chep-gion-them
+              - img "Cá Chép Giòn Thêm" [ref=f7e78]
+          - generic [ref=f7e79]:
+            - generic [ref=f7e80]:
+              - text: Giá
+              - generic [ref=f7e81]: "439.000"
+              - text: VNĐ
+            - link "Cá Chép Giòn Thêm" [ref=f7e82] [cursor=pointer]:
+              - /url: /san-pham/ca-chep-gion-them
+            - generic [ref=f7e84]: "*****"
+            - paragraph [ref=f7e85]: Phần cá chép giòn gọi thêm.
+            - generic [ref=f7e86]:
+              - generic [ref=f7e87]:
+                - generic [ref=f7e88]: Số lượng Cá Chép Giòn Thêm
+                - spinbutton "Số lượng Cá Chép Giòn Thêm" [ref=f7e89]: "1"
+              - button "Đặt món ngay" [ref=f7e90] [cursor=pointer]
+        - article [ref=f7e92]:
+          - figure [ref=f7e93]:
+            - link [ref=f7e94] [cursor=pointer]:
+              - /url: /san-pham/cha-ca-thac-lac-them
+              - img "Chả Cá Thác Lác Thêm" [ref=f7e95]
+          - generic [ref=f7e96]:
+            - generic [ref=f7e97]:
+              - text: Giá
+              - generic [ref=f7e98]: "89.000"
+              - text: VNĐ
+            - link "Chả Cá Thác Lác Thêm" [ref=f7e99] [cursor=pointer]:
+              - /url: /san-pham/cha-ca-thac-lac-them
+            - generic [ref=f7e101]: "*****"
+            - paragraph [ref=f7e102]: Phần chả cá thác lác gọi thêm.
+            - generic [ref=f7e103]:
+              - generic [ref=f7e104]:
+                - generic [ref=f7e105]: Số lượng Chả Cá Thác Lác Thêm
+                - spinbutton "Số lượng Chả Cá Thác Lác Thêm" [ref=f7e106]: "1"
+              - button "Đặt món ngay" [ref=f7e107] [cursor=pointer]
+  - contentinfo [ref=f7e108]:
+    - generic [ref=f7e109]:
+      - generic [ref=f7e110]:
+        - generic [ref=f7e116]: ĐẶT BÀN NGAY
+        - generic [ref=f7e117]:
+          - generic [ref=f7e118]:
+            - status
+            - list
+          - form "Contact form" [ref=f7e119]:
+            - paragraph [ref=f7e120]: Đặt bàn ngay để nhận được sự phục vụ tốt nhất đến từ Bún Quê Cô Nga
+            - generic [ref=f7e121]:
+              - paragraph [ref=f7e123]:
+                - textbox "Họ và tên" [ref=f7e125]
+              - paragraph [ref=f7e127]:
+                - textbox "Số điện thoại" [ref=f7e129]
+              - paragraph [ref=f7e131]:
+                - combobox [ref=f7e133]:
+                  - option "BÚN QUÊ CÔ NGA - BÀU CÁT 6" [selected]
+              - paragraph [ref=f7e135]:
+                - combobox [ref=f7e137]:
+                  - option "1 NGƯỜI" [selected]
+                  - option "2 NGƯỜI"
+                  - option "3 NGƯỜI"
+                  - option "4 NGƯỜI"
+                  - option "5 NGƯỜI"
+                  - option "6 NGƯỜI"
+                  - option "7 NGƯỜI"
+                  - option "8 NGƯỜI"
+                  - option "9 NGƯỜI"
+                  - option "10 NGƯỜI"
+                  - option "10 NGƯỜI TRỞ LÊN"
+              - paragraph [ref=f7e139]:
+                - textbox [ref=f7e141]:
+                  - /placeholder: NGÀY / THÁNG / NĂM
+              - paragraph [ref=f7e143]:
+                - textbox "THỜI GIAN" [ref=f7e145]
+              - paragraph [ref=f7e147]:
+                - textbox "Yêu cầu khác (không bắt buộc)" [ref=f7e149]
+            - paragraph [ref=f7e151]:
+              - button "Đặt bàn" [ref=f7e152] [cursor=pointer]
+      - generic [ref=f7e154]:
+        - link [ref=f7e156] [cursor=pointer]:
+          - /url: /
+          - figure [ref=f7e157]
+        - generic [ref=f7e158]:
+          - generic [ref=f7e159]: CÔNG TY TRÁCH NHIỆM HỮU HẠN BÚN QUÊ CÔ NGA
+          - text: "*****"
+          - paragraph [ref=f7e160]: "Địa chỉ: Lô 006, Chung cư Bàu Cát 1, đường Bàu Cát 6, P. Tân Bình, TP.HCM"
+          - paragraph [ref=f7e161]: "Điện thoại: 0945.753.168"
+        - generic [ref=f7e162]:
+          - generic [ref=f7e163]: site map
+          - text: "*****"
+          - list [ref=f7e164]:
+            - listitem [ref=f7e165]:
+              - link "Trang chủ" [ref=f7e166] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f7e167]:
+              - link "Cửa hàng" [ref=f7e168] [cursor=pointer]:
+                - /url: /cua-hang/
+            - listitem [ref=f7e169]:
+              - link "Thực đơn" [ref=f7e170] [cursor=pointer]:
+                - /url: /menu/
+            - listitem [ref=f7e171]:
+              - link "Tin tức – sự kiện" [ref=f7e172] [cursor=pointer]:
+                - /url: /tin-tuc/
+            - listitem [ref=f7e173]:
+              - link "Chính sách bảo vệ khách hàng" [ref=f7e174] [cursor=pointer]:
+                - /url: /chinh-sach-bao-ve-khach-hang/
+          - generic [ref=f7e175]:
+            - generic [ref=f7e176]: Liên kết với
+            - list [ref=f7e179]:
+              - listitem [ref=f7e180]:
+                - link "Facebook" [ref=f7e181] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f7e182]: 
+              - listitem [ref=f7e183]:
+                - link "YouTube" [ref=f7e184] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f7e185]: 
+              - listitem [ref=f7e186]:
+                - link "Twitter" [ref=f7e187] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f7e188]: 
+            - link [ref=f7e190] [cursor=pointer]:
+              - /url: http://online.gov.vn/HomePage/CustomWebsiteDisplay.aspx?DocId=52613
+              - img "Đã thông báo Bộ Công Thương" [ref=f7e191]
+    - generic [ref=f7e194]:
+      - generic [ref=f7e195]: Copyright © 2026 Bún Quê Cô Nga. All rights reserved
+      - generic [ref=f7e196]:
+        - text: Website by
+        - link "Cấn Tuấn Anh" [ref=f7e197] [cursor=pointer]:
+          - /url: https://www.facebook.com/share/1CBYRQoyWp/?mibextid=wwXIfr
+  - generic:
+    - list
+  - list [ref=f7e199]:
+    - listitem [ref=f7e200]:
+      - link [ref=f7e201] [cursor=pointer]:
+        - /url: tel:02862885577
+    - listitem [ref=f7e202]:
+      - link [ref=f7e203] [cursor=pointer]:
+        - /url: https://m.me/524859060858305
+  - button "Open Next.js Dev Tools" [ref=f7e209] [cursor=pointer]
