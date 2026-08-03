@@ -121,16 +121,16 @@
 
 @media (max-width: 900px) {
   .row {
-    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-columns: 52px minmax(0, 1fr);
     grid-template-areas:
       "thumb info"
-      "thumb date"
-      "thumb status"
-      "thumb actions";
+      "date date"
+      "status status"
+      "actions actions";
     row-gap: 8px;
   }
 
-  .thumb { grid-area: thumb; width: 44px; height: 44px; }
+  .thumb { grid-area: thumb; align-self: start; width: 52px; height: 52px; }
   .info { grid-area: info; }
   .date { grid-area: date; }
   .status { grid-area: status; justify-self: start; }

@@ -10,6 +10,8 @@ const dict = {
   navAbout: { vi: "Giới thiệu", en: "About" },
   navNews: { vi: "Tin tức", en: "News" },
   navContact: { vi: "Liên hệ", en: "Contact" },
+  navMenuOpen: { vi: "Mở menu", en: "Open menu" },
+  navMenuClose: { vi: "Đóng menu", en: "Close menu" },
   issueDate: {
     vi: "NGÀY “BÚN” THÁNG “QUÊ” NĂM “CÔ NGA”",
     en: "DAY “BÚN” · MONTH “QUÊ” · YEAR “CÔ NGA”",

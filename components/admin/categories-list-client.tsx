@@ -21,52 +21,56 @@ function CategoryRow({
   const [sortOrder, setSortOrder] = useState(number(row.sortOrder));
 
   return (
-    <tr>
-      <td>
-        <input className={styles.control} value={name} onChange={(event) => setName(event.target.value)} />
-      </td>
-      <td>{text(row.slug)}</td>
-      <td>
-        <input
-          className={styles.control}
-          value={description}
-          onChange={(event) => setDescription(event.target.value)}
-        />
-      </td>
-      <td>
-        <input
-          className={styles.control}
-          type="number"
-          value={sortOrder}
-          onChange={(event) => setSortOrder(Number(event.target.value))}
-        />
-      </td>
-      <td>
+    <article className={styles.recordCard}>
+      <div className={styles.recordRow}>
+        <label>
+          Tên
+          <input className={styles.control} value={name} onChange={(event) => setName(event.target.value)} />
+        </label>
+        <label>
+          Slug
+          <input className={styles.control} value={text(row.slug)} readOnly />
+        </label>
+        <label>
+          Mô tả
+          <input
+            className={styles.control}
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+          />
+        </label>
+        <label>
+          Thứ tự
+          <input
+            className={styles.control}
+            type="number"
+            value={sortOrder}
+            onChange={(event) => setSortOrder(Number(event.target.value))}
+          />
+        </label>
+      </div>
+      <div className={styles.recordFooter}>
         <ToggleBadge
           active={bool(row.published)}
           onLabel="Đang hiện"
           offLabel="Đã ẩn"
           onClick={() => void save(text(row.slug), { published: !bool(row.published) })}
         />
-      </td>
-      <td>
-        <div className={styles.rowActions}>
-          <button
-            className={styles.button}
-            onClick={() => void save(text(row.slug), { name, description, sortOrder })}
-          >
-            Lưu
-          </button>
-          <button
-            type="button"
-            className={styles.deleteAction}
-            onClick={() => void remove(text(row.slug), text(row.name))}
-          >
-            Xóa
-          </button>
-        </div>
-      </td>
-    </tr>
+        <button
+          className={styles.button}
+          onClick={() => void save(text(row.slug), { name, description, sortOrder })}
+        >
+          Lưu
+        </button>
+        <button
+          type="button"
+          className={styles.deleteAction}
+          onClick={() => void remove(text(row.slug), text(row.name))}
+        >
+          Xóa
+        </button>
+      </div>
+    </article>
   );
 }
 
@@ -122,24 +126,10 @@ export function CategoriesListClient() {
         <div className={styles.loadingState}>Đang tải…</div>
       ) : (
         <section className={styles.panel}>
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Tên</th>
-                  <th>Slug</th>
-                  <th>Mô tả</th>
-                  <th>Thứ tự</th>
-                  <th>Hiển thị</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {categories.map((row) => (
-                  <CategoryRow key={row.id} row={row} save={patch} remove={remove} />
-                ))}
-              </tbody>
-            </table>
+          <div className={styles.recordList}>
+            {categories.map((row) => (
+              <CategoryRow key={row.id} row={row} save={patch} remove={remove} />
+            ))}
           </div>
           {!categories.length ? <p className={styles.empty}>Chưa có danh mục nào.</p> : null}
         </section>

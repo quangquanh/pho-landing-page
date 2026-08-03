@@ -19,6 +19,21 @@
   text-align: center;
 }
 
+/*
+ * Theme gốc kéo tiêu đề trang cửa hàng/menu lên bằng top âm (-30px/-70px) để
+ * đè lên ảnh nền phía trên tiêu đề — trên desktop khoảng đệm của khung
+ * .border_gray đủ lớn nên không va chạm gì, nhưng ở mobile (không có ảnh
+ * nền, khung hẹp lại) tiêu đề bị đè lên thanh khẩu hiệu "TÂN THỜI · MÁT MẺ..."
+ * phía trên. Reset lại top riêng cho mobile, giữ nguyên desktop.
+ */
+@media (max-width: 767px) {
+  body .content_site.store_site .list_point_store .title_red,
+  body .page_cate_shop .product_list .title_red {
+    top: 0;
+    margin-bottom: 16px;
+  }
+}
+
 /* Ảnh chén mắm ớt trên mẹt trang chủ crop sát viền chén nên trông to hơn ảnh gốc dù cùng width 100px. */
 .right-bottom img.clone-chili-bowl {
   width: 180px !important;

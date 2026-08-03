@@ -41,7 +41,7 @@ export function AdminLoginForm() {
     <div className={styles.page}>
       <form className={styles.card} onSubmit={submit}>
         <div className={styles.brand}>
-          <span className={styles.seal}>Đ</span>
+          <span className={styles.seal}>B</span>
           <div>
             <h1>Bún Quê Cô Nga</h1>
             <p>Bảng quản trị</p>
@@ -52,7 +52,7 @@ export function AdminLoginForm() {
           <input
             type="email"
             required
-            placeholder="ten@dauhomemade.vn"
+            placeholder="ten@bunqueconga.com"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             autoComplete="username"
