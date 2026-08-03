@@ -122,6 +122,23 @@
   gap: 10px;
 }
 
+.tb-nav-links {
+  display: contents;
+}
+
+.tb-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #efd698;
+  cursor: pointer;
+}
+
 .tb-cart-link {
   position: relative;
   display: inline-flex;
@@ -164,12 +181,62 @@
 }
 
 @media (max-width: 767px) {
-  .tb-navbar ul {
-    order: 3;
+  .tb-navbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .tb-navbar-actions {
+    order: 1;
     width: 100%;
-    justify-content: center;
-    padding-top: 6px;
+  }
+
+  .tb-book-btn {
+    flex: 1;
+    max-width: 200px;
+    text-align: center;
+  }
+
+  .tb-nav-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .tb-nav-links {
+    order: 2;
+    display: none;
+    width: 100%;
+  }
+
+  .tb-nav-links.is-open {
+    display: block;
+    padding-top: 10px;
+    margin-top: 10px;
     border-top: 1px dashed rgba(239, 214, 152, 0.5);
+  }
+
+  .tb-navbar ul {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+  }
+
+  .tb-navbar ul li {
+    border-bottom: 1px dashed rgba(239, 214, 152, 0.35);
+  }
+
+  .tb-navbar ul li:last-child {
+    border-bottom: none;
+  }
+
+  .tb-navbar ul a {
+    display: block;
+    padding: 13px 4px;
+    text-align: center;
+    font-size: 15px;
   }
 }
 

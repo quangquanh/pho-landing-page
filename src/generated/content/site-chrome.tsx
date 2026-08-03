@@ -10,6 +10,7 @@ import {
 } from "react";
 import Link from "next/link";
 import LanguageSwitcher from "@/components/site/language-switcher";
+import MobileNavToggle from "@/components/site/mobile-nav-toggle";
 import {
   IconCalendar,
   IconClock,
@@ -84,28 +85,35 @@ export function SiteHeader({ locale = "vi" }: { locale?: Locale }) {
         </div>
 
         <nav className="tb-navbar">
-          <ul>
-            {primaryNavLinks(locale).map(([href, label]) => (
-              <li key={href}>
-                <Link href={withLocale(locale, href)}>{label}</Link>
-              </li>
-            ))}
-          </ul>
-          <div className="tb-navbar-actions">
-            <Link className="tb-cart-link" href={withLocale(locale, "/gio-hang")}>
-              <span aria-hidden="true">🧺</span>
-              <span className="number_item">0</span>
-              {t(locale, "cartLabel")}
-            </Link>
-            <button
-              type="button"
-              className="tb-book-btn"
-              data-toggle="modal"
-              data-target="#order_form"
-            >
-              {t(locale, "bookBtn")}
-            </button>
-          </div>
+          <MobileNavToggle
+            labelOpen={t(locale, "navMenuOpen")}
+            labelClose={t(locale, "navMenuClose")}
+            actions={
+              <>
+                <Link className="tb-cart-link" href={withLocale(locale, "/gio-hang")}>
+                  <span aria-hidden="true">🧺</span>
+                  <span className="number_item">0</span>
+                  {t(locale, "cartLabel")}
+                </Link>
+                <button
+                  type="button"
+                  className="tb-book-btn"
+                  data-toggle="modal"
+                  data-target="#order_form"
+                >
+                  {t(locale, "bookBtn")}
+                </button>
+              </>
+            }
+          >
+            <ul>
+              {primaryNavLinks(locale).map(([href, label]) => (
+                <li key={href}>
+                  <Link href={withLocale(locale, href)}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </MobileNavToggle>
         </nav>
 
         <div className="slogan_site text-center">
@@ -595,7 +603,7 @@ export function SiteFooter({ locale = "vi" }: { locale?: Locale }) {
               ),
               h(
                 "div",
-                { className: "col-md-12 px-0" },
+                { className: "col-md-12 px-0 text-center" },
                 " ",
                 h(
                   "a",

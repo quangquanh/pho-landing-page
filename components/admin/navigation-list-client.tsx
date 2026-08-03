@@ -21,66 +21,68 @@ function NavigationRow({
   const [sortOrder, setSortOrder] = useState(number(row.sortOrder));
   const [placement, setPlacement] = useState(text(row.placement) || "primary");
   return (
-    <tr>
-      <td>
-        <input
-          className={styles.control}
-          value={label}
-          onChange={(event) => setLabel(event.target.value)}
-        />
-      </td>
-      <td>
-        <input
-          className={styles.control}
-          value={href}
-          onChange={(event) => setHref(event.target.value)}
-        />
-      </td>
-      <td>
-        <select
-          className={styles.control}
-          value={placement}
-          onChange={(event) => setPlacement(event.target.value)}
-        >
-          <option value="primary">Menu chính</option>
-          <option value="footer">Chân trang</option>
-        </select>
-      </td>
-      <td>
-        <input
-          className={styles.control}
-          type="number"
-          value={sortOrder}
-          onChange={(event) => setSortOrder(Number(event.target.value))}
-        />
-      </td>
-      <td>
+    <article className={styles.recordCard}>
+      <div className={styles.recordRow}>
+        <label>
+          Nhãn
+          <input
+            className={styles.control}
+            value={label}
+            onChange={(event) => setLabel(event.target.value)}
+          />
+        </label>
+        <label>
+          Đường dẫn
+          <input
+            className={styles.control}
+            value={href}
+            onChange={(event) => setHref(event.target.value)}
+          />
+        </label>
+        <label>
+          Vị trí
+          <select
+            className={styles.control}
+            value={placement}
+            onChange={(event) => setPlacement(event.target.value)}
+          >
+            <option value="primary">Menu chính</option>
+            <option value="footer">Chân trang</option>
+          </select>
+        </label>
+        <label>
+          Thứ tự
+          <input
+            className={styles.control}
+            type="number"
+            value={sortOrder}
+            onChange={(event) => setSortOrder(Number(event.target.value))}
+          />
+        </label>
+      </div>
+      <div className={styles.recordFooter}>
         <ToggleBadge
           active={bool(row.published)}
           onLabel="Đang hiện"
           offLabel="Đã ẩn"
           onClick={() => void save(row.id, { published: !bool(row.published) })}
         />
-      </td>
-      <td>
-        <div className={styles.rowActions}>
-          <button
-            type="button"
-            className={styles.button}
-            onClick={() => void save(row.id, { label, href, sortOrder, placement })}
-          >
-            Lưu
-          </button>
-          <button
-            type="button"
-            className={styles.deleteAction}
-            onClick={() => void remove(row.id, text(row.label))}
-          >
-            Xóa
-          </button>
-        </div>
-      </td>
-    </tr>
+        <button
+          type="button"
+          className={styles.button}
+          onClick={() => void save(row.id, { label, href, sortOrder, placement })}
+        >
+          Lưu
+        </button>
+        <button
+          type="button"
+          className={styles.deleteAction}
+          onClick={() => void remove(row.id, text(row.label))}
+        >
+          Xóa
+        </button>
+      </div>
+    </article>
   );
 }
 
@@ -134,24 +136,10 @@ export function NavigationListClient() {
         <div className={styles.loadingState}>Đang tải…</div>
       ) : (
         <section className={styles.panel}>
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Nhãn</th>
-                  <th>Đường dẫn</th>
-                  <th>Vị trí</th>
-                  <th>Thứ tự</th>
-                  <th>Hiển thị</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {navigation.map((row) => (
-                  <NavigationRow key={row.id} row={row} save={save} remove={remove} />
-                ))}
-              </tbody>
-            </table>
+          <div className={styles.recordList}>
+            {navigation.map((row) => (
+              <NavigationRow key={row.id} row={row} save={save} remove={remove} />
+            ))}
           </div>
           {!navigation.length ? <p className={styles.empty}>Chưa có mục menu nào.</p> : null}
         </section>

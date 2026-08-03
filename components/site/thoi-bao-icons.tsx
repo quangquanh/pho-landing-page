@@ -280,6 +280,22 @@ export function IconCyclo({ width = 130, height = 70 }) {
   );
 }
 
+export function IconMenu({ size = 24 }: IconProps) {
+  return (
+    <svg {...base(size)} aria-hidden="true">
+      <path d="M6 14h36M6 24h36M6 34h36" />
+    </svg>
+  );
+}
+
+export function IconClose({ size = 24 }: IconProps) {
+  return (
+    <svg {...base(size)} aria-hidden="true">
+      <path d="M12 12l24 24M36 12l-24 24" />
+    </svg>
+  );
+}
+
 export function IconBaskets({ width = 90, height = 90 }) {
   return (
     <svg

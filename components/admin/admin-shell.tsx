@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import styles from "./admin-shell.module.css";
 import { useAdminOverflowFix } from "./use-admin-overflow-fix";
 
@@ -58,6 +58,13 @@ export function AdminShell({
   const pathname = usePathname();
   const router = useRouter();
   useAdminOverflowFix();
+  const [navOpen, setNavOpen] = useState(false);
+  const [previousPathname, setPreviousPathname] = useState(pathname);
+
+  if (pathname !== previousPathname) {
+    setPreviousPathname(pathname);
+    setNavOpen(false);
+  }
 
   const logout = async () => {
     await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
@@ -75,25 +82,36 @@ export function AdminShell({
             <h1>Bún Quê Cô Nga</h1>
             <p>Bảng quản trị</p>
           </div>
+          <button
+            type="button"
+            className={styles.navToggle}
+            aria-expanded={navOpen}
+            aria-label={navOpen ? "Đóng menu" : "Mở menu"}
+            onClick={() => setNavOpen((value) => !value)}
+          >
+            {navOpen ? "✕" : "☰"}
+          </button>
         </div>
-        <nav className={styles.nav}>
-          {NAV_GROUPS.map((group) => (
-            <div key={group.title || "root"}>
-              {group.title ? <p className={styles.navGroupLabel}>{group.title}</p> : null}
-              {group.items.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={isActive(pathname, item.href) ? styles.active : ""}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          ))}
-        </nav>
-        <div className={styles.navFooter}>
-          <Link href="/">← Xem website</Link>
+        <div className={navOpen ? `${styles.navPanel} ${styles.navPanelOpen}` : styles.navPanel}>
+          <nav className={styles.nav}>
+            {NAV_GROUPS.map((group) => (
+              <div key={group.title || "root"}>
+                {group.title ? <p className={styles.navGroupLabel}>{group.title}</p> : null}
+                {group.items.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={isActive(pathname, item.href) ? styles.active : ""}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </nav>
+          <div className={styles.navFooter}>
+            <Link href="/">← Xem website</Link>
+          </div>
         </div>
       </aside>
       <div className={styles.main}>

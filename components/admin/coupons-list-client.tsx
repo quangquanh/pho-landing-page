@@ -25,79 +25,87 @@ function CouponRow({
     row.usageLimit == null ? "" : String(number(row.usageLimit)),
   );
   return (
-    <tr>
-      <td><b>{text(row.code)}</b></td>
-      <td>
-        <input
-          className={styles.control}
-          type="number"
-          min="1"
-          value={value}
-          onChange={(event) => setValue(Number(event.target.value))}
-        />
-      </td>
-      <td>
-        <input
-          className={styles.control}
-          type="number"
-          min="0"
-          value={minOrder}
-          onChange={(event) => setMinOrder(Number(event.target.value))}
-        />
-      </td>
-      <td>
-        <input
-          className={styles.control}
-          type="number"
-          min="0"
-          value={maxDiscount}
-          onChange={(event) => setMaxDiscount(event.target.value)}
-        />
-      </td>
-      <td>
-        <input
-          className={styles.control}
-          type="number"
-          min="1"
-          value={usageLimit}
-          onChange={(event) => setUsageLimit(event.target.value)}
-        />
-      </td>
-      <td>{number(row.usedCount)}</td>
-      <td>
+    <article className={styles.recordCard}>
+      <div className={styles.recordRow}>
+        <label>
+          Mã
+          <input className={styles.control} value={text(row.code)} readOnly />
+        </label>
+        <label>
+          Giá trị
+          <input
+            className={styles.control}
+            type="number"
+            min="1"
+            value={value}
+            onChange={(event) => setValue(Number(event.target.value))}
+          />
+        </label>
+        <label>
+          Đơn tối thiểu
+          <input
+            className={styles.control}
+            type="number"
+            min="0"
+            value={minOrder}
+            onChange={(event) => setMinOrder(Number(event.target.value))}
+          />
+        </label>
+        <label>
+          Giảm tối đa
+          <input
+            className={styles.control}
+            type="number"
+            min="0"
+            value={maxDiscount}
+            onChange={(event) => setMaxDiscount(event.target.value)}
+          />
+        </label>
+        <label>
+          Giới hạn lượt
+          <input
+            className={styles.control}
+            type="number"
+            min="1"
+            value={usageLimit}
+            onChange={(event) => setUsageLimit(event.target.value)}
+          />
+        </label>
+        <label>
+          Đã dùng
+          <input className={styles.control} value={number(row.usedCount)} readOnly />
+        </label>
+      </div>
+      <div className={styles.recordFooter}>
         <ToggleBadge
           active={bool(row.active)}
           onLabel="Đang bật"
           offLabel="Đã tắt"
           onClick={() => void save(row.id, { active: !bool(row.active) })}
         />
-      </td>
-      <td>
-        <div className={styles.rowActions}>
-          <button
-            type="button"
-            className={styles.button}
-            onClick={() =>
-              void save(row.id, {
-                value,
-                minOrder,
-                maxDiscount: maxDiscount === "" ? null : Number(maxDiscount),
-                usageLimit: usageLimit === "" ? null : Number(usageLimit),
-              })
-            }
-          >
-            Lưu
-          </button>
-          <button
-            type="button"
-            className={styles.deleteAction}
-            onClick={() => void remove(row.id, text(row.code))}
-          >
-            Xóa
-          </button>
-        </div>
-      </td>
-    </tr>
+        <button
+          type="button"
+          className={styles.button}
+          onClick={() =>
+            void save(row.id, {
+              value,
+              minOrder,
+              maxDiscount: maxDiscount === "" ? null : Number(maxDiscount),
+              usageLimit: usageLimit === "" ? null : Number(usageLimit),
+            })
+          }
+        >
+          Lưu
+        </button>
+        <button
+          type="button"
+          className={styles.deleteAction}
+          onClick={() => void remove(row.id, text(row.code))}
+        >
+          Xóa
+        </button>
+      </div>
+    </article>
   );
 }
 
@@ -148,26 +156,10 @@ export function CouponsListClient() {
         <div className={styles.loadingState}>Đang tải…</div>
       ) : (
         <section className={styles.panel}>
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Mã</th>
-                  <th>Giá trị</th>
-                  <th>Đơn tối thiểu</th>
-                  <th>Giảm tối đa</th>
-                  <th>Giới hạn lượt</th>
-                  <th>Đã dùng</th>
-                  <th>Trạng thái</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {coupons.map((row) => (
-                  <CouponRow key={row.id} row={row} save={save} remove={remove} />
-                ))}
-              </tbody>
-            </table>
+          <div className={styles.recordList}>
+            {coupons.map((row) => (
+              <CouponRow key={row.id} row={row} save={save} remove={remove} />
+            ))}
           </div>
           {!coupons.length ? <p className={styles.empty}>Chưa có mã giảm giá nào.</p> : null}
         </section>
