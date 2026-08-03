@@ -25,6 +25,11 @@ export async function DELETE(request: Request, { params }: Context) {
           if (error.code !== "ENOENT") throw error;
         });
       }
+    } else if (/^https?:\/\//.test(media.url)) {
+      // Ảnh nằm trên Vercel Blob: xoá luôn để không để lại rác trên store.
+      // Bản ghi DB đã xoá ở trên nên lỗi ở đây không nên làm hỏng request.
+      const { del } = await import("@vercel/blob");
+      await del(media.url).catch(() => undefined);
     }
 
     return new Response(null, { status: 204 });
