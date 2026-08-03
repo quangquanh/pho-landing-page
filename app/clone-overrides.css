@@ -316,11 +316,28 @@
   appearance: auto;
 }
 
+/* Hai cột "Thông tin nhận hàng" / "Đơn hàng" phải bắt đầu cùng một hàng
+   ngang: không để cột nào bị kéo giãn hay tự canh giữa theo chiều dọc. */
+.clone-checkout > .row {
+  align-items: flex-start;
+}
+
+.clone-checkout > .row > [class^="col-"] > h3:first-child {
+  margin-top: 0;
+}
+
 .checkout-coupon {
   display: grid;
   grid-template-columns: 1fr auto;
+  align-items: stretch;
   gap: 8px;
   margin: 18px 0 8px;
+}
+
+.checkout-coupon .input-text,
+.checkout-coupon .button {
+  margin: 0;
+  height: 100%;
 }
 
 .checkout-saving {

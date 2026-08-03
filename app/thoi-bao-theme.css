@@ -107,7 +107,7 @@
 .tb-navbar a {
   font-family: "iCielBCPortico-Regular", Arial;
   font-size: 13px;
-  color: #efd698;
+  color: #efd698 !important;
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
@@ -897,7 +897,7 @@
    bar mới của header nên ẩn đi để tránh trùng lặp trên mọi trang. */
 .menu_fixed_right .order_cta,
 .menu_fixed_right .cart_mini {
-  display: none;
+  display: none !important;
 }
 
 .logo_footer img {
