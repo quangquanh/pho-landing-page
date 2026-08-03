@@ -1,10 +1,14 @@
-import { randomUUID } from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { requireAdmin } from "@/src/server/api/auth";
 import { ApiError, errorResponse } from "@/src/server/api/errors";
 import { parsePagination } from "@/src/server/api/query";
 import { createMedia, listMedia } from "@/src/server/repositories/media";
+import {
+  filenameFromUrl,
+  removeStoredUpload,
+  storeUpload,
+  type StoredUpload,
+} from "@/src/server/storage/uploads";
 
 export const runtime = "nodejs";
 
@@ -45,7 +49,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  let savedPath: string | undefined;
+  let stored: StoredUpload | undefined;
   try {
     await requireAdmin(request);
     const formData = await request.formData();
@@ -67,29 +71,18 @@ export async function POST(request: Request) {
       throw new ApiError(413, "Ảnh phải có dung lượng từ 1 byte đến 8 MB.");
     }
 
-    const now = new Date();
-    const relativeDirectory = path.join(
-      "uploads",
-      String(now.getUTCFullYear()),
-      String(now.getUTCMonth() + 1).padStart(2, "0"),
-    );
-    const uploadDirectory = path.join(process.cwd(), "public", relativeDirectory);
-    await mkdir(uploadDirectory, { recursive: true });
-    const filename = `${randomUUID()}.${extension}`;
-    savedPath = path.join(uploadDirectory, filename);
-    await writeFile(savedPath, Buffer.from(await file.arrayBuffer()), { flag: "wx" });
-    const url = `/${relativeDirectory.split(path.sep).join("/")}/${filename}`;
+    stored = await storeUpload(file, extension);
     const media = await createMedia({
-      filename,
+      filename: filenameFromUrl(stored.url),
       originalName: path.basename(file.name).slice(0, 255),
       mimeType: file.type,
       size: file.size,
-      url,
+      url: stored.url,
       altText,
     });
     return Response.json({ data: media }, { status: 201 });
   } catch (error) {
-    if (savedPath) await unlink(savedPath).catch(() => undefined);
+    if (stored) await removeStoredUpload(stored);
     return errorResponse(error);
   }
 }
